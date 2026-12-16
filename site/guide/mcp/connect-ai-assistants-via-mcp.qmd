@@ -6,7 +6,7 @@ title: "Connect AI assistants via MCP"
 date: last-modified
 ---
 
-The {{< var vm.product >}} MCP (Model Context Protocol) server enables AI assistants to query and manage your inventory through natural language. Assistants can work with records (models and other inventory types), artifacts (findings), templates, custom fields, and the supporting lookups needed to create and update those objects safely.
+The {{< var vm.product >}} MCP (Model Context Protocol) server enables AI assistants to query and manage your inventory through natural language. Assistants can work with records (models and other inventory types), the documents on those records, artifacts (findings), templates, custom fields, and the supporting lookups needed to create and update those objects safely.
 
 ## Key concepts
 
@@ -31,6 +31,7 @@ graph LR
     
     subgraph vm [ValidMind Platform]
         Records[Records]
+        Documents[Documents]
         Artifacts[Artifacts]
         Templates[Templates]
         Fields[Custom fields]
@@ -40,6 +41,7 @@ graph LR
     Claude --> MCPServer
     Cursor --> MCPServer
     MCPServer --> Records
+    MCPServer --> Documents
     MCPServer --> Artifacts
     MCPServer --> Templates
     MCPServer --> Fields
@@ -63,9 +65,19 @@ The MCP server exposes tools for working with your {{< var vm.product >}} invent
 - Filter records by search text, tiering, status, use case, business unit, owners, developers, validators, and related flags
 - Filter artifacts by severity, status, assignee, risk area, due date, and related criteria
 
+#### Documents
+
+- List the documents on a record, including documentation, validation reports, monitoring reports, and saved versions
+- Read a document's sections and blocks, including the latest test result with its tables and figures, and recent metric values
+- Write the content of an existing text block
+- Log metric values to a record
+- Upload figures to a record as PNG, JPEG, or SVG images
+
+Refer to [Read documents and log results](#read-and-log) for the permissions and limits that apply.
+
 #### Schemas and lookups
 
-- Discover primary record types, use cases, business units, groups, model stages, and organization users
+- Discover primary record types, use cases, business units, groups, record stages, and organization users
 - Read core field schemas and artifact types
 - Discover custom field schemas for records and artifacts
 - Read and update custom field values on records and artifacts
@@ -86,13 +98,16 @@ The MCP server exposes tools for working with your {{< var vm.product >}} invent
 - "Register a new model-type record called Customer Churn"
 - "Create a finding on that record and assign it to me"
 - "What templates are available for credit risk models?"
+- "Summarize the validation report for this record and list the tests that failed"
+- "Write the intended use section of this record's documentation"
+- "Log an AUC of 0.81 for this record"
 
 :::
 
 ::: {.callout-note}
 ## Current limitations
 
-- The MCP server covers inventory records, artifacts, templates, custom fields, and supporting schemas or lookups. It does not write documentation content or run ValidMind Library tests.
+- The MCP server covers inventory records, documents, artifacts, templates, custom fields, and supporting schemas or lookups. It does not create documents, add sections or blocks to them, or run {{< var validmind.developer >}} tests.
 - Artifact operations currently support the `finding` artifact type only.
 - Requests may be rate limited depending on your environment.
 :::
@@ -133,6 +148,7 @@ The MCP URL and your credentials are the same on every record's Getting Started 
 
 - If you have no API credentials yet or your API key has expired, the page shows an alert and the copy button is disabled. Generate or regenerate your credentials in your profile settings, then return to the page.[^1]
 - If your organization only allows OIDC connectivity for the {{< var validmind.developer >}}, the Connect to MCP section does not appear. Ask your administrator how to connect to the MCP server in your environment.
+- An organization can also require users to sign in with OAuth instead of API keys. The MCP server then refuses API keys, and you need an AI assistant that supports OAuth sign-in. Ask your administrator whether OAuth is set up for the MCP server in your environment.
 :::
 
 ## Configure your AI assistant
@@ -223,6 +239,44 @@ The MCP URL and your credentials are the same on every record's Getting Started 
 
 :::
 
+## Read documents and log results {#read-and-log}
+
+Your AI assistant works with the same access you have in the {{< var validmind.platform >}}:
+
+- To see which documents a record has and how they are structured, you need access to the record. To read their content, you also need permission to read that document type.
+- To write text, you need a stakeholder role on the record with permission to update that document type.[^6]
+- To log metrics or upload figures, you need a stakeholder role on the record with permission to update at least one of its document types.
+- [{{< fa hand >}} Customer Admins]{.bubble} can read and log on every record.
+- Nobody can log to an archived record.
+
+::: {.panel-tabset}
+
+### Read documents
+
+- Text that still matches the template default is reported as unedited, without its wording.
+- Parts of a test result that are hidden in the document, such as its tables or figures, are left out.
+- The 20 most recent values are returned for a metric, or up to 100 if your assistant asks for more. Metric values are not available for saved versions of a document.
+- Long text and tables are shortened to 20,000 characters unless your assistant asks for more.
+- For documents made of uploaded files, your assistant gets links to the files instead of sections and blocks.
+
+### Write text
+
+- Text can only be written to a text block that is already in the document. Saved versions and documents made of uploaded files are read-only.
+- Writing replaces the content of the block and saves a revision named Revision from API, unless your assistant gives it another name.
+
+### Log metrics
+
+- Each value is added to the metric's history on the record.
+- A logged value cannot be changed. Logging the same metric again with the same date and time keeps the original value.
+- A value logged as not passed sends the same alerts and starts the same workflows as a threshold breach logged with the {{< var validmind.developer >}}.[^7]
+
+### Upload figures
+
+- Figures must be PNG, JPEG, or SVG images of up to 5 MB, unless your environment sets a different limit.
+- Uploading a figure does not place it in a document. To show it in a document, ask your assistant to link to the figure in a text block.
+
+:::
+
 ## Troubleshooting
 
 ::: {.panel-tabset}
@@ -235,9 +289,19 @@ The MCP URL and your credentials are the same on every record's Getting Started 
 
 ### Authentication errors (401 or 403)
 
-- Confirm your API key and secret are correct.
-- Check that your API credentials have not expired.
-- Verify your account has the necessary permissions to access the requested resources.
+The MCP server checks your API key and secret when your assistant connects. If the check fails, the assistant cannot connect or list any tools:
+
+| Message | What to do |
+|---|---|
+| `Invalid API credentials` | Confirm that your API key and secret are correct and have not expired. |
+| `API key auth requires both X-API-KEY and X-API-SECRET headers` | Add the missing header to your configuration. |
+| `X-API-KEY header is malformed` or `X-API-SECRET header is malformed` | Remove spaces, line breaks, or other extra characters from the value. |
+| `API credentials are not authorized` | Ask your administrator whether your user and organization are active, and whether your organization requires OAuth sign-in instead of API keys. |
+| `Unable to verify API credentials` | The platform could not be reached to check your key. Wait briefly, then reconnect. |
+: API key messages from the MCP server {.hover tbl-colwidths="[45,55]"}
+
+- If you connect but a request is denied, verify that your account has the necessary permissions to access the requested resources.
+- A key that is revoked can keep working in a connected assistant for up to one minute.
 
 ### MCP server not appearing in Cursor
 
@@ -260,3 +324,5 @@ The MCP URL and your credentials are the same on every record's Getting Started 
 [^3]: [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 [^4]: [Manage inventory record types](/guide/inventory/manage-inventory-record-types.qmd)
 [^5]: [Working with the inventory](/guide/inventory/working-with-the-inventory.qmd#search-filter-and-sort-records)
+[^6]: [Manage record stakeholder types](/guide/configuration/manage-record-stakeholder-types.qmd#manage-stakeholder-type-permissions)
+[^7]: [Trigger workflows on threshold breach](/guide/monitoring/trigger-workflows-on-threshold-breach.qmd)
