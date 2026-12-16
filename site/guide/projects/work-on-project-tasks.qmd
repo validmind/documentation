@@ -1,0 +1,187 @@
+---
+# Copyright © 2023-2026 ValidMind Inc. All rights reserved.
+# Refer to the LICENSE file in the root of this repository for details.
+# SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
+title: "Work on project tasks"
+description: "Work through each check: draft its note with AI or write it yourself, review the evidence behind it, raise findings, and sign it off."
+date: last-modified
+---
+
+Work through the project one check at a time. For each task, have {{< var vm.product >}}'s agent draft the note from the record's evidence or write it yourself, check the sources behind each statement, raise findings where the evidence falls short, and sign the note off when you're satisfied. The agent does the first pass; what the note says, and whether it is done, is your decision.
+
+::: {.attn}
+
+## Prerequisites
+
+- [x] {{< var link.login >}}
+- [x] Projects are enabled for your organization.[^1]
+- [x] The project has tasks.[^2]
+- [x] Your stakeholder type on the record can update projects of this type.[^3]
+- [x] To run tasks with AI, AI capabilities are enabled for your organization, and you can read the record's documentation on a Development project, or its validation report on a Validation project.
+
+:::
+
+## Open a task {#open-a-task}
+
+On the project page, select the **Tasks** tab and click a task. Tags on each task show where it stands:
+
+- **Not Started** — The task has no note yet.
+- **Review** — An AI draft is waiting for your review.
+- **Evidence updated** — Evidence the note relies on has changed since it was drafted.
+- A green check — The note is signed off.
+- A comment count — The task has open comments.
+
+The task page shows the project's tasks on the left so you can move between them, the task's instructions and note in the middle, and Valerie on the right.
+
+## Write a note {#write-a-note}
+
+Click **Edit Note**, or click the note, and write. The note saves when you click away from it.
+
+A note records what you checked, what the evidence shows, and your conclusion. You can write it yourself, edit an AI draft, or ask Valerie to propose changes to it.[^4]
+
+## Run tasks with AI {#run-tasks-with-ai}
+
+Have {{< var vm.product >}}'s agent work through a task: it reads the evidence for the task, follows the task's instructions, and drafts the note, citing the source of each statement. On a Validation project it writes as the validator and can suggest findings. On a Development project it writes the developer's note. For everything the agent reads, see [Use AI in projects](use-ai-in-projects.qmd#what-a-task-run-reads).
+
+### Run one task
+
+1. On the task page, click **Run Task**.
+
+2. (Optional) Under **Instructions**, add instructions for this run, such as what to focus on.
+
+3. (Optional) Click **{{< fa plus >}}** to add the record's files, documents or artifacts as context: **Add Files to Context**, **Add Documents to Context** or **Add Artifacts to Context**.
+
+   The project's linked documents and artifacts are already selected. On a Validation project, the record's model documentation is also selected: clear it to run without it. Files and artifacts share a limit of 20 context items.[^5]
+
+4. Click **Run Task**.
+
+   A run takes about a minute. You can follow its progress, or click **Stop Run** to stop it. Closing the dialog also stops the run.
+
+5. When the draft is ready, review it.[^6]
+
+### Run every task
+
+1. On the project page, click **Run Tasks** in the panel on the right.
+
+2. (Optional) Add instructions and context, as for a single task. They apply to every task.
+
+3. Click **Run Tasks**.
+
+   Every task that isn't already running is run. The dialog shows each task's progress: Waiting to run, Running, Drafted or Failed. You can close it and come back, or click **Stop Run** to stop the runs that haven't finished. Drafts already written are kept.
+
+4. Review the drafts: click **Approve** or **Reject** on each task, or **Approve all** to approve every drafted task at once.
+
+If a task fails, start a new run to try it again.
+
+If you can't run tasks with AI, hover over **Run Task**, or read the **Run Tasks** panel, to see why, such as "You cannot read this project's evidence, so its tasks cannot run with AI."
+
+## Review a draft {#review-a-draft}
+
+A draft never replaces a note until you approve it. While a draft waits, the task shows a **Review** tag and the button reads **Review Draft**.
+
+1. Click **Review Draft**, or review the draft shown on the task page.
+
+2. Read the draft, compare it with the current note,[^11] and check the source behind each statement.[^12]
+
+3. Choose what to do with the draft:
+
+   - **Approve** — The draft becomes the task's note. If the task already has a note, you are asked to confirm that the draft replaces it. Approving a draft also signs the note off.[^7]
+   - **Reject** — The draft and the findings it suggested are dropped. The current note stays as it was.
+
+Approving or rejecting a draft is recorded in the audit log, with whether the draft came from a task run or from Valerie.
+
+## Compare a draft with the current note {#compare-with-current}
+
+When a task already has a note, a new draft shows you exactly what it would change before you decide:
+
+- Passages that are new or changed since the current note are highlighted in the draft.
+- Click **Compare with current** to see the current note next to the draft, and **Hide comparison** to close it.
+- When the draft comes from Valerie, it starts with **What Valerie changed**, a list of the changes she made.
+
+![A new draft with the passages that differ from the current note highlighted](/guide/projects/compare-with-current.png){fig-alt="A screenshot of a drafted note with each new or changed paragraph highlighted, source numbers at the end of each paragraph and the Compare with current button" .screenshot}
+
+Nothing in the current note changes until you approve the draft. Approving it over an existing note asks you to confirm with **Yes, Replace Content**.
+
+Plans work the same way: when Valerie proposes changes to the plan, each change is tagged and you can compare it with the current plan before you save.[^13]
+
+## Check the sources behind a note {#check-sources}
+
+A note drafted with AI shows where each statement comes from, so you can verify it instead of trusting it:
+
+- **Source markers** — Each paragraph that rests on evidence ends with the numbers of its sources, such as **2, 4**. Click them to see those sources, and click a source to open it.
+- **Source list** — Below the note, a numbered list of every source the note cites: test results, document sections, record fields, metrics, files, artifacts, or other tasks' notes. Click a source to open it.
+- **Only what was read** — A note can only cite evidence the agent actually read during the run. A citation to anything else is removed.
+
+![A note's source markers, opened to show the test results a paragraph rests on](/guide/projects/note-sources.png){fig-alt="A screenshot of an AI-drafted note with a paragraph's source numbers clicked, listing the two test results it cites" .screenshot}
+
+The note's **AI Draft** tag shows the AI model that drafted it, who requested it and when it was accepted, the evidence it used, and all the evidence the agent reviewed, including evidence it didn't use. If someone edited the note afterwards, it also says "Edited since drafted with AI."
+
+Sources are shown to people who can read the project's evidence.
+
+## Keep notes current when evidence changes {#evidence-updated}
+
+When evidence that an AI-drafted note relies on changes, such as a test result with new values, an updated metric, or an edited document or artifact used as context, the task is marked **Evidence updated**. Click the note's **Evidence updated** tag to see what changed under **Evidence has changed**, then click **Rerun Task** to draft the note again, or update it yourself. The new draft can be compared with the current note before you approve it.
+
+Only notes drafted with AI are checked. A note you wrote yourself is never flagged.
+
+## Raise findings {#raise-findings}
+
+On a Validation project, a task run or Valerie can suggest findings where the evidence falls short, such as a validation issue, a model limitation or a policy exception. Suggestions show under **Suggested findings** on the task, each with its severity, evidence and where it came from. Suggestions that come with a draft are added when you approve the draft and dropped when you reject it.
+
+A suggestion is not a finding yet. For each one:
+
+- Click **Create Finding** to open the usual finding form, prefilled from the suggestion. Check it, change what you need, and save it. The finding is linked to the task it came from.[^8]
+- Click **Dismiss** if it doesn't apply. A dismissed suggestion isn't suggested again for that task.
+
+![Findings suggested by a task run, each with its severity and evidence](/guide/projects/suggested-findings.png){fig-alt="A screenshot of two suggested validation issues on a task, each with a severity, a description, its evidence and the Dismiss and Create Finding buttons" .screenshot}
+
+## Link artifacts to a task {#link-artifacts-to-a-task}
+
+In the task's **Artifacts** section, link the record's artifacts the task works with, such as an existing finding it follows up on, or create a new one from the task. Findings raised from the task's suggestions show here too.
+
+An artifact linked to a task is also listed on the project's **Artifacts** tab, and is selected as context when you run the task. To take an artifact off the task but keep it on the project, select **Remove from Task**. To remove it from the project, select **Unlink from Project**. Neither deletes the artifact.[^9]
+
+## Sign off a note {#sign-off-a-note}
+
+When a task's note is complete, set the task's status to **Done**. Signing off records your name and the date under the note: "Reviewed by" followed by your name.
+
+- The status appears once the task has a note. Set it back to **In Progress** to withdraw the sign-off.
+- Editing a signed-off note withdraws the sign-off. The note shows "Edited since reviewed by" with the last reviewer until someone marks it **Done** again.
+- Approving an AI draft also signs the note off.
+
+Signing off is recorded in the record's activity, and both signing off and withdrawing a sign-off are recorded in the audit log.[^10]
+
+## What's next
+
+- [Use AI in projects](use-ai-in-projects.qmd)
+- [Discuss project tasks](discuss-project-tasks.qmd)
+- [Draft documents with AI](/guide/documentation/draft-documents-with-ai.qmd#draft-from-a-project)
+
+
+<!-- FOOTNOTES -->
+
+[^1]: If you don't see **{{< fa briefcase >}} Projects** in the left sidebar, contact [{{< var vm.product >}} support](/support/support.qmd).
+
+[^2]: [Plan project tasks](plan-project-tasks.qmd)
+
+[^3]: [Working with projects](working-with-projects.qmd#who-can-see-and-change-a-project)
+
+[^4]: [Use AI in projects](use-ai-in-projects.qmd#ask-valerie-about-a-task)
+
+[^5]: [Draft documents with AI](/guide/documentation/draft-documents-with-ai.qmd#add-files-as-context)
+
+[^6]: [Review a draft](#review-a-draft)
+
+[^7]: [Sign off a note](#sign-off-a-note)
+
+[^8]: [Log artifacts](/guide/validation/log-artifacts.qmd)
+
+[^9]: [Add files, documents and artifacts to projects](add-project-context.qmd#link-artifacts)
+
+[^10]: [View record activity](/guide/reporting/view-record-activity.qmd)
+
+[^11]: [Compare a draft with the current note](#compare-with-current)
+
+[^12]: [Check the sources behind a note](#check-sources)
+
+[^13]: [Plan project tasks](plan-project-tasks.qmd#plan-with-valerie)
