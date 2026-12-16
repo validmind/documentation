@@ -44,8 +44,8 @@ Typical **Manual review** pattern: earlier in the intake workflow, a reviewer ch
 ### {{< fa expand >}} Create Artifact
 <span id="create-artifact">
 
-- Creates an artifact on the inventory record the workflow is running against.
-- Available on **inventory record workflows only**. An artifact created by this step starts its own artifact workflow, so artifact workflows cannot themselves create artifacts.
+- Creates an artifact on the inventory record the workflow is running against. On an artifact workflow, the new artifact is created on the artifact's parent record.
+- Available on record workflows and artifact workflows.
 - Requires an artifact type that applies to the workflow's inventory record type.^[[Manage artifact types](/guide/validation/manage-artifact-types.qmd)]
 
 | Field | Description |
@@ -70,6 +70,25 @@ Note also that when a condition on this step does not pass, the workflow does no
 :::
 
 An artifact created by this step shows the workflow as its creator in the activity feed, and its detail page shows a **Source** section naming the workflow that raised it, what triggered that workflow, when the artifact was raised, and a link to the run that created it.
+
+#### Artifact chains {#create-artifact-chains}
+
+If the new artifact's type has a workflow that starts On Artifact Registration, creating the artifact starts that workflow.^[[Add new workflows](/guide/workflows/configure-workflows.qmd#add-new-workflows)] That workflow can create another artifact, which forms a chain. A chain can be at most three artifacts long, counting the first:
+
+1. The first artifact is any artifact that was not created by an artifact workflow, for example one logged by a person or created by a record workflow.
+2. A workflow running on the first artifact creates the second.
+3. A workflow running on the second artifact creates the third.
+
+When a workflow running on the third artifact reaches a **{{< fa expand >}} Create Artifact** step, the step creates nothing and the workflow continues to its next step. The limit is on the length of the chain, so a workflow can still create several artifacts from the same artifact.
+
+#### When the step creates nothing {#create-artifact-not-created}
+
+If the step can't create the artifact, the workflow continues without it. To find out why, check either of these places:
+
+- **Activity** — The record's activity shows `Step Create Artifact did not create an artifact. The workflow carried on.` followed by the reason.^[[View record activity](/guide/reporting/view-record-activity.qmd)] On an artifact workflow, the entry also appears on the Activity tab of the artifact the workflow ran on.
+- **Step Detail** — The Step Detail panel for the step on the workflow shows the same reason.
+
+At the chain limit, the reason is `This artifact is the last in a chain of artifacts created by artifact workflows, and a chain can be at most 3 artifacts long, counting the first.`
 
 ### {{< fa tag >}} Artifact Status Change
 <span id="artifact-status-change">
@@ -478,9 +497,9 @@ Sends a HTTP request with optional additional conditions.^[[Conditional step req
 
 [^artifact-text]: Use the rich text editor to compose your **Title** and **Description**:
 
-    1. Include optional details about the record the workflow is running on using the **{ } Insert Variable** drop-down.
+    1. Include optional details about the record the workflow is running on using the **{ } Insert Variable** drop-down. On an artifact workflow, a group named after the workflow's artifact type also offers the fields of the artifact the workflow is running on, including its custom fields. Attachments fields are not offered.
     2. In a workflow started by a monitoring threshold breach, a **Monitoring Breach** group also offers the metric that breached, its value, and its thresholds — see [Trigger workflows on threshold breach](/guide/monitoring/trigger-workflows-on-threshold-breach.qmd#include-breach-details-in-an-artifact-or-a-notification).
-    3. Variables that cannot be filled in for this step are not offered. There is no recipient here, so no recipient variable is available, and the artifact does not exist yet when its text is composed. Link variables are not offered either: a link is written differently for each reader, and this step's text is stored once for everyone to read.
+    3. Variables that cannot be filled in for this step are not offered. There is no recipient here, so no recipient variable is available, and the new artifact does not exist yet when its text is composed. Link variables are not offered either: a link is written differently for each reader, and this step's text is stored once for everyone to read.
 
     **Title** is stored as plain text, so any formatting you apply to it is discarded. **Description** keeps its formatting, as it does everywhere else an artifact's description is edited.
 
@@ -515,6 +534,10 @@ Transitions a record into another stage.
 #### {{< fa layer-group >}} Inventory Record Type Change
 
 Converts a record to a different inventory record type in place (for example Intake → Agent).
+
+#### {{< fa expand >}} Create Artifact
+
+Creates an artifact on the inventory record. Record and artifact workflows only.
 
 #### {{< fa tag >}} Artifact Status Change
 
