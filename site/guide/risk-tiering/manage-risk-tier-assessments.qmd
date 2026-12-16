@@ -39,7 +39,7 @@ If no active template exists for the record's type, a new assessment cannot be c
 
 ## Review factor scores
 
-The assessment detail page is organized into sections that together show how the record's current inventory field values translate into a risk tier. Which sections appear depends on the template's calculation method: a Rules template shows **Tier Assignment Rules** instead of the **Factor Score Breakdown** and **Risk Tier Thresholds**.
+The assessment detail page is organized into sections that together show how the record's current inventory field values translate into a risk tier. Which sections appear depends on the template's calculation method: a Rules template shows **Tier Assignment Rule Fields** and **Tier Assignment Rules** instead of the **Factor Score Breakdown** and **Risk Tier Thresholds**.
 
 ### Risk Factors
 
@@ -51,7 +51,15 @@ Expand a factor to see its components. For each component you can see:
 - A scoring explanation — **This value scores X → matches [rule]** — showing which scoring rule matched and what score level it produced.
 - An **ℹ** icon that opens a popover with the field description and **Recent Field Activity** (a log of recent updates to that field with View Details links).
 
-If a field value has changed since the assessment was last published, the updated value and score are reflected immediately.
+On a draft, you can edit the fields here. Changes save to the record, and the scores update immediately. Fields you don't have permission to edit are read-only.
+
+A published assessment is read-only and keeps the values and scores it was published with. If a field has changed on the record since then, the assessment marks it. See [Review answers that changed after publishing](#changed-answers).
+
+### Tier Assignment Rule Fields {#tier-assignment-rule-fields}
+
+For a template that uses the Rules method, the **Tier Assignment Rule Fields** section lists the inventory fields that the tier assignment rules read, with their current values. Fields that also belong to a risk factor appear under **Risk Factors** only.
+
+On a draft, fill in any empty fields here. No tier is calculated while one of them is empty. Fields you don't have permission to edit are read-only.
 
 ### Factor Score Breakdown
 
@@ -134,6 +142,30 @@ When an assessment is published, the record's **Assessed Risk Tier** inventory f
 The field displays the tier using the same badge style used throughout the Risk Tier Engine. A **See Assessment** link appears directly below it, allowing anyone viewing the record to navigate to the published assessment in one click.
 
 The Assessed Risk Tier field coexists with the legacy **Tier** field on the record. The legacy Tier field remains manually managed and independent of the assessment outcome.
+
+## Review answers that changed after publishing {#changed-answers}
+
+The answers in an assessment are inventory fields on the record, so they can change after the assessment is published. For example, someone edits a field, or answers the questions in a workflow step without submitting it. The published tier stays the same until you publish a new version.
+
+When a field used by the active assessment's risk factors no longer matches its published value, this warning appears: "One or more inventory record fields used in the active assessment have changed since it was published." Anyone who can view the record's risk tier assessments sees it:
+
+- On the record details page, under **Assessed Risk Tier**.
+- At the top of the **Risk Tier Assessments** tab, unless the tab is already warning that the assessment uses an outdated template.
+
+To review the changes:
+
+1. On the record details page, click **See Assessment** in the warning to open the active assessment.
+2. Expand the risk factors marked with {{< fa triangle-exclamation >}}. Each changed field is tagged Changed since publication and shows its current value below the published one.
+3. Decide whether the tier needs to change:
+
+    - If the new values are correct, [create a new version](#create-a-new-version) and publish it.
+    - If a field was changed by mistake, set it back to its published value on the record.
+
+The warning clears when the values match again or the new version is published.
+
+:::{.callout-note}
+The warning doesn't cover fields that only a tier assignment rule or an override rule reads. For a Rules template, open the active assessment and check **Tier Assignment Rule Fields** for fields tagged Changed since publication.
+:::
 
 ## Create a new version
 
