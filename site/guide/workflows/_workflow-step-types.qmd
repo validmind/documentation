@@ -56,7 +56,7 @@ Typical **Manual review** pattern: earlier in the intake workflow, a reviewer ch
 | **Description** (required) | The artifact's description. |
 | **Severity** (optional) | The severity assigned to the artifact. While a step uses a severity, that severity cannot be deleted in settings.^[[Manage artifact severities](/guide/validation/manage-artifact-severities.qmd)] |
 | **Assignee** (optional) | Who the artifact is assigned to. Leave it empty and the artifact is assigned to the user the workflow runs as — the workflow's author on a scheduled run, or the person whose action triggered it. |
-| **Artifact Fields** (optional) | Values for the artifact type's fields. If the artifact type marks a field as required on registration, give it a value here — the workflow cannot be saved until you do, because an artifact cannot be created without it. |
+| **Artifact Fields** (optional) | Values for the artifact type's fields. If the artifact type marks a field as required on registration, give it a value here — the workflow cannot be saved until you do, because an artifact cannot be created without it. This doesn't apply to fields the step can't set, such as Attachments fields, **Risk Area**, and **Due Date**. The artifact is created without them, even if they are required. |
 : **{{< fa expand >}} Create Artifact** step configuration {.hover tbl-colwidths="[40,60]"}
 
 ::: {.callout-important title="This step creates a new artifact every time it is reached"}
@@ -83,12 +83,21 @@ When a workflow running on the third artifact reaches a **{{< fa expand >}} Crea
 
 #### When the step creates nothing {#create-artifact-not-created}
 
-If the step can't create the artifact, the workflow continues without it. To find out why, check either of these places:
+If the step can't create the artifact, the workflow continues without it. Common reasons are:
 
-- **Activity** — The record's activity shows `Step Create Artifact did not create an artifact. The workflow carried on.` followed by the reason.^[[View record activity](/guide/reporting/view-record-activity.qmd)] On an artifact workflow, the entry also appears on the Activity tab of the artifact the workflow ran on.
+- The title or description is empty once its variables are filled in.
+- A value breaks a field rule.^[[Set field rules](/guide/validation/manage-artifact-fields.qmd#field-rules)]
+- The assignee isn't a member of the record's group.
+- The artifact the workflow is running on is the last in a [chain](#create-artifact-chains).
+
+To find out why, check either of these places:
+
+- **Activity** — The record's activity shows "Step Create Artifact did not create an artifact. The workflow carried on." followed by the reason.^[[View record activity](/guide/reporting/view-record-activity.qmd)] On an artifact workflow, the entry also appears on the Activity tab of the artifact the workflow ran on.
 - **Step Detail** — The Step Detail panel for the step on the workflow shows the same reason.
 
-At the chain limit, the reason is `This artifact is the last in a chain of artifacts created by artifact workflows, and a chain can be at most 3 artifacts long, counting the first.`
+At the chain limit, the reason is "This artifact is the last in a chain of artifacts created by artifact workflows, and a chain can be at most 3 artifacts long, counting the first."
+
+If the artifact is created but a value couldn't be filled in, the Step Detail panel shows a warning that names it.
 
 ### {{< fa tag >}} Artifact Status Change
 <span id="artifact-status-change">
