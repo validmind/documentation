@@ -319,6 +319,7 @@ The Workflow group in the Insert Variable drop-down adds details about the workf
 
 - Allows diverging paths based on conditional requirements.
 - A `default` branch will be automatically included as a catch-all `else` path to ensure that your conditional logic is complete.
+- Only one path runs. If a record meets the conditions of more than one path, the workflow follows the first of them, in the order the paths are listed on the Configure Condition Branch modal. Write conditions that don't overlap. The `default` path runs only when no other path matches.
 
 ::: {.callout-important}
 Workflows cannot be saved until condition branches are connected to other steps.
@@ -342,7 +343,7 @@ Besides custom fields, the conditions of a branch can use the record's default f
 | Field | Compare with |
 |---:|---|
 | Tier | Tier 1, Tier 2, Tier 3, or Tier 4. |
-| Assessed Risk Tier | A tier from the active risk tier template of the workflow's inventory record type.^[[Manage risk tier templates](/guide/risk-tiering/manage-risk-tier-templates.qmd)] On risk tier assessment workflows, this field is listed under Risk Assessment Field and reads the tier of the assessment the workflow is running on. |
+| Assessed Risk Tier | A tier from the active risk tier template of the workflow's inventory record type.^[[Manage risk tier templates](/guide/risk-tiering/manage-risk-tier-templates.qmd)] On risk tier assessment workflows, this field is listed under Risk Assessment Field and reads the tier of the assessment the workflow is running on. The branch matches the tier by name. If you rename a tier in a new version of the template, update the conditions that use it. |
 | Business Unit | One of your organization's business units.^[[Set up your organization](/guide/configuration/set-up-your-organization.qmd#manage-business-units)] |
 | Use Case | One of your organization's use cases.^[[Set up your organization](/guide/configuration/set-up-your-organization.qmd#manage-use-cases)] |
 | Is Vendor Model | A checkbox. A record where this field was never set counts as unchecked. |
@@ -351,6 +352,7 @@ Besides custom fields, the conditions of a branch can use the record's default f
 : Default record fields for the **{{< fa maximize >}} Condition Branch** step {.hover tbl-colwidths="[25,75]"}
 
 - Fields with a list of values can be compared with `=` or `!=`. Is Vendor Model can only be compared with `=`.
+- An empty field matches `!=`. For example, a record with no business unit meets the condition Business Unit `!=` Retail.
 - The branch reads each field when the workflow reaches it. If an earlier step in the workflow changes a field, the branch uses the new value.
 - A field with no values to choose from is grayed out at the bottom of the list. Hover over it to see why, for example because the inventory record type has no active risk tier template.
 - Conditions on other step types do not offer these default fields.
