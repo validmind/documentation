@@ -19,16 +19,16 @@ This page covers creating an assessment, reviewing factor scores, publishing, ma
 
 ## Access risk tier assessments
 
-Open a record from the **Model Inventory** and select the **Risk Tier Assessments** tab. The tab shows:
+Open a record from the inventory and click **Risk Assessments** in the record's left sidebar. The page shows:
 
 - **Active Template** — the currently published template displayed at the top of the page. Any new assessment or new version is automatically linked to this template version.
 - The list of assessments for this record, with columns: Name, Template, Status, Tier, Last Updated, Last Updated By.
 
-The list defaults to hiding Archived assessments. Remove the **Status not in Archived** filter to see the full history.
+The list shows the current version of each assessment, plus any draft in progress. Archived assessments are hidden by default. Remove the **Status** filter to include them. To see earlier versions, see [View version history](#view-version-history).
 
 ## Create an assessment
 
-1. Click **+ Add Risk Tier Assessment**.
+1. Click **{{< fa plus >}} Add Risk Assessment**.
 2. Enter a **Name** — for example: "Annual Review 2025" or "Post-remediation check".
 3. Enter an optional **Description**.
 4. Click **Save**. The assessment is created in **Draft** status and automatically linked to the current Active Template version. The template version is locked in at this point — subsequent template updates do not affect this assessment.
@@ -115,15 +115,16 @@ The sidebar on the assessment detail page shows:
 
 Actions available from the sidebar depend on the assessment's status:
 
-- **Draft** — Publish button to publish the assessment.
-- **Active** — **Create New Version** to start a new draft, and **Archive Assessment** to manually archive.
+- **Draft** — **Edit Details**, **Publish Assessment**, and **Delete Assessment**.
+- **Active** — **Create New Version** to start a new draft, when no draft is in progress, and **Archive Assessment** to manually archive.
+- **Archived** — **Create New Version** and **Delete Assessment**, on the latest version only.
 
 ## Publish an assessment
 
 When you are satisfied with the factor scores and the calculated tier:
 
-1. Click **Publish** in the sidebar.
-2. Confirm the publish. The assessment moves to **Active**, receives a version number (v1, v2, …), and becomes the record's current official risk tier. The record's **Assessed Risk Tier** field is updated automatically — see [Assessed Risk Tier field](#assessed-risk-tier-field) below.
+1. Click **Publish Assessment** in the sidebar.
+2. Click **Publish Assessment** to confirm. The assessment moves to **Active**, receives a version number (v1, v2, …), and becomes the record's current official risk tier. The record's **Assessed Risk Tier** field is updated automatically — see [Assessed Risk Tier field](#assessed-risk-tier-field) below.
 
 Only one assessment can be Active per record at a time.
 
@@ -132,7 +133,7 @@ Publishing is unavailable until every required input is complete and a tier can 
 If a [risk tiering workflow](set-up-risk-tiering-workflows.qmd) is configured to start on publish for this record type, publishing also starts a governance review of the published version. Publishing a new version ends any still-running review of the previous version and starts a fresh one.
 
 :::{.callout-note}
-An assessment can only be published against an **Active** template version. If the template linked to your assessment has since been archived, you must migrate to the current template before publishing (see [Migrate a stale assessment](#migrate-a-stale-assessment)).
+An assessment can only be published against an **Active** template version. If the template linked to your assessment has since been archived, you must move to the current template before publishing (see [Migrate a stale assessment](#migrate-a-stale-assessment)).
 :::
 
 ## Assessed Risk Tier field
@@ -150,7 +151,7 @@ The answers in an assessment are inventory fields on the record, so they can cha
 When a field used by the active assessment's risk factors no longer matches its published value, this warning appears: "One or more inventory record fields used in the active assessment have changed since it was published." Anyone who can view the record's risk tier assessments sees it:
 
 - On the record details page, under **Assessed Risk Tier**.
-- At the top of the **Risk Tier Assessments** tab, unless the tab is already warning that the assessment uses an outdated template.
+- At the top of the record's **Risk Assessments** page, unless the page is already showing that the assessment uses an outdated template.
 
 To review the changes:
 
@@ -181,10 +182,10 @@ When a record's risk profile changes and a re-evaluation is needed:
 To manually retire the active assessment without publishing a new version:
 
 1. Open the active assessment and click **Archive Assessment** in the sidebar.
-2. Confirm. The assessment moves to **Archived**.
+2. Review the warning, then click **Archive Assessment** to confirm. Workflows running on the assessment are stopped, and the assessment moves to **Archived**.
 
 :::{.callout-note}
-Archiving leaves the record without an active assessment. The **Assessed Risk Tier** inventory field will no longer reflect a current determination until a new assessment is published.
+Archiving leaves the record without an active assessment. The **Assessed Risk Tier** field is cleared until another assessment is published.
 :::
 
 ## Understand stale assessments
@@ -193,30 +194,34 @@ An assessment becomes **stale** when the template version it was created against
 
 - **Active assessments** are never marked stale — a published assessment's methodology is frozen at the version it was published against.
 - **Draft assessments** are marked stale when their linked template version is no longer active.
-- A stale draft **cannot be published** until it is on the current active template version — create a new version to move it there (see [Migrate a stale assessment](#migrate-a-stale-assessment)).
+- A stale draft **cannot be published** and can't be moved to the current template. Delete it and create a new one (see [Migrate a stale assessment](#migrate-a-stale-assessment)).
 
-Stale assessments are flagged with a warning banner in the assessment detail view.
+A stale draft shows a **New template version available** message at the top of its page.
 
 ## Migrate a stale assessment
 
-There is no in-place "use latest template" action. To move an assessment onto the current active template, create a new version — the new version is automatically linked to the latest active template.
+A stale draft can't be switched to the current template. Replace it with a new draft, which is automatically linked to the current active template version:
 
-1. Open the assessment and click **Create New Version** in the sidebar (see [Create a new version](#create-a-new-version)).
-2. The new **Draft** is automatically linked to the current active template version. Previously entered values are carried forward for fields that exist in both versions; fields removed from the new template are cleared, and new fields appear as not set.
-3. Review the updated factor scores and calculated tier.
-4. Publish as normal.
+1. Open the stale draft and click **Delete Assessment**, then click **Delete** to confirm.
+2. Create the new draft:
+
+    - If the record has an active assessment, open it and [create a new version](#create-a-new-version).
+    - If it doesn't, [create an assessment](#create-an-assessment).
+
+3. Review the factor scores and calculated tier. Answers are saved on the record, so fields that the current template also uses are already filled in.
+4. [Publish the assessment](#publish-an-assessment).
 
 ## View version history
 
-The **Assessment Version** dropdown in the sidebar gives access to all versions of the current assessment. Remove the Archived filter on the **Risk Tier Assessments** tab to see the full history across all statuses. Archived assessments remain readable at any time for audit and comparison purposes.
+Open the assessment and use the **Assessment Version** dropdown in the sidebar to see all of its versions. The list on the **Risk Assessments** page shows only the current version of each assessment and any draft in progress. Archived assessments remain readable at any time for audit and comparison purposes.
 
-## Delete a draft assessment
+## Delete an assessment
 
-1. Open the draft assessment and click **Delete**.
-2. Confirm. The assessment is permanently removed.
+1. Open the assessment and click **Delete Assessment**.
+2. Click **Delete** to confirm. The assessment is permanently removed.
 
 :::{.callout-note}
-Only **Draft** assessments can be deleted. Active and Archived assessments are permanent audit artifacts and cannot be deleted.
+Deleting a draft removes only that draft. You can also delete an archived assessment from its latest version, which removes all of its versions. An assessment can't be deleted while any of its versions is active.
 :::
 
 ## What's next
