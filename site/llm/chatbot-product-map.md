@@ -717,7 +717,7 @@
 - `/guide/monitoring/enable-monitoring.html`
   - Sections: Prerequisites; Steps; 1. Get monitoring code snippet; 2. Select monitoring template; 3. Run code snippet; A template must already be applied to your selected document to populate monitoring test results in the }.; What's next
 - `/guide/monitoring/review-monitoring-results.html`
-  - Sections: Prerequisites; Steps; Example monitoring test results; [} Satisfactory]; [} Requires Attention]
+  - Sections: Prerequisites; Steps; Investigate a failed check; Compare prediction distributions; View example drift results; [} Satisfactory]; [} Requires Attention]
 - `/guide/monitoring/work-with-metrics-over-time.html`
   - Sections: **Log metrics over time }**; Prerequisites; Add metrics over time; Add integration metrics; Use the global time range; View metric over time metadata
 - `/guide/monitoring/set-thresholds-and-alerts.html`
