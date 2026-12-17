@@ -637,7 +637,7 @@
 **Docs (related):**
 
 - `/guide/workflows/introduction-to-workflows.html`
-  - Sections: Workflow elements; What's next
+  - Sections: Workflow elements; Follow a lending review; What's next
 - `/guide/workflows/workflow-step-types.html`
 - `/guide/workflows/conditional-step-requirements.html`
   - Sections: Prerequisites; Configure conditional requirements
@@ -646,7 +646,7 @@
 - `/guide/workflows/manage-record-stages.html`
   - Sections: Prerequisites; Add record stages; Edit or delete record stages
 - `/guide/workflows/configure-workflows.html`
-  - Sections: Prerequisites; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; Workflow steps relationship unclear on your canvas?; 4. Publish workflow; Clone existing workflows
+  - Sections: Prerequisites; Route a lending application for review; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; 4. Publish workflow; Clone existing workflows
 
 #### `/settings/workflows` — Workflows
 
@@ -658,7 +658,7 @@
 **Docs (related):**
 
 - `/guide/workflows/introduction-to-workflows.html`
-  - Sections: Workflow elements; What's next
+  - Sections: Workflow elements; Follow a lending review; What's next
 - `/guide/workflows/workflow-step-types.html`
 - `/guide/workflows/conditional-step-requirements.html`
   - Sections: Prerequisites; Configure conditional requirements
@@ -667,7 +667,7 @@
 - `/guide/workflows/manage-record-stages.html`
   - Sections: Prerequisites; Add record stages; Edit or delete record stages
 - `/guide/workflows/configure-workflows.html`
-  - Sections: Prerequisites; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; Workflow steps relationship unclear on your canvas?; 4. Publish workflow; Clone existing workflows
+  - Sections: Prerequisites; Route a lending application for review; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; 4. Publish workflow; Clone existing workflows
 
 ## Main application
 
@@ -794,7 +794,7 @@
 **Docs (related):**
 
 - `/guide/workflows/introduction-to-workflows.html`
-  - Sections: Workflow elements; What's next
+  - Sections: Workflow elements; Follow a lending review; What's next
 - `/guide/workflows/workflow-step-types.html`
 - `/guide/workflows/conditional-step-requirements.html`
   - Sections: Prerequisites; Configure conditional requirements

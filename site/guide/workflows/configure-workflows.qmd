@@ -3,6 +3,7 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Configure workflows"
+description: "Build a workflow that routes an AI use case to the right reviewers and records the outcome."
 date: last-modified
 aliases:
   - /guide/set-up-model-workflows.html
@@ -10,7 +11,7 @@ aliases:
   - /guide/model-workflows/configure-model-workflows.html
 ---
 
-{{< include /guide/workflows/_configure-workflows.qmd >}}
+Define the trigger, the information reviewers need, and what should happen if they approve or reject the request. Follow the [commercial lending example](#lending-review) to route a record by risk tier, or [create a custom workflow](#create-custom-workflows) for your process.
 
 ::: {.attn}
 
@@ -22,13 +23,30 @@ aliases:
 
 :::
 
+## Route a lending application for review {#lending-review}
+
+In this example, the bank requires a business review for every application and an additional credit risk review for High tiers. The bank defines the stages, reviewers, and tier names. Adapt them to your own policy.
+
+1. [Create a record workflow](#add-new-workflows) for the application record type. Choose **On Inventory Record Registration** for new applications. For an existing application, you can use a manual trigger and [start the review from its record](manage-workflows.qmd#initiate-workflows).
+2. Add a **User Action** step. Under **Requested Fields**, [add a risk tier assessment](workflow-step-types.qmd#user-action-risk-tier-assessments). This requires risk tiering workflows and an active template for the record type. When the analyst submits the action, the step publishes the assessment. It skips the separate **On Risk Assessment Published** trigger.
+3. Add an [Approval](workflow-step-types.qmd#approval) step for the business reviewer. Include the purpose and assessment under **Fields to Review**. Connect rejection to an **Inventory Record Stage Change** step for *Changes requested*. Connect approval to a stage change for *Business review complete*.
+4. After *Business review complete*, add a [Condition Branch](workflow-step-types.qmd#condition-branch) on **Assessed Risk Tier**. Connect every path, including the default.
+
+| Path | Example use | Next step |
+|---|---|---|
+| Medium | The tool summarizes financial statements. | Change the record stage to *Approved*. |
+| High | The tool drafts a credit recommendation. | Request credit risk approval. Connect approval to *Approved* and rejection to *Changes requested* using stage change steps. |
+| Default | The tier matches neither path. | Change the stage to *Needs review* so the team can investigate. |
+
+Connect each final stage change to **End**. Before publishing, trace the [two lending scenarios](../risk-tiering/configure-risk-tier-calculation.qmd#lending-rules), both rejection paths, and the default path on the canvas. Check that only the intended approvals lead to *Approved*.
+
 ## Create custom workflows
 
-To set up a new custom workflow, you'll need to complete these four steps in sequence:
+Build the workflow in four steps.
 
 1. [Add a new workflow](#add-new-workflows) — Create a new workflow in `Draft` status.
-2. [Configure the workflow steps](#configure-workflow-steps) — Configure the workflow steps to define the workflow's logic.
-3. [Link the workflow together](#link-workflow-together) — Link the workflow steps together to define the workflow's flow.
+2. [Configure the workflow steps](#configure-workflow-steps) — Choose actions, conditions, and approvers.
+3. [Link the workflow together](#link-workflow-together) — Connect each outcome to its next step.
 4. [Publish the workflow](#publish-workflow) — Publish the workflow to make it available for use.
 
 ### 1. Add new workflows
@@ -43,14 +61,8 @@ To set up a new custom workflow, you'll need to complete these four steps in seq
 
 {{< include /guide/workflows/_link-workflow-together.qmd >}}
 
-<br>
-
-::: {.callout-button .pl4 .nt4}
-::: {.callout collapse="true" appearance="minimal"}
-### Workflow steps relationship unclear on your canvas?
-Click **Tidy Layout** at any time for a linear view of your workflow.
-
-:::
+::: {#workflow-steps-relationship-unclear-on-your-canvas .callout-tip title="Check the paths on the canvas"}
+Click **Tidy Layout** to arrange the steps in a linear view. Follow each branch from **Start** to **End**.
 :::
 
 ### 4. Publish workflow

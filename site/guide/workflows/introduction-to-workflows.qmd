@@ -3,41 +3,42 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Introduction to workflows"
+description: "Choose what needs review, route decisions by risk tier, and track the outcome on an inventory record."
 date: last-modified
-listing:
-  - id: workflow-elements
-    type: grid
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-    - workflow-step-types.qmd
-    - conditional-step-requirements.qmd
-    - workflow-states.qmd
 ---
 
-Records in your inventory transition through your organization's custom lifecycles via record stages, which are in turn manipulated via workflows.
+A workflow tells your team when a review starts, who needs to act, and what happens after a decision. For example, a bank might require an additional credit risk review when a tool goes from summarizing borrower statements to drafting credit recommendations.
 
-- Workflows are comprised of workflow steps,[^1] and have their own workflow states[^2] discrete from record stages.
-- Some step types allow you to define conditional requirements,[^3] providing flexible customization.
+- **Have a task?** [Open My Inbox](manage-workflow-tasks.qmd#view-workflow-tasks) to see what you need to do.
+- **Following a review?** [Find the workflow run](working-with-workflows.qmd#view-all-workflow-executions) or [check its history](manage-workflows.qmd#review-workflow-histories).
+- **Designing a review?** [Choose the workflow type and trigger](setting-up-workflows.qmd) before configuring steps.
 
 ## Workflow elements
 
-A workflow is comprised of an interplay of these elements:
+::: {#workflow-elements}
+A **workflow** defines the process. A **workflow execution**, or run, is one instance of that process. The same workflow can run separately for each application in the inventory.
 
-:::{#workflow-elements}
+| Question | Where to look | Lending example |
+|---|---|---|
+| What happens next? | [Workflow step](workflow-step-types.qmd) | A reviewer checks the proposed use. |
+| Which path applies? | [Conditional requirements](conditional-step-requirements.qmd) | A High tier calls for an additional credit risk review. |
+| Where is this review? | [Workflow state](workflow-states.qmd) | Awaiting credit risk review |
+| Where is the application in its lifecycle? | [Record stage](manage-record-stages.qmd) | Under review |
 :::
+
+A workflow can move between several states while the record stays in the same stage. Use an **Inventory Record Stage Change** step when the decision should update the record.
+
+## Follow a lending review
+
+1. A team registers the [financial statement summarizer](../../get-started/quickstart-ai-governance.qmd). The bank has configured a record workflow to start at registration.
+2. An analyst answers the risk questions and submits the action. The step publishes the assessment and updates **Assessed Risk Tier**.
+3. A **Condition Branch** uses the [bank’s example tiers](../risk-tiering/configure-risk-tier-calculation.qmd#lending-rules) to select the review path. A summary goes to the usual reviewer. A proposed credit recommendation also needs a credit risk reviewer.
+4. The workflow updates the record stage based on the decision. If a reviewer requests changes, the owner can check the workflow history before revising the proposal.
+
+The decision here concerns how the bank may use the application. The credit analyst remains responsible for the borrower’s credit recommendation.
 
 ## What's next
 
+- [Configure the lending review](configure-workflows.qmd#lending-review)
+- [Review an assessment or template separately](../risk-tiering/set-up-risk-tiering-workflows.qmd)
 - [Workflows and lifecycles FAQ](/faq/faq-workflows.qmd)
-- [Setting up workflows](setting-up-workflows.qmd)
-
-
-<!-- FOOTNOTES -->
-
-[^1]: [Workflow step types](workflow-step-types.qmd)
-
-[^2]: [Workflow states](workflow-states.qmd)
-
-[^3]: [Conditional step requirements](conditional-step-requirements.qmd)
