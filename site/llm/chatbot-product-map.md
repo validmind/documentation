@@ -467,7 +467,7 @@
 **Docs (related):**
 
 - `/guide/risk-tiering/working-with-risk-tiering.html`
-  - Sections: Overview; Key concepts; Lifecycle; Who does what; Where to access risk tiering; What's next
+  - Sections: Overview; Key concepts; How the calculation works; Lifecycle; Who does what; Where to access risk tiering; What's next
 - `/guide/risk-tiering/manage-risk-tier-templates.html`
   - Sections: Prerequisites; Access risk tier templates; Create a template; Select a tier calculation method; Define risk tier levels; Publish a template; Create a new version; Duplicate a template
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
@@ -484,7 +484,7 @@
 **Docs (related):**
 
 - `/guide/risk-tiering/working-with-risk-tiering.html`
-  - Sections: Overview; Key concepts; Lifecycle; Who does what; Where to access risk tiering; What's next
+  - Sections: Overview; Key concepts; How the calculation works; Lifecycle; Who does what; Where to access risk tiering; What's next
 - `/guide/risk-tiering/manage-risk-tier-templates.html`
   - Sections: Prerequisites; Access risk tier templates; Create a template; Select a tier calculation method; Define risk tier levels; Publish a template; Create a new version; Duplicate a template
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
