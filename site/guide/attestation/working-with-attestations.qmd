@@ -4,123 +4,64 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Working with attestations"
 date: last-modified
-listing:
-  - id: attestation-listing
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - manage-attestations.qmd
-      - submit-attestations.qmd
-      - review-attestations.qmd
-      - approve-attestations.qmd
+description: "Confirm ownership and intended use, review changes since the opening snapshot, and sign off on a submission."
 ---
 
 {{< include /guide/attestation/_attestations.qmd >}}
 
+For example, a bank asks the commercial lending team to confirm each quarter that the [financial statement summarizer](../../get-started/quickstart-ai-governance.qmd) still has the right owner, that analysts verify the figures, and that they still write the credit recommendations.
+
+- **Have a task?** Open **My Inbox → Tasks** and check the status in the [submission process](#how-does-the-attestation-process-work).
+- **Setting up a review?** [Configure a template and period](manage-attestations.qmd#add-attestation-templates) and [choose the questions](#how-do-i-create-meaningful-attestation-questionnaires).
+
 ## Key concepts
 
-{{< include /about/glossary/_attestation.qmd >}}
+The **period** sets the time window for the review. The **template** defines which records and artifacts to include, who participates, and what questions to ask. Each **submission** contains answers for a set of records.
 
-::: {.column-margin}
-::: {#attestation-faq}
-:::
-
-:::
+The opening **snapshot** shows what was on file when the period started. **View Live Data** opens the current record. Once the period is complete, you can [compare the opening and final snapshots](manage-attestations.qmd#view-attestations-dashboard). See the [attestation glossary](../../about/glossary/glossary.qmd#attestations) for definitions.
 
 ### Where do I access attestations?
 
-<!-- NR TO DO Ask Steven for better screenshot -->
-::: {.column-margin .mt5}
-![Sample attestations in progress](attestations-dashboard-progress.png){fig-alt="Attestation progress showing swimlane view" .screenshot}
+::: {.column-margin}
+![Attestations grouped by status](attestations-dashboard-progress.png){fig-alt="Attestation progress showing submissions in columns by status" .screenshot}
 :::
 
-When an attestation period is active or has been completed in the past, **{{< fa clipboard-check >}} Attestations** appears in the left sidebar. This centralized dashboard provides:
-
-- A swimlane view of all attestation submissions organized by status
-- Consolidated questionnaire responses across all submissions
-- Organization-wide snapshots of records, validation issues, and artifacts
-- Export capabilities for compliance reporting
-
-Attestation participants can also access their individual tasks via **{{< fa inbox >}} My Inbox** in the left sidebar, where tasks appear under the Tasks tab with the current attestation status.
-
-::: {.callout}
-The Attestations sidebar item appears only when there is _at least one_ active or completed attestation period. If your organization has not yet configured attestations, this option is not visible. If you have configured attestations but every period has a _future_ start date, the Attestations area stays empty until the first period becomes active.
-:::
+Open **Attestations** in the left sidebar and select a period to see progress, responses, and the records and findings in scope. If all periods start in the future, the dashboard has no submissions to show yet. It becomes available once there is an active or completed period.
 
 ### How does the attestation process work?
 
-Attestation on the {{< var validmind.platform >}} begins at the start of the attestation period after the process has been set up initially. The platform captures a snapshot of each record and its artifacts, preserving the state at that point in time. A second snapshot is captured when the attestation period is completed, enabling comparative analysis between the start and end states.
-
-Responsibilities for the attestation process are shared:
-
-::: {.tc}
 ```{mermaid}
-graph LR
-    subgraph Submitter
-        A["**Not Started**"] --> B["**In Progress**"]
-        B --> C["**Ready for Review**"]
-    end
-
-    subgraph Reviewer
-        C --> D["**Reviewed**"]
-        D -.-> B
-    end
-
-    subgraph Approver
-        D --> E["**Signed Off**"]
-    end
+flowchart TD
+    A["Not Started"] -->|Start Attestation| B["In Progress"]
+    B -->|Submit for Review| C["Ready for Review"]
+    C -->|Reject| B
+    C -->|Accept| D["Reviewed"]
+    D -->|Sign Off| E["Signed Off"]
 ```
 
-[The attestation process — Submitter, reviewer, and approver responsibilities]{.silver .small}
-:::
-
-The submitter is responsible for completing the questionnaire and addressing change requests. The reviewer is responsible for reviewing the questionnaire and requesting any necessary changes. The approver is responsible for signing off on the questionnaire.
-
-Plan your attestation periods ahead of time to ensure they can be completed on time. The start date must be today or a future date, and you cannot set a date in the past to trigger attestation retroactively.
+| Status | Who acts next | What to do |
+|---|---|---|
+| Not Started or In Progress | [Submitter](submit-attestations.qmd) | Check the snapshot, answer the questions, and submit for review. |
+| Ready for Review | [Reviewer](review-attestations.qmd) | Accept the answers or return them for revision. |
+| Reviewed | [Approver](approve-attestations.qmd) | Verify the responses and sign off. |
+| Signed Off | No further action on this submission | [Check progress](manage-attestations.qmd#view-attestations-dashboard) for the rest of the period. |
 
 ### How are attestation submissions organized?
 
-Attestation submissions are organized by owner AND group. This structure supports organizations where:
-
-- Record owners may own records across multiple groups, such as Fraud and Know-Your-Customer (KYC).
-- Each group has its own validation and governance team.
-- Reviewers and approvers are roles scoped to specific groups.
-
-::: {.callout title="Example scenario"}
-Steven owns 10 records: 4 in the Fraud group and 6 in the KYC group. Emma is the Governance Lead for Fraud, and Kam is the Governance Lead for KYC.
-
-If attestations were organized by owner alone, neither Emma nor Kam would have permissions to see all of Steven's records. With owner+group organization:
-
-- Steven submits Attestation #1 for his 4 Fraud records → Emma approves
-- Steven submits Attestation #2 for his 6 KYC records → Kam approves
-
-This approach ensures 100% accountability per group, where Emma approves all Fraud records and Kam approves all KYC records. If Fraud has two co-leads (Emma and Andres), either can approve.
-:::
+Submissions are grouped by owner and group. For example, a manager who owns two applications in Commercial Lending and one in Fraud receives two submissions. The lending submission covers both lending applications. Reviewers and approvers act within the groups they belong to. If two people in the group hold the approver role, either can sign off.
 
 ### How do I create meaningful attestation questionnaires?
 
-Attestation questionnaires are typically used in risk management to confirm that key controls, governance processes and documentation requirements have been followed throughout a record's lifecycle. These questionnaires are part of a broader effort to ensure accountability and regulatory compliance.
+Ask about one fact at a time. Specify whether the answer should describe the opening snapshot or changes during the period. When a submission covers several applications, ask for the record ID alongside each exception.
 
-Questionnaires are composed of structured fields that you define when configuring the attestation template. Each field can be a text input, dropdown, checkbox, or other field type, with optional validation rules. Responses are collected consistently across all submissions and can be viewed in the consolidated Responses tab or exported for external reporting.
+| Example question | Field type |
+|---|---|
+| Is the owner in the opening snapshot correct for every application? | Dropdown |
+| Which applications changed how they use AI during the period? Include record IDs and describe what changed. | Multi Line Text |
+| Who verifies the figures in each summary before a credit analyst uses it? | Single Line Text |
+| Which findings remain open, and who is responsible for the next action? | Multi Line Text |
 
-Areas typically covered in the questionnaire:
-
-- **Verification of responsibilities** — Attests that record owners, developers and validators have performed their roles in accordance with internal policies and procedures.
-
-- **Documentation of compliance** — Confirms that required documentation — such as documentation, validation reports and change logs — has been completed and properly archived.
-
-- **Evidence of control operation** — Serves as formal evidence that key controls (for example: backtesting, performance monitoring, version control) are in place and functioning as intended.
-
-- **Governance checkpoints** — Used as checkpoints at critical stages, such as approval, annual reviews or retirement, to ensure all required steps have been completed before proceeding.
-
-- **Regulatory reporting** — In regulated environments, provides a documented trail that can be reviewed during internal audits or by external regulators.
-
-- **Risk ownership and accountability** — By signing off on questionnaires, individuals acknowledge their responsibilities and support a strong control culture.
-
-Work with your risk management team to create a template that accurately reflects your organization's attestation requirements.
+If the team proposes [drafting credit recommendations](../risk-tiering/configure-risk-tier-calculation.qmd#lending-rules), record that proposal separately from the current use. Follow the bank’s [approval workflow](../workflows/configure-workflows.qmd#lending-review) before expanding the application’s role.
 
 ::: {.attn}
 
@@ -140,9 +81,14 @@ Work with your risk management team to create a template that accurately reflect
 ## Manage attestations
 
 ::: {#attestation-listing}
+- [Set up the period and assign participants](manage-attestations.qmd). Schedule each period individually using today or a future date as the start date.
+- [Export responses and snapshots](manage-attestations.qmd#export-attestation-data) to see what people confirmed.
+- [Export the status history](manage-attestations.qmd#export-attestation-activity) to see who submitted, reviewed, or signed off and when.
 :::
 
 ## What's next
+
+[]{#attestation-faq}
 
 - [Attestation FAQ](/faq/faq-attestations.qmd)
 - [Working with analytics](/guide/reporting/working-with-analytics.qmd)
