@@ -7,36 +7,25 @@ date: last-modified
 aliases:
   - /guide/view-reports.html
   - /guide/validation/view-reports.html
-listing:
-  - id: reports
-    type: grid
-    max-description-length: 250
-    sort: false
-    grid-columns: 3
-    fields: [title, description]
-    contents:
-      - view-report-data.qmd
-      - manage-custom-reports.qmd
-      - export-analytics.qmd
+description: "Compare inventory records, identify open findings, and follow a chart back to the records behind it."
 ---
 
-View, manage, and export analytics that allow you to gain quick insights into your risk governance efforts across your organization.
+Open **Analytics** to see where your team needs to act. For example, the lending team can count unresolved validation issues, open the list behind a chart, and check whether the [cash flow sign error](../validation/preparing-validation-reports.qmd#key-concepts) still needs attention.
 
 ## Typical uses for reports
 
-Reports detail critical artifacts, risk exposure, and compliance status to ensure effective oversight and management of risk.
+| Question | Where to start |
+|---|---|
+| Which AI applications are under review? | [Build a report](manage-custom-reports.qmd#add-custom-analytics) for your application record type and group by stage. |
+| Which findings need follow-up? | Open **Validation Issues** and [inspect the issues behind a chart](view-report-data.qmd). |
+| How long do findings spend in each status? | Use the **Artifact Statuses Durations** dataset and compare **Total Duration (Days)** by status. |
+| Which applications depend on a shared model? | Use **Inventory Record - Dependencies** and check the IDs and direction of each [dependency](../inventory/configure-record-interdependencies.qmd). |
 
-- **Executive summaries** — Gain a high-level overview of validation activities, focusing on critical artifacts and risk exposure.
-- **Record (model) tracking** — Get quick insights into each record's validation artifacts, highlighting any major issues or deficiencies.
-- **Compliance review** — Find information on compliance with relevant regulatory requirements and internal policies.
-- **Remediation tracking** — See the status of actions taken or proposed to address validation artifacts and mitigate identified risks.
-- **Risk assessment** — Find summaries of the risks associated with each record, including limitations, stability and robustness issues, needed adjustments, and much more.
+Reports exclude archived records and their artifacts. For a historical question such as when a specific application entered production, [review record activity](view-record-activity.qmd#filter-record-activity).
 
-Reports are primarily designed for validators or Chief Risk Officers (CROs) who require an understanding of artifacts related to validation activities.
+### Default report pages
 
-### Default report pages 
-
-The {{< var validmind.platform >}} provides two default report pages to get you started with analytics:
+The **Models** page covers model-type records. For applications, agents, or third-party tools registered under other record types, [select the corresponding dataset](manage-custom-reports.qmd). The **Validation Issues** page focuses on one artifact type.
 
 :::: {.flex .flex-wrap .justify-around}
 
@@ -64,38 +53,26 @@ By default, Models and Validation Issues analytics pages can only be modified by
 
 #### 1. Reports on models
 
-Analytics for model-type records only.
+Use these widgets to review model-type records.
 
-Total Models
-: Count of your total models registered with {{< var vm.product >}}.
-
-Number of Models by Business Unit and Tier
-: Count of your model volume by business unit[^4] further broken down by risk tier. Assists you in pinpointing where in the organization resources should be concentrated on, along with the materiality of risk that unit may pose based on the models they are responsible for.
-
-Number of Models by Stage and Business Unit
-: Count of your model volume by stage[^5] further broken down by business unit. Assists you in pinpointing where in the organization resources may need to be focused, based on the progress and severity of artifacts.
-
-Avg. Number of Days Models Spend in a Stage
-: Average count of days your models spend in a certain stage further broken down by business unit. Assists you in pinpointing what point of your risk management process resources should be concentrated on, along with where in the organization your resources should be allotted to.
+| Widget | What it shows |
+|---|---|
+| Total Models | Number of registered models in the report. |
+| Number of Models by Business Unit and Tier | Model counts by business unit[^4] and tier. |
+| Number of Models by Stage and Business Unit | How many models are at each stage[^5] in each business unit. |
+| Avg. Number of Days Models Spend in a Stage | Average time in each stage by business unit. |
 
 #### 2. Reports on validation issues
 
-Analytics for Validation Issue artifacts only.
+Use these widgets to identify validation issues[^6] for follow-up.
 
-Total Validation Issues, Open Validation Issues, Closed Validation Issues, Past Due Validation Issues
-: Count of your total validation issues,[^6] currently open validation issues, currently past due validation issues, and previous validation issues now closed.
-
-Validation Issues by Risk Area
-: Identifies issues based on the type of risk they pose to the organization, such as limitations, data quality issues, regulatory compliance, and more. Helps in understanding the risk landscape for your models and risk areas requiring attention or improvement.
-
-Validation Issues by Status
-: Sorts validation issues based on their resolution status, such as open, closed, or past due. Provides a snapshot of the validation process, highlighting which issues have been addressed, which are currently being worked on, and which are yet to be tackled.
-
-Validation Issues by Business Unit
-: Segmented according to different divisions or departments within your organization, such as Finance, Marketing, and more. Assists you in pinpointing where in the organization issues are occurring, facilitating more targeted resolution, if necessary.
-
-Validation Issues by Model
-: Specific to individual models, details the validation issues for each model, including any errors, limitations, or assumptions that may affect the model's performance. This helps in assessing the reliability and accuracy of each model.
+| Widget | What it shows |
+|---|---|
+| Total Validation Issues, Open Validation Issues, Closed Validation Issues, Past Due Validation Issues | Counts for each group. An open issue can also be past due. |
+| Validation Issues by Risk Area | Which areas account for the most issues. |
+| Validation Issues by Status | How many issues are in each status. |
+| Validation Issues by Business Unit | Where issues are concentrated across teams. |
+| Validation Issues by Model | Which models have associated issues. |
 
 :::
 
@@ -105,7 +82,7 @@ Validation Issues by Model
 
 - [x] {{< var link.login >}}
 - [x] There are records registered in the inventory.[^1]
-- [x] There are Validation Issues logged on any record.[^2]
+- [x] To review validation issues, at least one record has a logged issue.[^2]
 
 :::
 
@@ -135,7 +112,10 @@ Rearrange report widgets on your analytics pages, including your custom pages:[^
 
 ## Work with analytics
 
-:::{#reports}
+::: {#reports}
+- [Inspect the data behind a chart](view-report-data.qmd).
+- [Create a custom report](manage-custom-reports.qmd) for a recurring review.
+- [Export a widget as CSV](export-analytics.qmd) with its filters and groupings.
 :::
 
 ## What's next

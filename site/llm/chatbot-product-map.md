@@ -676,7 +676,7 @@
 **Docs (related):**
 
 - `/guide/reporting/tracking-organization-activity.html`
-  - Sections: What's next
+  - Sections: Trace a monitoring incident; What's next
 - `/guide/reporting/view-settings-activity.html`
   - Sections: What is tracked on settings activity?; Prerequisites; View settings activity; Export settings activity
 - `/guide/reporting/view-record-activity.html`
