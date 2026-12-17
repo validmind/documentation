@@ -256,7 +256,7 @@
 - `/guide/integrations/configure-connections.html`
   - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; MLflow; GitLab; Databricks
 - `/guide/integrations/managing-integrations.html`
-  - Sections: Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation; Service integrations
+  - Sections: Example from commercial lending; Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation
 - `/guide/integrations/manage-secrets.html`
   - Sections: Prerequisites; Integration secrets; View integration secret details; Add or edit integration secrets; Add integration secrets; Edit integration secrets; Revoke or delete integration secrets; Revoke integration secrets
 - `/guide/integrations/manage-service-accounts.html`
@@ -275,7 +275,7 @@
 - `/guide/integrations/configure-data-exports.html`
   - Sections: Prerequisites; View data exports; View export details; View export run history; Create data exports; Manage data exports; Edit exports; Disable or enable exports
 - `/guide/integrations/managing-integrations.html`
-  - Sections: Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation; Service integrations
+  - Sections: Example from commercial lending; Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation
 - `/guide/integrations/manage-secrets.html`
   - Sections: Prerequisites; Integration secrets; View integration secret details; Add or edit integration secrets; Add integration secrets; Edit integration secrets; Revoke or delete integration secrets; Revoke integration secrets
 - `/guide/integrations/manage-service-accounts.html`
@@ -294,7 +294,7 @@
 - `/guide/integrations/manage-secrets.html`
   - Sections: Prerequisites; Integration secrets; View integration secret details; Add or edit integration secrets; Add integration secrets; Edit integration secrets; Revoke or delete integration secrets; Revoke integration secrets
 - `/guide/integrations/managing-integrations.html`
-  - Sections: Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation; Service integrations
+  - Sections: Example from commercial lending; Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation
 - `/guide/integrations/manage-service-accounts.html`
   - Sections: Prerequisites; View service accounts; Create service accounts; Verify service account clients; How do I request an access token?; Disable or enable service accounts; Disable service accounts; Enable service accounts
 - `/guide/integrations/configure-connections.html`
