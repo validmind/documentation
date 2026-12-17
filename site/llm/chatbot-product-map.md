@@ -473,7 +473,7 @@
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
   - Sections: Prerequisites; Set up a Scorecard template; 1. Configure scoring levels; 2. Add risk factors; 3. Add components and scoring rules; 4. Set risk tier thresholds; 5. Configure override rules; Set up a Risk Matrix template
 - `/guide/risk-tiering/manage-risk-tier-assessments.html`
-  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Factor Score Breakdown; Risk Tier Thresholds; Tier Assignment Rules
+  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Tier Assignment Rule Fields; Factor Score Breakdown; Risk Tier Thresholds
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
   - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from its own workflow
 
@@ -490,7 +490,7 @@
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
   - Sections: Prerequisites; Set up a Scorecard template; 1. Configure scoring levels; 2. Add risk factors; 3. Add components and scoring rules; 4. Set risk tier thresholds; 5. Configure override rules; Set up a Risk Matrix template
 - `/guide/risk-tiering/manage-risk-tier-assessments.html`
-  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Factor Score Breakdown; Risk Tier Thresholds; Tier Assignment Rules
+  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Tier Assignment Rule Fields; Factor Score Breakdown; Risk Tier Thresholds
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
   - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from its own workflow
 - `/guide/templates/working-with-document-templates.html`
