@@ -32,7 +32,7 @@
 - `/guide/attestation/approve-attestations.html`
   - Sections: Prerequisites; Steps
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 
 - *No direct help link in frontend; related docs inferred from keywords.*
 
@@ -85,7 +85,7 @@
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/customize-document-templates.html`
   - Sections: Prerequisites; Edit template outlines; Add drafting instructions; How drafting instructions are used; Configure assessment options[^4]; Edit YAML templates; Template schema; Troubleshooting YAML templates
 - `/guide/templates/manage-document-templates.html`
@@ -118,7 +118,7 @@
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/customize-document-templates.html`
   - Sections: Prerequisites; Edit template outlines; Add drafting instructions; How drafting instructions are used; Configure assessment options[^4]; Edit YAML templates; Template schema; Troubleshooting YAML templates
 - `/guide/templates/manage-document-templates.html`
@@ -135,7 +135,7 @@
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/customize-document-templates.html`
   - Sections: Prerequisites; Edit template outlines; Add drafting instructions; How drafting instructions are used; Configure assessment options[^4]; Edit YAML templates; Template schema; Troubleshooting YAML templates
 - `/guide/templates/manage-document-templates.html`
@@ -494,7 +494,7 @@
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
   - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from its own workflow
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 
 - *No direct help link in frontend; related docs inferred from keywords.*
 
@@ -591,7 +591,7 @@
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/manage-document-templates.html`
   - Sections: Prerequisites; View document templates; Create document templates; Edit document template outlines; Swap document templates; View currently applied templates; Swap between templates; Duplicate document templates
 - `/guide/templates/manage-text-block-library.html`
