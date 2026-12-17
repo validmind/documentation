@@ -1,0 +1,27 @@
+<!-- Copyright © 2023-2026 ValidMind Inc. All rights reserved.
+Refer to the LICENSE file in the root of this repository for details.
+SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial -->
+
+```{=html}
+<button id="docs-chat" type="button" hidden>Chat with support</button>
+<script>
+  // Keep the floating greeting clear of narrow screens.
+  if (typeof window.zE === "function") {
+    const phone = window.matchMedia("(max-width: 680px)");
+    const chat = document.getElementById("docs-chat");
+    function updateChat() {
+      chat.hidden = !phone.matches;
+      window.zE("messenger", phone.matches ? "hide" : "show");
+    }
+    chat.addEventListener("click", () => {
+      window.zE("messenger", "show");
+      window.zE("messenger", "open");
+    });
+    window.zE("messenger:on", "close", () => {
+      if (phone.matches) window.zE("messenger", "hide");
+    });
+    phone.addEventListener("change", updateChat);
+    updateChat();
+  }
+</script>
+```

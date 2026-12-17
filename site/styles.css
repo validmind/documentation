@@ -1,4 +1,4 @@
-/* Fix ValidMind logo size and alignment */
+/* Use the bundled variable font for all documentation pages. */
 @font-face {
   font-family: 'Inter';
   src: url('assets/fonts/Inter/Inter-VariableFont_slnt,wght.ttf') format('truetype-variations');
@@ -7,12 +7,16 @@
   font-display: swap;
 }
 
-/* This breaks Font Awesome and all the icons we use — DO NOT UNCOMMENT */
-/* Now set via mainfont: Inter in _quarto.yml */
-/* body, * {
-  font-family: 'Inter', sans-serif !important;
-  -webkit-font-smoothing: auto;
-}*/
+:root {
+  --docs-ink: #103b40;
+  --docs-muted: #475c62;
+  --docs-accent: #ae2066;
+  --docs-line: #d7e3e5;
+  --docs-title-size: clamp(1.85rem, 2.9vw, 2.35rem);
+  --docs-section-size: clamp(1.25rem, 1.8vw, 1.45rem);
+  --docs-title-spacing: -.045em;
+  --docs-section-spacing: -.03em;
+}
 
 html {
   scroll-padding-top: 150px;
@@ -24,43 +28,111 @@ body {
   line-height: 1.6;
 }
 
-/* Match the ValidMind product's compact heading rhythm. */
-h1 {
-  letter-spacing: -0.04rem;
+main#quarto-document-content:has(.docs-intro, .training-hero) {
+  margin-top: 0;
+  padding-top: 0 !important;
 }
 
-h2 {
-  letter-spacing: -0.02rem;
+main:has(.docs-intro, .training-hero) > #title-block-header:empty {
+  display: none;
 }
 
-h3 {
-  letter-spacing: -0.01rem;
+@media (max-width: 680px) {
+  #docs-chat {
+    background: #083e44;
+    color: white;
+    border: 0;
+    border-radius: .5rem;
+    padding: .7rem 1rem;
+    width: 100%;
+  }
 }
 
-#title-block-header .quarto-title h1.title {
-  font-size: 1.875rem;
-  letter-spacing: -0.04rem;
+.docs-label {
+  color: #aee5df;
+  font-weight: 650;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
 }
 
-/*
- * Quarto already renders the page title as h1. Visually step authored page
- * sections down one level so a document reads as a hierarchy instead of a
- * series of equally prominent titles, while preserving the source markup.
- */
-#quarto-document-content > section.level1 > h1 {
-  font-size: 1.5rem;
-  letter-spacing: -0.02rem;
+.docs-intro h1, .training-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: var(--docs-title-spacing);
+  margin: .4rem auto .75rem;
+  color: inherit;
 }
 
-#quarto-document-content > section.level1 > section.level2 > h2 {
-  font-size: 1.25rem;
-  letter-spacing: -0.01rem;
-  border-bottom-color: #d8dede;
+.docs-intro p, .training-hero p {
+  max-width: 39rem;
+  margin: 0 auto;
+  color: #edf8f9;
+  text-wrap: balance;
 }
 
-#quarto-document-content section.level3 > h3 {
-  font-size: 1.125rem;
-  letter-spacing: normal;
+/* The title and section scale is shared by HTML pages, including the
+   homepage. Preserve inline icon fonts and Quarto's code typography. */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--docs-ink);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+h1, #title-block-header .quarto-title h1.title {
+  font-size: var(--docs-title-size);
+  letter-spacing: var(--docs-title-spacing);
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+#title-block-header .subtitle,
+#title-block-header .description {
+  color: var(--docs-muted);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.55;
+  max-width: 65ch;
+}
+
+#title-block-header .quarto-title-meta {
+  margin-top: .85rem;
+  color: var(--docs-muted);
+}
+
+#title-block-header .quarto-title-meta-heading {
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .09em;
+  opacity: 1;
+}
+
+/* Some pages have authored H1s below Quarto's document title. */
+h2, #quarto-document-content > section.level1 > h1 {
+  font-size: var(--docs-section-size);
+  letter-spacing: var(--docs-section-spacing);
+  border-bottom-color: var(--docs-line);
+}
+
+h3, #quarto-document-content > section.level1 > section.level2 > h2 {
+  font-size: 1.18rem;
+  letter-spacing: -.02em;
+}
+
+#quarto-document-content > section.level1 > section.level2 > section.level3 > h3 {
+  font-size: 1.08rem;
+}
+
+#quarto-document-content :is(p, li) > a:not([class]):hover {
+  text-decoration: underline !important;
+  text-underline-offset: .18em;
+}
+
+#quarto-document-content a:focus-visible,
+#quarto-sidebar a:focus-visible,
+#TOC a:focus-visible {
+  outline: 3px solid var(--docs-accent);
+  outline-offset: 3px;
 }
 
 /* Keep prose comfortably readable even on wide, full-layout pages. */
@@ -76,9 +148,6 @@ h3 {
   max-width: none;
 }
 
-
-
-
 .navbar-brand img {
   height: 100%;
   margin-top: -5px;
@@ -90,9 +159,9 @@ h3 {
 }
 
 .navbar-nav .dropdown-menu {
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-  border-radius: 5px;
-  border: 1px solid #222425;
+  box-shadow: 0 8px 24px #103b4014;
+  border-radius: .65rem;
+  border: 1px solid var(--docs-line);
   padding-left: 10px;
   padding-bottom: 10px !important;
 }
@@ -123,37 +192,41 @@ h3 {
 }
 
 div.callout.callout {
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-  border: 1px solid #083E44;
-  border-left-width: 5px;
-  background: #FAFBFB;
+  box-shadow: none;
+  border: 1px solid var(--docs-line);
+  border-left: 4px solid #196972;
+  border-radius: .6rem;
+  background: #f5fafa;
 }
 
 .callout-title-container {
-  color: #083E44;
-  margin-bottom: 10px;
+  color: var(--docs-ink);
+  font-weight: 600;
 }
 
 .card {
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-  border-radius: 5px;
-  border: 1px solid #DE257E;
+  box-shadow: none;
+  border-radius: .8rem;
+  border: 1px solid var(--docs-line);
 }
 
 .card-title {
-  padding-bottom: 0.2rem;
-  font-size: 100%;
-  font-weight: bold;
-  color: #DE257E;
+  padding-bottom: .2rem;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  color: var(--docs-ink);
 }
 
-.card:hover {
-  border: 1px solid #083E44;
-  background-color: #B5B5B510;
+.quarto-grid-link:is(:hover, :focus-visible) .card {
+  border-color: #417b80;
+  background-color: #f5fbfa;
 }
 
 .quarto-grid-item .card-text {
-  font-size: .8em;
+  font-size: .91rem;
+  line-height: 1.5;
+  color: var(--docs-muted);
 }
 
 .video-js {
@@ -276,19 +349,15 @@ input[type="checkbox"][checked] {
 }
 
 .attn {
-  margin-top: 20px;
-  margin-bottom: 40px;
-  border: 2px solid #083E44;
-  border-left-width: 0px;
-  border-right-width: 0px;
-  padding-top: 40px;
-  padding-bottom: 20px;
-  padding-left: 10px;
-  padding-right: 40px;
+  margin: 1.25rem 0 2rem;
+  background: #f5fafa;
+  border: 1px solid var(--docs-line);
+  border-radius: .8rem;
+  padding: 1.25rem;
 }
 
-.attn h2 {
-  color: #083E44;
+.attn h2:first-child {
+  margin-top: 0;
 }
 
 .highlights {
@@ -493,7 +562,7 @@ figcaption {
 
 /* Non-link sidebar labels (`- text:` without file) and similar */
 .sidebar-item .menu-text {
-  text-transform: uppercase;
+  font-weight: 600;
   color: #196972;
 }
 
@@ -509,25 +578,29 @@ hr.sidebar-divider.hi {
 }
 
 nav#TOC {
-  padding: 13px;
-  background-color: white;
-  border: 1px solid #bdc1c4;
-  /* border-bottom: 2px solid #196972;
-  border-right: 2px solid #196972; */
-  border-radius: 3px;
-  background-color: #FAFBFB;
+  padding: .25rem .5rem;
 }
 
 nav#TOC h2#toc-title {
-  font-weight: bold;
-  color: #196972;
+  color: var(--docs-ink);
+  font-size: .88rem;
+  letter-spacing: -.01em;
+  font-weight: 650;
+  margin-bottom: .75rem;
 }
 
+nav#TOC a.nav-link {
+  line-height: 1.4;
+  padding-block: .25rem;
+}
 
 #quarto-sidebar.sidebar {
-  background-color: #FAFBFB;
+  background-color: #f7fafa;
 }
 
+#quarto-sidebar .sidebar-link.active .menu-text {
+  font-weight: 650;
+}
 
 .feature {
   color: #3E6C69;
@@ -584,20 +657,11 @@ nav#TOC h2#toc-title {
   fill: white;
 }
 
-h2, .h2 {
-  border-bottom: 1px solid #196972;
-}
-
 .video-cap {
   padding-bottom: 0.2rem;
   font-size: 100%;
   font-weight: bold;
   color: #196972;
-}
-
-button.aa-DetachedSearchButton:hover svg path {
-  /* fill: #AF1A62 !important; */
-  display: none !important;
 }
 
 .watermark {
