@@ -12,11 +12,11 @@
 - `/guide/reporting/working-with-analytics.html`
 - `/guide/reporting/view-report-data.html`
 - `/guide/reporting/manage-custom-reports.html`
-- `/guide/reporting/export-analytics.html`
 - `/guide/reporting/generating-exports.html`
 - `/guide/reporting/export-inventory.html`
 - `/guide/reporting/export-documents.html`
 - `/guide/reporting/export-artifacts.html`
+- `/guide/reporting/export-analytics.html`
 - `/faq/faq-reporting.html`
 
 ## `/settings/attestation-templates`
