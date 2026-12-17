@@ -3,23 +3,8 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Working with the inventory"
+description: "Find AI use cases, identify owners, and choose how to register or update a record."
 date: last-modified
-listing:
-  - id: working-with-the-inventory
-    type: grid
-    max-description-length: 250
-    grid-columns: 2
-    sort: false
-    fields: [title, description]
-    contents:
-      - register-records-in-inventory.qmd
-      - import-records-into-inventory.qmd
-      - record-intake.qmd
-      - customize-inventory-layout.qmd
-      - edit-inventory-fields.qmd
-      - customize-record-overview-page.qmd
-      - manage-record-versions.qmd
-      - view-record-data.qmd
 aliases:
   - /guide/working-with-model-inventory.html
   - /guide/model-inventory/working-with-model-inventory.html
@@ -27,16 +12,20 @@ includes:
    inventory: true
 ---
 
-Use the {{< var vm.product >}} inventory to track comprehensive details for all your records throughout their lifecycles. The inventory is customizable and extensible, with a layout that can be configured to suit each user's needs.
+Use **Inventory** to find out where your organization uses AI, who owns each use case, and which stage it has reached. Each record appears once, under its [Primary version](manage-record-versions.qmd).
 
-The inventory lists each record once, as its Primary version. A record can have more than one version, for example after a redevelopment.^[[Manage record versions](manage-record-versions.qmd)]
+For example, before registering a financial statement summarizer, search for `summarizer` and filter **Business Unit** to **Commercial Lending**. Open a match and compare its purpose and owner with the application you have in mind.
+
+- **Already registered?** [Update the record](edit-inventory-fields.qmd) or [create a version](manage-record-versions.qmd) if the change needs its own review.
+- **New use case?** [Register a record](register-records-in-inventory.qmd). If someone else classifies submissions, use [Record Intake](record-intake.qmd#register-intake-records) where available.
+- **Setting up an inventory?** [Choose record types, fields, and stakeholder roles](setting-up-the-inventory.qmd).
 
 ::: {.attn}
 
 ## Prerequisites
 
 - [x] {{< var link.login >}}
-- [x] There is at least one record in the inventory.[^1]
+- [x] To search, filter, or group records, you need access to an inventory with at least one record.
 
 :::
 
@@ -46,12 +35,18 @@ The inventory lists each record once, as its Primary version. A record can have 
 
 2. Select the type of `{Record}` you want to view by clicking on **{Record} Inventory**.[^2]
 
-3. Use the search box and the top buttons to narrow down records and organize the inventory to your preference:
+3. Use the controls above the inventory to narrow the results.
 
    - **{{< fa magnifying-glass >}} Search by** — Type keywords into the search box to search the record name. To search a different column, click the field name in the box, such as **Model Name**, and select another visible text column.
-   - **{{< fa filter >}} Filter** — Filter records using different criteria. Records never edited after they were created have no **Updated Date**, so before, after, and between rules on that field leave them out.
-   - **{{< fa arrow-up-wide-short >}} Sort** — Reorder the list using different criteria in ascending or descending order.
+   - **{{< fa filter >}} Filter** — Choose a field, such as **Business Unit**, and the value to match. Records never edited after they were created have no **Updated Date**, so before, after, and between rules on that field leave them out.
+   - **{{< fa arrow-up-wide-short >}} Sort** — Choose a field and sort in ascending or descending order.
    - **{{< fa layer-group >}} Group By** — Organize the table view into collapsible sections by field.[^3]
+
+Search and filters work together. If you can’t find a record, clear the search and active filters, then check the inventory type before registering a new record.
+
+Changes to your view are saved automatically for your account. [Save a view](customize-inventory-layout.qmd#manage-custom-inventory-views) to reuse its columns, filters, sorting, and grouping.
+
+To use a published inventory segment, add a filter rule, select **Segment**, and choose the segment.[^5]
 
 ::: {.callout-button .pl4 .nt2}
 ::: {.callout collapse="true" appearance="minimal"}
@@ -63,15 +58,13 @@ The inventory lists each record once, as its Primary version. A record can have 
 
 ### Filter from a table cell
 
-To narrow the inventory to records that share a value you can already see in the table, filter from the cell itself instead of opening the filter panel:
+If you see **Commercial Lending** in the **Business Unit** column, you can filter directly from that cell.
 
 1. Hover over a cell in the inventory table. A **{{< fa filter >}}** icon appears at the right edge of cells whose column supports an equals filter.
 
 2. Click the icon. A rule of the form *field equals this value* is added to your current filters, the listing refreshes, and the rule appears as a chip in the filter bar like any other filter.
 
 3. To remove the filter, remove its chip or click **Clear All Filters** in the filter panel.
-
-Keep in mind:
 
 - Clicking the cell text itself still opens the record.
 - In cells that list several people or several options, such as stakeholder roles, user fields, or multi-select fields, each value has its own icon and filters by that value only.
@@ -90,16 +83,6 @@ Two additional operators check the stored value itself:
 - **has wrong value type** — Records where the formula returned a value that does not match the field's result type. Offered only on Calculation fields with a result type, since Aggregation fields always produce a value of their own type.
 
 Published inventory segments can also use these fields in their conditions.[^5] Attestation inventory scopes cannot.
-
-Changes are automatically saved and affect only your account. To reapply a combination of columns, filters, sorting, and grouping later on, save it as a view.[^4]
-
-::: {.callout title="Note that searching, filtering, sorting, and grouping of fields stack."}
-For example, if you first search by keyword for `ValidMind` without clearing that search, any additional filtering and sorting applied will only apply to the results returned by the previous criteria.
-:::
-
-::: {.callout}
-Published inventory segments — named, reusable filters managed by your organization's administrators — can also be applied as filter rules. When adding a filter rule, select Segment from the field selector, then select the segment to filter by.[^5]
-:::
 
 ## Group records
 
@@ -130,7 +113,11 @@ If the grouped field can no longer be grouped by — for example, because the fi
 
 ## Using the {{< var vm.product >}} inventory
 
-:::{#working-with-the-inventory}
+::: {#working-with-the-inventory}
+- **Bring in existing records.** [Import a spreadsheet](import-records-into-inventory.qmd) to register multiple records at once.
+- **Prepare for a review.** [Customize the inventory layout](customize-inventory-layout.qmd) to compare records or [choose the fields on a record’s overview](customize-record-overview-page.qmd).
+- **Check the evidence.** [View test results, metrics, and files](view-record-data.qmd) for a record.
+- **Check what else could be affected.** [Trace links between records](configure-record-interdependencies.qmd).
 :::
 
 ## What's next
@@ -141,13 +128,9 @@ If the grouped field can no longer be grouped by — for example, because the fi
 
 <!-- FOOTNOTES -->
 
-[^1]: [Register records in the inventory](register-records-in-inventory.qmd)
-
 [^2]: [Manage inventory record types](manage-inventory-record-types.qmd)
 
 [^3]: [Group records](#group-records)
-
-[^4]: [Customize inventory layout](customize-inventory-layout.qmd#manage-custom-inventory-views)
 
 [^5]: [Manage inventory segments](manage-inventory-segments.qmd#apply-segments-as-inventory-filters)
 

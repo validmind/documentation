@@ -313,7 +313,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -375,7 +375,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -392,7 +392,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -411,7 +411,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -523,7 +523,7 @@
 - `/guide/inventory/manage-inventory-segments.html`
   - Sections: Prerequisites; Key concepts; Add segments; Define segment conditions; How do I create effective filters?; Publish segments; Edit segments; Unpublish, archive, or delete segments
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -545,7 +545,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -567,7 +567,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
