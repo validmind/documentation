@@ -3,36 +3,24 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Managing users"
+description: "Decide who can see a record, what they can do, and who is responsible for reviewing it."
 date: last-modified
-listing:
-  - id: user-management
-    type: grid
-    grid-columns: 3
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      # - ./manage-your-profile.qmd
-      - ./manage-users.qmd
-      - ./manage-user-fields.qmd
-      - ./manage-groups.qmd
-      - ./manage-roles.qmd
-      - ./manage-record-stakeholder-types.qmd
-      - ./manage-permissions.qmd
 aliases:
   - /guide/onboarding-users.html
 ---
 
-Control and organize who has access to the {{< var validmind.platform >}} and what features they're able to use. Invite users, create user groups and roles, and assign roles to users and permissions to your roles.
+When someone joins a team, start with the records they need to see and the work they need to do. A **Customer Admin** can [invite them](manage-users.qmd#manage-user-invitations) and [assign roles](manage-users.qmd#manage-user-roles).
 
 ## Key concepts
 
-Effective user management is essential for maintaining security and operational robustness. 
+Suppose a reviewer joins the bank's [financial statement summarizer](../../get-started/quickstart-ai-governance.qmd) review. Use these questions to check their access.
 
-- {{< var vm.product >}} uses role-based access control (RBAC) to manage user permissions systematically for our {{< var vm.platform >}}. 
-- With RBAC, access permissions are associated with roles rather than individual users. Users are assigned to specific roles, and these roles are then granted the necessary permissions to perform their respective tasks. 
-
-This approach simplifies user management by **centralizing permissions** and enhances **security and efficiency**. It ensures that your users have the appropriate level of access based on their roles, reducing the risk of unauthorized actions and fostering a structured and controlled environment within an organization's digital ecosystem.
+| Question | What to check |
+|---|---|
+| Why can't the reviewer find the record? | Check the [active organization](managing-your-organization.qmd#switch-between-organizations), then [group membership](manage-groups.qmd#add-or-remove-group-members). The record must be visible to one of their groups. |
+| They can open the record. Why is an action missing? | Check the [permissions](manage-permissions.qmd) assigned to their [roles](manage-roles.qmd). For a workflow action, also check the current step and who can act. |
+| Can they edit a particular field or document on this record? | Check their [record stakeholder type](manage-record-stakeholder-types.qmd) and the permissions associated with it. |
+| Does entering “Commercial Lending” in a profile field give them access? | No. [User fields](manage-user-fields.qmd) describe a person. Group membership and role assignments are separate. |
 
 ![Key concepts of user management](user-management.jpg){width="80%" fig-alt="A graphic showing the key concepts of user management"}
 
@@ -55,20 +43,22 @@ resource actions
 
 ### Default roles
 
-User management utilizes role-based access control (RBAC), where roles determine permissions. {{< var vm.product >}} provides the following default roles with stock permissions:
+{{< var vm.product >}} uses role-based access control (RBAC). Check [feature and field permissions](manage-roles.qmd#manage-role-permissions) to see how your organization has configured each role.
 
-developer
-: Developers are responsible for documenting and testing records. They may have access to development tools and resources that interact with the {{< var vm.platform >}} and they can upload documentation and test results through the {{< var vm.developer >}}.
-
-validator
-: Validators review, test and validate records and documentation. They may have limited access to modify content or configurations.
-
-customer admin
-: The Customer Admin role has extensive control over the entire {{< var vm.platform >}}. This role can manage users, groups, and permissions at a broader level.
+- **Basic User** provides limited access until an administrator assigns additional permissions or roles.
+- **Developer** documents and tests records and can upload test results through the {{< var vm.developer >}}.
+- **Validator** reviews documentation and tests records.
+- **Customer Admin** manages organization settings, users, and access. This role is locked.
 
 ## User management
 
-:::{#user-management}
+::: {#user-management}
+1. [Invite users and review current accounts](manage-users.qmd).
+2. [Set up groups](manage-groups.qmd) for teams that need access to the same records.
+3. [Configure roles](manage-roles.qmd) and [review their permissions](manage-permissions.qmd).
+4. [Define stakeholder types](manage-record-stakeholder-types.qmd) for responsibilities on individual records.
+
+To collect optional details such as a team name, [add user profile fields](manage-user-fields.qmd).
 :::
 
 ## What's next
