@@ -27,7 +27,7 @@ Define the trigger, the information reviewers need, and what should happen if th
 
 In this example, the bank requires a business review for every application and an additional credit risk review for High tiers. The bank defines the stages, reviewers, and tier names. Adapt them to your own policy.
 
-1. [Create a record workflow](#add-new-workflows) for the application record type. Choose **On Inventory Record Registration** for new applications. For an existing application, you can use a manual trigger and [start the review from its record](manage-workflows.qmd#initiate-workflows).
+1. For new applications, check whether the record type already has an active **On Inventory Record Registration** workflow. If it does, add the steps below to that workflow. Otherwise, [create a record workflow](#add-new-workflows) with that trigger. For an existing application, you can use a manual trigger and [start the review from its record](manage-workflows.qmd#initiate-workflows).
 2. Add a **User Action** step. Under **Requested Fields**, [add a risk tier assessment](workflow-step-types.qmd#user-action-risk-tier-assessments). This requires risk tiering workflows and an active template for the record type. When the analyst submits the action, the step publishes the assessment. It skips the separate **On Risk Assessment Published** trigger.
 3. Add an [Approval](workflow-step-types.qmd#approval) step for the business reviewer. Include the purpose and assessment under **Fields to Review**. Connect rejection to an **Inventory Record Stage Change** step for *Changes requested*. Connect approval to a stage change for *Business review complete*.
 4. After *Business review complete*, add a [Condition Branch](workflow-step-types.qmd#condition-branch) on **Assessed Risk Tier**. Connect every path, including the default.
@@ -37,6 +37,18 @@ In this example, the bank requires a business review for every application and a
 | Medium | The tool summarizes financial statements. | Change the record stage to *Approved*. |
 | High | The tool drafts a credit recommendation. | Request credit risk approval. Connect approval to *Approved* and rejection to *Changes requested* using stage change steps. |
 | Default | The tier matches neither path. | Change the stage to *Needs review* so the team can investigate. |
+
+```{mermaid}
+%%| fig-alt: "Business approval comes first. High tiers also require credit risk approval. Unmatched tiers need review."
+flowchart TD
+    A{"Business review"} -->|Approve| B{"Assessed<br/>Risk Tier"}
+    A -->|Reject| C["Changes requested"]
+    B -->|Medium| D["Approved"]
+    B -->|High| E{"Credit risk<br/>review"}
+    B -->|Default| F["Needs review"]
+    E -->|Approve| D
+    E -->|Reject| C
+```
 
 Connect each final stage change to **End**. Before publishing, trace the [two lending scenarios](../risk-tiering/configure-risk-tier-calculation.qmd#lending-rules), both rejection paths, and the default path on the canvas. Check that only the intended approvals lead to *Approved*.
 

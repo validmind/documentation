@@ -713,7 +713,7 @@
 **Docs (related):**
 
 - `/guide/monitoring/ongoing-monitoring.html`
-  - Sections: Monitoring scenarios; Ongoing monitoring plan; Key concepts; Design and implementation; Testing; Manage ongoing monitoring; Code samples; } Available tests
+  - Sections: Monitoring scenarios; Ongoing monitoring plan; Key concepts; Who owns the monitoring plan?; Design and implementation; Testing; Choose tests for the monitoring plan; Manage ongoing monitoring
 - `/guide/monitoring/enable-monitoring.html`
   - Sections: Prerequisites; Steps; 1. Get monitoring code snippet; 2. Select monitoring template; 3. Run code snippet; A template must already be applied to your selected document to populate monitoring test results in the }.; What's next
 - `/guide/monitoring/review-monitoring-results.html`

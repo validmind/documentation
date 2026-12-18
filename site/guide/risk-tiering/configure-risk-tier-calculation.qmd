@@ -49,7 +49,7 @@ Risk factors are the dimensions scored during a risk assessment — for example:
 5. Click **Save**.
 6. Repeat for each risk dimension your methodology requires.
 
-To assign individual weights to factors, enable the **Weight factors individually** toggle. Each factor then carries a weight, and the weighted sum of scores determines the tier. Click **Edit Weights** to open the **Edit Risk Factor Weights** modal — use the sliders or enter values directly. The total must remain 1.00; locked factors stay fixed while other weights rebalance automatically.
+To assign individual weights to factors, enable the **Weight factors individually** toggle. The scorecard divides each factor score by its maximum, multiplies by its weight, and adds the results to determine the tier. Click **Edit Weights** to open the **Edit Risk Factor Weights** modal — use the sliders or enter values directly. The total must remain 1.00; locked factors stay fixed while other weights rebalance automatically.
 
 :::{.callout-note}
 Different factors in the same template can use different aggregation methods — for example, a Materiality factor using Sum while a Data Sensitivity factor uses Max.
@@ -216,6 +216,15 @@ Suppose a bank tracks two [single-select inventory fields](../inventory/manage-i
 | 1 | **Output** equals **Credit recommendation** | High |
 | 2 | **Data source** equals **Borrower financial statements** | Medium |
 | Default | Neither rule matches | Low |
+
+```{mermaid}
+%%| fig-alt: "The first matching rule wins. A credit recommendation is High even when both rules match."
+flowchart TD
+    A{"Drafts a credit<br/>recommendation?"} -->|Yes| H["High"]
+    A -->|No| B{"Uses borrower<br/>financial statements?"}
+    B -->|Yes| M["Medium"]
+    B -->|No| L["Low"]
+```
 
 A summary of borrower statements matches only rule 2. If the tool drafts a credit recommendation from the same statements, both rules match. Putting rule 1 first gives the proposed use a High tier. Reversing the order would give it Medium.
 

@@ -38,6 +38,21 @@ During [validation of a financial statement summarizer](../validation/preparing-
 
 The monitoring job calculates a **metric** and logs a **reading** for each period. In this example, 199 matches out of 200 give a reading of 99.5%. The bank requires all 200 to match, so the job sends `passed=False`. See [Set thresholds and alerts](set-thresholds-and-alerts.qmd) for how that flag affects notifications.
 
+```{mermaid}
+%%| fig-alt: "The bank requires all 200 summaries to match. One mismatch fails the weekly check."
+flowchart TD
+    A["200 statements"] --> B{"All signs correct?"}
+    B -->|200 matches| C["Log a pass"]
+    B -->|199 matches| D["Log a failure"]
+    D --> E["Review the mismatch with an analyst"]
+```
+
+### Who owns the monitoring plan?
+
+In this example, the lending team is the first line of review. The application owner sets the schedule and assigns someone to investigate failures. Developers run the checks and retain the inputs and results. Credit analysts explain when they corrected a summary and why.
+
+Independent validators on the second line challenge the thresholds, review exceptions, and check that fixes work. Agree in advance which failures the owner should report to the risk committee and what evidence to include. For example, a recurring sign error could warrant a report on affected loan reviews, interim controls, and retest results.
+
 ### Design and implementation
 
 Use the same metric key and calculation across periods. Keep the sample size with each reading so reviewers can interpret changes. If you change the definition, document the change before comparing results.
@@ -49,6 +64,15 @@ Schedule the checks in your own environment. For metrics you calculate in code, 
 Test the check with known good and bad examples. Include a missing value and an empty sample. Check amounts, units, and reporting periods separately where needed. A correct sign alone tells you little about the accuracy of the amount.
 
 For predictive models, compare predictions with actual outcomes as they become available. Check for drift against a reference dataset and investigate changes in performance by segment. See [example drift results](review-monitoring-results.qmd#example-monitoring-test-results) and [regulatory frameworks for model risk management](/about/use-cases/model-risk-management.qmd#regulatory-frameworks).
+
+### Choose tests for the monitoring plan
+
+| Method | When and how to use it |
+|---|---|
+| Parallel runs and outcomes analysis | During a trial, run the current process and the proposed system on the same cases. Compare their outputs and investigate disagreements before rollout. |
+| Benchmarking | After deployment, compare results with a baseline or an independent reference, such as figures verified by an analyst. |
+| Sensitivity testing | Change one input at a time. For example, show a negative amount in parentheses instead of using a minus sign and check whether the summary still reports an outflow. |
+| Analysis of overrides | Review cases where people corrected or overrode the output. Group the reasons by statement format or business unit to find recurring errors. |
 
 ## Manage ongoing monitoring
 
