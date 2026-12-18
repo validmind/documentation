@@ -4,19 +4,20 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Trigger workflows on threshold breach"
 date: last-modified
+description: "Start a record workflow when a metric first fails and include the reading in a notification or finding."
 ---
 
-When an ongoing monitoring metric breaches its threshold, you can start a workflow automatically in addition to the email alert notifications stakeholders already receive.[^1] This lets remediation, review, or escalation begin without anyone having to notice the alert first.
+Use **On Monitoring Threshold Breach** to start an investigation when a metric first fails. For example, the bank can ask the application owner to review a cash flow sign error and track the result in a validation issue.
 
-Because the workflow starts from a metric logged against an inventory record, this trigger is available for record workflows only.
+This trigger applies to record workflows. Stakeholder [alert emails](set-thresholds-and-alerts.qmd#alert-notifications) run independently.[^1]
 
 ::: {.attn}
 
 ## Prerequisites
 
 - [x] {{< var link.login >}}
-- [x] Metrics over time have already been logged via the {{< var validmind.developer >}} for your record.[^2]
-- [x] Your metrics set the `passed` parameter.[^1]
+- [x] Identify the [metric](work-with-metrics-over-time.qmd) in a monitoring template or log it using the {{< var validmind.developer >}}.[^2]
+- [x] Your monitoring job sets the `passed` parameter.[^1]
 - [x] You are a [{{< fa hand >}} Customer Admin]{.bubble} or assigned another role with sufficient permissions to perform the tasks in this guide.[^3]
 
 :::
@@ -33,30 +34,27 @@ Add a record workflow[^4] and under **Workflow Start**, select **On Monitoring T
 
 The **Metrics to monitor** list offers the metrics already logged by records in your organization, along with metrics included in a monitoring template. Metrics that appear because they are in a template but have no readings yet are marked as not yet recorded — you can still select one, and the workflow starts once that metric is logged and breaches.
 
-::: {.callout}
-More than one workflow can use this trigger, so you can route different metrics to different processes — for example, sending a drift breach to a recalibration workflow and a performance breach to a review workflow.
-:::
+For the [lending example](set-thresholds-and-alerts.qmd#use-a-custom-function), turn off **Any metric breach** and select `cash_flow_sign_match_rate`. [Configure the steps](../workflows/configure-workflows.qmd#configure-workflow-steps) to create a validation issue and notify the owner, then [publish the workflow](../workflows/configure-workflows.qmd#publish-workflow). You can use separate workflows for other metrics.
 
 ## When the workflow starts
 
-The workflow starts when a metric **enters** a breached state, that is when a metric is logged with `passed=False` and the previous reading for that same metric on that same record was not already failing.
+{{< var vm.product >}} checks the previous reading for the same metric key on the same record. A new breach occurs when the job sends `passed=False` and the previous reading wasn’t already failing. This includes a first reading that fails. Threshold values alone don’t trigger a workflow.
 
-This means:
+The following example assumes breach emails are enabled and one published workflow watches the metric.
 
-- A metric that goes from passing to failing starts the workflow.
-- The first reading ever logged for a metric starts the workflow if it is already failing.
-- A metric logged as failing again, having already failed, does **not** start the workflow a second time. A monitoring job that runs hourly and keeps reporting the same breach starts one workflow, not one per run.
-- A metric returning to passing and later failing again starts the workflow again.
+| Weekly result | `passed` | Breach email | Workflow |
+|---|---|---|---|
+| 200 of 200 match | `True` | No | No new run |
+| 199 of 200 match | `False` | Yes | Start a review |
+| 198 of 200 match | `False` | Yes | No new run while the metric stays in breach |
+| 200 of 200 match | `True` | No | No new run |
+| 199 of 200 match | `False` | Yes | Start a new review if the earlier run has finished |
 
-The trigger reads the `passed` parameter you set and does not re-evaluate your thresholds. A metric that defines thresholds but never sets `passed` does not start a workflow, in the same way that it does not send an alert notification.[^1]
-
-::: {.callout}
-While a workflow started this way is still in progress for a record, a further breach does not start a second run of that same workflow on that record. Later breaches start a new run once the first one completes.
-:::
+While the same workflow is in progress on the record, another breach cannot start a second run. If a run finishes while the metric is still failing, another failing reading alone won’t restart it.
 
 ## Review the breach that started a workflow
 
-For a workflow started by a breach, the execution details show which reading was responsible:
+Find the run on the [Workflows timeline](../workflows/working-with-workflows.qmd#view-all-workflow-executions). Open its execution details to [investigate the failed check](review-monitoring-results.qmd#investigate-a-failed-check) using the following information.
 
 - The metric name and the value that breached
 - The thresholds defined for that metric
@@ -90,7 +88,7 @@ Since these variables can be resolved only for a workflow started by a breach, t
 The alert email and the workflow follow different rhythms, so it is worth knowing what a breach produces before you add a [{{< fa bullhorn >}} Broadcast]{.bubble} or [{{< fa expand >}} Create Artifact]{.bubble} step to a breach-triggered workflow:
 
 - The **alert email** is sent for every breaching reading.[^1] A metric that keeps failing keeps sending it.
-- The **workflow** starts only on the transition into breach. A metric that was already failing does not start it again. A [{{< fa expand >}} Create Artifact]{.bubble} step therefore raises one artifact per breach, not one per failing reading.
+- The **workflow** starts only on the transition into breach. A metric that was already failing does not start it again. Repeated failures alone won’t run a [{{< fa expand >}} Create Artifact]{.bubble} step again.
 
 One person can therefore receive three things for a single breach: the alert email, the broadcast email your workflow sends, and the in-app broadcast notification.
 

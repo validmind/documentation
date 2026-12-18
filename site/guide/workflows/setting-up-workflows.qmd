@@ -3,19 +3,8 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Setting up workflows"
+description: "Choose a workflow type, decide when it starts, and check existing workflows before building a new one."
 date: last-modified
-listing:
-  - id: workflow-setup
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-    - manage-record-stages.qmd
-    - configure-workflows.qmd
-    - set-field-formulas.qmd
-    # - workflow-configuration-examples.qmd
 aliases:
   - /guide/model-workflows/setting-up-model-workflows.html
 includes:
@@ -23,7 +12,15 @@ includes:
     setup: true
 ---
 
-{{< include /guide/workflows/_set-up-workflows.qmd >}}
+Start with the decision your team needs to make. Check **Settings → Governance → Workflows** for a process you can reuse or [clone](configure-workflows.qmd#clone-existing-workflows).
+
+| What needs review? | Workflow type | Example |
+|---|---|---|
+| An AI application, agent, model, or third-party tool | [Record](configure-workflows.qmd#lending-review) | Review a proposed use of a lending application. |
+| An item linked to a record | [Artifact](configure-workflows.qmd#add-new-workflows) | Verify that the team resolved a validation issue. |
+| A risk tier assessment or template | [Risk Tiering](../risk-tiering/set-up-risk-tiering-workflows.qmd) | Check the classification or approve a change to the criteria. |
+
+For a record workflow, choose a trigger that matches the decision. Start on registration for new applications, on a field change for a revised use, or on a monitoring threshold breach for a performance issue. You can also start a workflow manually or via a webhook.
 
 ## View, sort, and filter workflows
 
@@ -33,7 +30,7 @@ To view workflows set up for your organization:
 
 2. Under {{< fa shield >}} Governance, select **Workflows**.
 
-    All workflows are listed together in a single table, with a total count of workflows shown beneath the table:
+    For record and artifact workflows, the table shows the following details. To review assessment or template workflows, select **Risk Tiering Workflows**.
 
     - **ID** — The unique identifier for the workflow.
     - **Name** — The title of the workflow.
@@ -132,7 +129,11 @@ Under Active Executions, review the runs of the displayed version that are curre
 
 ## Set up workflows
 
-:::{#workflow-setup}
+::: {#workflow-setup}
+1. [Define record stages](manage-record-stages.qmd) for the outcomes your team needs to track.
+2. [Create a workflow](configure-workflows.qmd#create-custom-workflows), choose who can act, and connect each possible outcome to the next step.
+3. [Add workflow states](workflow-states.qmd) if people need to track progress within a stage. Use [field formulas](set-field-formulas.qmd) to calculate values such as the next review date.
+4. [Publish the workflow](configure-workflows.qmd#publish-workflow) and [track its runs](working-with-workflows.qmd).
 :::
 
 ## What's next
