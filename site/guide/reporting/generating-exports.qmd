@@ -4,26 +4,44 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Generating exports"
 date: last-modified
-listing:
-  - id: exports
-    type: grid
-    max-description-length: 250
-    sort: false
-    grid-columns: 2
-    fields: [title, description]
-    contents:
-      - export-inventory.qmd
-      - export-documents.qmd
-      - export-artifacts.qmd
-      - export-analytics.qmd
+description: "Choose the right export for a review and verify the records, dates, and decisions it covers."
 ---
 
-Export your documents, inventory, artifacts, and analytics for use outside of the {{< var validmind.platform >}}.
+Choose the file based on the question you need to answer. A current inventory list shows which records match your filters today. An activity log shows when those records changed.
 
-:::{#exports .intro-listing}
+::: {#exports}
+| What you need | Export | What to check |
+|---|---|---|
+| Applications in scope | [Inventory CSV](export-inventory.qmd) | Record type, filters, and columns |
+| Findings that need follow-up | [Artifact CSV](export-artifacts.qmd) | Artifact type, status, assignee, and due date |
+| Figures from a dashboard | [Analytics widget CSV](export-analytics.qmd) | Metric, filters, and grouping |
+| The report reviewers saw | [Word or PDF document](export-documents.qmd) | Document type, saved version, and included details |
+| Changes to records or findings | [Record Activity CSV](view-record-activity.qmd#export-record-activity) | Event IDs, actors, and timestamps |
+| Changes to a workflow or policy | [Settings Activity CSV](view-settings-activity.qmd#export-settings-activity) | Action, target, and changes |
+| Reviews that ran | [Workflow executions CSV](../workflows/working-with-workflows.qmd#export-workflow-executions) | Execution ID, record version, and run status |
 :::
+
+## Assemble evidence for a lending review {#lending-review-evidence}
+
+Suppose a reviewer asks how the bank responded when its summarizer [reversed the sign of a cash flow figure](../validation/preparing-validation-reports.qmd#key-concepts).
+
+```{mermaid}
+%%| fig-alt: "Use the saved report, finding history, and workflow decision to reconstruct the review."
+flowchart TD
+    A["Saved report"] -->|Test| D["Same record version"]
+    B["Finding"] -->|Retest| D
+    C["Workflow"] -->|Decision| D
+```
+
+1. Identify the application and record version under review. Save the relevant Monitoring and Validation documents. If the report has changed, choose the saved version that corresponds to the review.
+2. Export the validation issue and the record’s activity. Match the finding to its status changes and [check the retest](../validation/update-artifacts.qmd#track-artifact-resolution).
+3. Find the workflow execution and [inspect its history](../workflows/manage-workflows.qmd#review-workflow-histories) for the decision. The workflow assignee may differ from the person who approved the step.
+4. Record the filters, export time, and period covered. Note any missing evidence before sharing the files.
+
+Organization-wide **Record Activity** and **Settings Activity** exports each include up to the 10,000 most recent matching events. Check the matching count and the timestamps in each file. If you need a longer history for one application, export from that record’s **Activity** page.
 
 ## What's next
 
+- [Trace a monitoring incident](tracking-organization-activity.qmd#trace-a-monitoring-incident)
 - [Reporting and ongoing monitoring FAQ](/faq/faq-reporting.qmd)
 - [Ongoing monitoring](/guide/monitoring/ongoing-monitoring.qmd)

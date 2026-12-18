@@ -4,102 +4,78 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Working with risk tiering"
 date: last-modified
-description: "Concepts, lifecycle, and roles for classifying inventory records into discrete risk tiers."
-listing:
-  - id: risk-tiering-guides
-    type: grid
-    grid-columns: 3
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - manage-risk-tier-templates.qmd
-      - configure-risk-tier-calculation.qmd
-      - manage-risk-tier-assessments.qmd
-      - set-up-risk-tiering-workflows.qmd
+description: "Assess how your organization uses AI, check what determined a risk tier, and route the result for review."
 ---
 
-Risk tiering gives your organization a structured, auditable way to classify AI models and other inventory records into discrete risk categories. Instead of relying on informal judgment calls, risk classification follows a defined methodology — configured once by administrators and applied consistently across every record in your inventory.
+The same AI application can carry different risks depending on how people use it. In the [commercial lending example](../../get-started/quickstart-ai-governance.qmd), a tool summarizes financial statements and an analyst writes the credit recommendation. What changes if the team proposes letting the tool draft that recommendation?
+
+Use risk tiering to apply your organization’s criteria to the proposed use, explain the result, and decide who needs to review it.
 
 ## Overview
 
-The Risk Tier Engine has two sides that work together:
-
-- **Risk tier templates** define the methodology. Administrators configure the tier levels, risk factors, scoring rules, and assignment logic. Templates are versioned and published, giving your organization a full, immutable history of how its risk classification methodology has evolved.
-- **Risk tier assessments** are the evaluations. Developers apply a published template to a specific record, enter the required field values, review the computed tier suggestion, and publish a final determination. Assessments are also versioned, giving each record a complete history of how its risk tier has changed over time.
+- **Assess an existing use case.** [Find the record](../inventory/working-with-the-inventory.qmd#search-filter-and-sort-records), check that its fields describe the intended use, and [create an assessment](manage-risk-tier-assessments.qmd#create-an-assessment).
+- **Set up risk tiering.** [Create a template](manage-risk-tier-templates.qmd#create-a-template) for the relevant record types, [configure the calculation](configure-risk-tier-calculation.qmd), and publish the template.
+- **Route a review.** [Set up a workflow](set-up-risk-tiering-workflows.qmd) to request approval or involve additional reviewers based on the assessed tier.
 
 ## Key concepts
 
-**Risk tier template**
-The complete methodology for evaluating a record's risk. A template defines tier levels, risk factors, components, scoring rules, and the logic used to assign a final tier. Templates follow a Draft → Active → Archived lifecycle and are versioned — every published version is retained for audit purposes.
+A **template** defines the possible tiers and how to choose among them. An **assessment** applies one version of that template to an inventory record. Publishing the assessment updates the record’s read-only [Assessed Risk Tier](manage-risk-tier-assessments.qmd#assessed-risk-tier-field).
 
-**Risk tier assessment**
-A formal evaluation of a specific record against a risk tier template. An assessment records the field values entered, the computed scores, the system's suggested tier, any override rules that applied, and the final published determination.
+For example, a bank could define the following rules for lending applications. The field names and tiers are illustrative. Use your organization’s criteria when configuring a template.
 
-**Tier calculation method**
-Controls how a record's inputs become a final tier:
+| What the application does | Example tier | Reason |
+|---|---|---|
+| Summarizes borrower financial statements | Medium | The tool processes borrower data. An analyst verifies the figures and writes the recommendation. |
+| Drafts a credit recommendation using the same statements | High | The output now suggests a course of action that could influence a credit decision. |
 
-- **Scorecard (Sum)** — factor scores are summed into a total that falls into a threshold band mapped to a tier.
-- **Scorecard (Weighted)** — same as Sum, but each factor carries a weight (0–1); factor scores are multiplied by their weights before summing. Factor weights are required.
-- **Risk Matrix** — each factor is independently classified into a discrete risk level, and the combination of all factor levels is looked up in a matrix to determine the final tier.
-- **Rules** — an ordered list of rules, each with conditions and a target tier. The first rule that matches sets the tier; if none match, a default tier applies. Suited to decision-tree and knock-out methodologies, and to counting how many answers reach a severity.
+The [Rules example](configure-risk-tier-calculation.qmd#lending-rules) shows why the order of these rules matters. Publishing a tier records the classification. Follow your organization’s approval process before expanding the application’s use.
 
-**Risk tier**
-A discrete risk classification outcome — for example: Low, Medium, High, Critical. Risk tiers are defined as part of a template and represent the possible outputs of an assessment.
+### How the calculation works
 
-**Scoring level**
-Scoring levels define the numeric scale used to score each risk factor within a template — for example: Very Low (1), Low (2), Medium (3), High (4), Very High (5).
+- **Scorecard** adds factor scores and maps the total to a tier. A weighted scorecard divides each factor score by its maximum, multiplies the result by the factor’s weight, and adds the contributions. For example, a score of 3 out of 5 with a weight of 0.40 contributes 0.24 to the total. Weights must total 1.00.
+- **Risk Matrix** maps the combination of factor levels to a tier.
+- **Rules** uses the first matching rule. If all required inputs are present and no rule matches, the default tier applies.
 
-**Risk factor**
-A dimension of risk being evaluated within a template — for example: Materiality, Complexity, Data Sensitivity. Each factor groups one or more components that feed into it.
+A **risk factor** groups related inventory fields, called **components**. For example, a data sensitivity factor could use the types of data an application processes. Scoring rules map each component’s value to a **scoring level**, such as High (4). **Sum** adds the component scores within a factor. **Max** takes the highest. A Rules template can also compare field values directly without scoring them.
 
-**Factor component**
-A specific inventory field that contributes to a risk factor's score. Each factor component includes scoring rules that map field values — or ranges of values — to a numeric scoring level.
-
-**Override rule**
-An optional rule on a template that forces a specific tier outcome when certain field conditions are met, bypassing the computed score entirely.
-
-**Factor aggregation method**
-A per-factor setting that controls how component scores within a factor combine into a single factor score:
-
-- **Sum** — all component scores are added together.
-- **Max** — only the highest component score is used.
-
-**Assessed Risk Tier**
-A system-managed, read-only inventory field that surfaces the risk tier of a record's most recently published assessment. It is automatically updated when an assessment is published and is visible to anyone with access to the record.
-
-**Governance stage**
-A named review stage — for example: In Development, In Review, Approved — that tracks where an assessment or template sits in your review process, separate from its Draft/Active/Archived status. Stages are defined per template and are typically moved by a [risk tiering workflow](set-up-risk-tiering-workflows.qmd).
+An [override rule](configure-risk-tier-calculation.qmd#override-rules) takes precedence over the selected calculation method when its conditions match.
 
 ## Lifecycle
 
-Both templates and assessments follow the same three lifecycle statuses:
+Templates and assessments use the same statuses.
 
-| Status | Description |
+| Status | What you can do |
 |---|---|
-| **Draft** | Being created or edited. Not yet in effect. Can be freely modified. |
-| **Active** | Published and currently in effect. Read-only. Only one version can be Active at a time. |
-| **Archived** | Superseded or retired. Read-only. Retained permanently for audit purposes. |
+| **Draft** | Edit the version and check the inputs before publishing. |
+| **Active** | View the published version. Create a new version to make changes. |
+| **Archived** | Refer to a superseded or retired version in the audit history. |
 
-Version history is append-only — once a version is published, its configuration is immutable. A new version must be created to make changes. Only one version of a given template can be Active at a time per record type. Only one assessment can be Active per record at a time.
+Only one template can be active for a record type and only one assessment can be active for a record at a time. Published versions are read-only and remain in the version history.
 
-Separately from these statuses, an assessment or template can carry a **governance stage** that tracks its progress through your review process. See [Set up risk tiering workflows](set-up-risk-tiering-workflows.qmd).
+A **governance stage** tracks progress through a review. For example, an assessment can be **Active** and still be **In Review**. [Risk tiering workflows](set-up-risk-tiering-workflows.qmd) can move the stage as reviewers act.
 
 ## Who does what
 
-| Role | Responsibilities |
-|---|---|
-| **Governance Admin / Validator** | Creates and publishes risk tier templates; defines tier levels, factors, components, scoring rules, thresholds, and override rules; manages template versions |
-| **Developer** | Creates and publishes risk tier assessments for specific records; enters factor values; reviews the suggested tier; manages assessment versions |
+Your permissions determine which actions you can take.
+
+- **Governance admins and validators** define tiers, configure the calculation, and publish template versions.
+- **Developers** check the record’s inputs, review the calculated tier, and publish assessment versions.
+- **Workflow administrators** configure review steps and route assessments to the appropriate reviewers.
 
 ## Where to access risk tiering
 
-- **Risk tier templates** — navigate to **Settings → Governance → Risk Tier Templates**.
-- **Risk tier assessments** — open any record in the model inventory and select the **Risk Tier Assessments** tab.
-- **Governance stages** — navigate to **Settings → Governance → Risk Tier Stages**.
-- **Risk tiering workflows** — navigate to **Settings → Governance → Workflows** and select the **Risk Tiering Workflows** tab.
+| Task | Where to go |
+|---|---|
+| Assess a use case | Open the record in **Inventory** and select **Risk Tier Assessments** |
+| Manage templates | **Settings → Governance → Risk Tier Templates** |
+| Define review stages | **Settings → Governance → Risk Tier Stages** |
+| Configure reviews | **Settings → Governance → Workflows → Risk Tiering Workflows** |
 
 ## What's next
 
-:::{#risk-tiering-guides .intro-listing}
+::: {#risk-tiering-guides}
+- [Check which rule or score determined the tier](manage-risk-tier-assessments.qmd#calculated-tier).
+- [Reassess a record when its use changes](manage-risk-tier-assessments.qmd#create-a-new-version).
+- [Move a draft to the current template](manage-risk-tier-assessments.qmd#migrate-a-stale-assessment).
+- [Include an assessment in a record workflow](set-up-risk-tiering-workflows.qmd#risk-tier-a-record-from-its-own-workflow).
 :::
