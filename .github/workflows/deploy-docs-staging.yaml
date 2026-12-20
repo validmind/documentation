@@ -24,12 +24,27 @@ jobs:
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
       github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
+      staging: ${{ steps.staging.outputs.sha }}
       library: ${{ steps.refs.outputs.library }}
       installation: ${{ steps.refs.outputs.installation }}
       release_notes: ${{ steps.refs.outputs.release_notes }}
       backend: ${{ steps.refs.outputs.backend }}
     steps:
+      # workflow_run points at the default branch. Pin staging once so both
+      # profiles use the same revision even if the branch advances mid-run.
+      - name: Resolve staging revision
+        id: staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/staging" --jq .sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
       - name: Resolve source revisions
         id: refs
         env:
@@ -60,6 +75,7 @@ jobs:
       - name: Check out documentation repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ needs.resolve-sources.outputs.staging }}
           # The production build predicts the staging-to-prod merge tree and
           # therefore needs the shared branch history, not a depth-one clone.
           fetch-depth: 0
