@@ -261,16 +261,17 @@ Add a risk tier assessment to Requested Fields when users should risk tier the r
 
 2. Arrange it with your other requested fields. You can reorder it or move it into a step.
 
-A step can have one risk tier assessment. It cannot be made optional or placed in a conditional group: **Submit** stays disabled until every question is answered.
+A step can have one risk tier assessment. It cannot be made optional or placed in a conditional group: **Submit** stays disabled until every question is answered and, for a template that uses the Rules method, every field its tier assignment rules read is filled in.
 
 When users perform the action:
 
 - They see the same questions, factor scores and calculated risk tier as on the record's risk tier assessment page, for the active risk tier template of the record's inventory record type.
+- If the template uses the Rules method, the Tier Assignment Rule Fields section lists the inventory fields its tier assignment rules read, so users can fill in missing values on the step. You don't need to add these fields to the step as requested fields.
 - Their answers save to the record as they edit them. Saving a working copy keeps the answers but does not publish the assessment.
 - If the record already has an active assessment, the step warns that submitting archives it and stops any of its workflows that are still in progress.
 - If no risk tier template is published for the record's inventory record type, the step says so and cannot be submitted. Ask an administrator to publish one, then reopen the step.^[[Manage risk tier templates](/guide/risk-tiering/manage-risk-tier-templates.qmd)]
 - If a new version of the template is published while the step is open, **Submit** is refused and the step reloads the updated questions.
-- If a question's field is also a requested field on the step, the answer given in the assessment is submitted unless the user changed it in the field itself.
+- If a field in the assessment is also a requested field on the step, it appears twice, and the answer given in the assessment is submitted unless the user changed it in the field itself.
 
 When users submit the step:
 
@@ -283,7 +284,7 @@ When users submit the step:
 ::: {.callout-important}
 ## Users completing the step publish the assessment on the workflow's behalf.
 
-They do not need permission to publish risk tier assessments themselves. They do need edit access to every field the template's questions use, or they cannot answer them and the step cannot be submitted.
+They do not need permission to publish risk tier assessments themselves. They do need edit access to every field the template's questions and tier assignment rules use. Fields they cannot edit are read-only, and the step cannot be submitted while one of them is empty.
 :::
 
 To route on the published tier, add a **{{< fa maximize >}} Condition Branch** after the step with a condition on the record's Assessed Risk Tier.^[[Condition Branch](#condition-branch)]
