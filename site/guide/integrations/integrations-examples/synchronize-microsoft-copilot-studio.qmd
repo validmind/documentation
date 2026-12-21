@@ -66,7 +66,7 @@ c. Under **Certificates & secrets**, click **New client secret** and copy the se
 
 ##### Allow the app to read evaluation results
 
-Skip these steps if you only need agent discovery and linking.
+These steps and the redirect URI below are needed to import evaluation results. Saving the connection always takes you to the Microsoft sign-in, which fails without them. If you only need agent discovery and linking, you can cancel that sign-in.
 
 a. Under **API permissions**, click **Add a permission** and select **APIs my organization uses**.
 
@@ -117,15 +117,13 @@ e. Complete:
    - **Integration Name** — How other admins can identify the connection.
    - **Description** (optional) — The intended usage or additional details.
    - **Authentication Method** — Choose **OAuth (user login)** or **App registration (client secret)**. If only **App registration (client secret)** is listed, OAuth (user login) is not set up for your environment.
+   - With **App registration (client secret)**, also complete:
+       - **Tenant ID** — The Directory (tenant) ID of the app registration.
+       - **Client ID** — The Application (client) ID of the app registration.
+       - **Client Secret** — Select the secret that holds the client secret value.
    - **Environment URL** — The Instance url from Copilot Studio, for example `https://yourorg.crm.dynamics.com`.
    - **Environment ID** — The Environment ID from Copilot Studio.
    - **Initial Status** — Set to `Operational` to enable immediately or `Disabled` if you plan to finish setup later.
-
-    With **App registration (client secret)**, also complete:
-
-   - **Tenant ID** — The Directory (tenant) ID of the app registration.
-   - **Client ID** — The Application (client) ID of the app registration.
-   - **Client Secret** — The secret that holds the client secret value.
 
 f. Click **Save Integration**.
 
@@ -176,7 +174,7 @@ d. Click **Add Evaluation Import**.
 
 e. Select the agent under **Linked Agent** and one of its test sets under **Test Set**, then click **Add Import**.
 
-Each finished run of the test set is imported on a schedule. To import immediately, click **{{< fa ellipsis-vertical >}}** on the import and select **Sync Now**. To stop importing a test set, select **Remove Import** from the same menu; results already imported stay on the record.
+Finished runs of the test set are imported every 15 minutes, starting shortly after you add the import. To import immediately, click **{{< fa ellipsis-vertical >}}** on the import and select **Sync Now**. To stop importing a test set, select **Remove Import** from the same menu; results already imported stay on the record.
 
 For each run, the record receives:
 
@@ -186,7 +184,7 @@ For each run, the record receives:
 Click a metric name on the **Monitoring** tab to open it on the record. The metrics are listed under **Integration: Copilot Studio**, each named after its test set, for example **Policy Answers Pass Rate**, and charted over time.[^4] To add them to a monitoring document, use **Metric Over Time** > **From Integration**.[^5]
 
 ::: {.callout title="Results follow the link"}
-Evaluation results are written to the record the import was added on, for as long as the agent stays linked to it. If you remove that link, the import pauses. If the agent is linked to another record, results move there once the original link is removed.
+Evaluation results are written to the record the import was added on, for as long as the agent stays linked to it. If you remove that link and the agent is linked to another record, results move to that record at the next sync. If the agent has no link left, the import pauses.
 :::
 
 :::
@@ -212,7 +210,7 @@ Changing the authentication method, the environment URL or the environment ID of
 | Connection test: "The environment URL did not respond as a Dataverse environment" | The environment URL is wrong. | Use the **Instance url** from Copilot Studio's session details. |
 | The run button on Copilot Studio's **Evaluation** tab is disabled | The environment has no Copilot Credits. | Use an environment with Copilot Credits. |
 | "The environment ID must be a GUID, or Default-\<tenant ID\> for the default environment" | The connection's environment ID was copied from the wrong field. | Copy the **Environment ID** from Copilot Studio's **Session details** and save the connection. |
-| Import: "Microsoft is busy or unavailable" | Microsoft timed out, throttled the request or returned a server error. | Nothing. The import retries automatically over the next few minutes, and again at the next scheduled sync. |
+| Import: "Microsoft is busy or unavailable", "Microsoft did not respond in time", or "Could not reach Microsoft" | Microsoft timed out, throttled the request or returned a server error, or could not be reached. | Nothing. The import retries automatically over the next few minutes, and again at the next scheduled sync. |
 | The Microsoft sign-in ends with "The connection was changed while you were signing in" | The connection's authentication method, tenant ID, client ID, environment URL or environment ID was saved while the sign-in was in progress. | Edit the connection and click **Sign in with Microsoft** again. |
 | Import: "ValidMind could not save the results" | {{< var vm.product >}} was briefly unavailable while the results were being saved. | Nothing. The import retries automatically, and again at the next scheduled sync. |
 | Import: "No finished evaluation runs for this test set yet" | The test set has not been run, or a run is still in progress. | Run the test set in Copilot Studio, then sync again. |
@@ -221,7 +219,8 @@ Changing the authentication method, the environment URL or the environment ID of
 | Import: "Sign in with Microsoft on this connection to import evaluation results" | Nobody is signed in: someone signed out, or the connection's authentication method, tenant ID, client ID, environment URL or environment ID was changed, which signs the connection out. | Edit the connection and click **Sign in with Microsoft**. Results resume within about a minute of signing in. |
 | Import: "The Microsoft sign-in on this connection has expired or was revoked" | Microsoft expires a sign-in that is not used for 90 days, or an admin revoked it. | Edit the connection, click **Sign Out**, then sign in again. Results resume within about a minute of signing in. |
 | "Sign in with Microsoft on this connection to list its agents" | The connection uses OAuth (user login) and nobody is signed in. | Edit the connection and click **Sign in with Microsoft**. |
-| "The Microsoft app has not been granted access to this environment" | The app used to sign in has no consent to read the environment on the signed-in person's behalf. | Ask a Microsoft administrator to approve the app's access to Dynamics CRM (Dataverse), then sign in again. |
+| "The Microsoft app has not been granted access to this environment" | The app used to sign in has no consent to read the environment on the signed-in person's behalf. | In Microsoft Entra, add the delegated Dynamics CRM permission (`user_impersonation`) to the app and grant consent, or ask a Microsoft administrator to approve it. Then sign in again. |
+| Import: "The signed-in Microsoft user has no permission to read evaluation results for this agent in Copilot Studio" | The signed-in account cannot open the agent's evaluations. | Sign in with an account that can open the agent in Copilot Studio. |
 | "The signed-in Microsoft user has no permission to read agents in this environment" | The connection uses OAuth (user login), and the signed-in account cannot read agents in the environment. | Sign in with an account that can open the agents in Copilot Studio. |
 | "Sign-in without an app registration is not set up on this deployment" | The connection uses OAuth (user login), which is no longer set up for your {{< var vm.product >}} environment. | Edit the connection and switch to an app registration. |
 
@@ -230,7 +229,8 @@ Changing the authentication method, the environment URL or the environment ID of
 - Evaluation import uses one person's Microsoft sign-in. If that person leaves your organization or their access changes, another admin must sign in on the connection.
 - With OAuth (user login), agent discovery uses the same sign-in. The connection lists only the agents that account can see, and stops listing agents while nobody is signed in.
 - Microsoft keeps evaluation runs for 89 days. Older runs cannot be imported.
-- Pass rates and scores are imported. Individual questions and answers are not.
+- Only pass rates are imported as metrics. Individual questions and answers are not.
+- Thresholds you set on an import apply to its overall pass rate, not to the pass rate of each test method.
 - Each connection reads one Copilot Studio environment. Add a connection for each environment you want to govern.
 
 <!-- FOOTNOTES -->
