@@ -4,12 +4,12 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Manage risk tier templates"
 date: last-modified
-description: "Create, publish, version, duplicate, and archive the risk tier templates that define your classification methodology."
+description: "Choose which records share a risk tier template, define the possible tiers, and publish a version for assessment."
 ---
 
-Risk tier templates define the methodology your organization uses to classify records into risk tiers. This page covers creating a template, defining its risk tier levels, publishing it, and managing its lifecycle.
+Use a template to define how your organization classifies a group of records. For example, a bank might assess lending applications by how their outputs influence credit decisions. A shared language model could have its own template if a different team evaluates it against different criteria.
 
-For configuring the scoring levels, risk factors, components, thresholds, and override rules that determine how a tier is calculated, see [Configure risk tier calculation](configure-risk-tier-calculation.qmd).
+Before creating a template, check the active template for each [record type](../inventory/manage-inventory-record-types.qmd). Publishing a replacement affects new assessments and can leave [existing drafts out of date](manage-risk-tier-assessments.qmd#understand-stale-assessments).
 
 ## Prerequisites
 
@@ -32,13 +32,15 @@ Navigate to **Settings → Governance → Risk Tier Templates**. The page lists 
 
 ## Select a tier calculation method
 
-On the template detail page, select the **Tier Calculation Method**:
+Select **Tier Calculation Method** on the template detail page. Choose the method that matches how your organization makes the decision.
 
-- **Scorecard** — factor scores are summed into a total that falls into a threshold band mapped to a tier. Factor weights can optionally be configured in the Risk Factors section.
-- **Risk Matrix** — each factor is independently classified into a discrete risk level, and the combination of all factor levels is looked up in a matrix to determine the final tier.
-- **Rules** — an ordered list of rules assigns the tier; the first rule that matches wins, and a default tier applies when none match.
+| If your policy uses… | Select |
+|---|---|
+| A total score with thresholds, with or without factor weights | [Scorecard](configure-risk-tier-calculation.qmd#set-up-a-scorecard-template) |
+| A combination of levels, such as impact and likelihood | [Risk Matrix](configure-risk-tier-calculation.qmd#set-up-a-risk-matrix-template) |
+| Specific answers that determine a tier in priority order | [Rules](configure-risk-tier-calculation.qmd#set-up-a-rules-template) |
 
-Once selected, configure the scoring logic for your chosen method. See [Configure risk tier calculation](configure-risk-tier-calculation.qmd).
+For the [lending example](configure-risk-tier-calculation.qmd#lending-rules), select **Rules**. The bank wants a proposed credit recommendation to trigger a higher tier even when the application uses the same data as a summary.
 
 ## Define risk tier levels
 
@@ -60,9 +62,9 @@ Before publishing, the system validates that the template is complete. See the p
 
 To publish:
 
-1. Open the draft template and click **Publish**.
+1. Open the draft template and click **Publish Template**.
 2. Review the confirmation — the template will be assigned the next version number (v1, v2, …).
-3. Confirm. The template moves to **Active** and any previously active version for the same record type is automatically **Archived**.
+3. Click **Publish Template** to confirm. The template moves to **Active** and any previously active version for the same record type is automatically **Archived**. Workflows running on the version being archived are stopped, and their pending approvals are cleared.
 
 :::{.callout-note}
 Published templates are immutable. To make changes, create a new version.
@@ -74,8 +76,8 @@ If a [risk tiering workflow](set-up-risk-tiering-workflows.qmd) is configured to
 
 Use a new version to update a published template without disrupting in-progress assessments.
 
-1. Open the active template and click **New Version**.
-2. A new **Draft** is created as a complete copy of the active template, including all scoring configuration and override rules. If a draft already exists, clicking **New Version** returns the existing draft rather than creating a duplicate.
+1. Open the active template and click **Create New Version**.
+2. A new **Draft** is created as a complete copy of the active template, including all scoring configuration and override rules. If a draft of the next version already exists, **Create New Version** isn't available. Open the existing draft instead.
 3. Edit the draft as needed and publish.
 
 :::{.callout-note}
@@ -97,28 +99,31 @@ If published without renaming, the duplicate joins the same version lineage as t
 
 ## Archive a template
 
-1. Open the active template and click **Archive**.
-2. Confirm. The template moves to **Archived**.
+1. Open the active template and click **Archive Template**.
+2. Review the warning, then click **Archive Template** to confirm. If workflows are running on the template, the warning shows how many will be stopped.
+
+    Those workflows are stopped and their pending approvals are cleared. The template then moves to **Archived**. If a workflow can't be stopped, the template stays **Active** and you can try again.
+
+Workflows running on assessments that use the template are not affected.
 
 :::{.callout-note}
-Archiving leaves the record type without an active template — new assessments cannot be created until a new template is published. Archived templates are read-only and cannot be directly reactivated.
+Archiving leaves the record type without an active template — new assessments cannot be created until a new template is published. Archived templates are read-only, but you can [restore an archived version](#restore-an-archived-version).
 :::
 
 ## Restore an archived version
 
-1. Open the archived template and click **Restore this version**.
-2. A new **Draft** is created pre-populated with the archived version's configuration.
-3. Review, adjust if needed, and publish.
+Open the archived template, then choose how to bring it back:
 
-Restoring does not reactivate the archived version — it always creates a new Draft, preserving the append-only version history.
+- **Re-publish Template** — Makes the archived version active again with the same version number. Any active template for the same record type is automatically **Archived**, and workflows running on it are stopped. Workflows that were stopped when the version was archived don't resume, but a [risk tiering workflow](set-up-risk-tiering-workflows.qmd) configured to start on publish starts a new run.
+- **Create New Version** — Creates a new **Draft** with the archived version's configuration for you to adjust and publish. This option is only available on the latest version of a template, when no draft of the next version exists.
 
-## Delete a draft template
+## Delete a template
 
-1. Open the draft template and click **Delete**.
-2. Confirm. The template and all its configuration are permanently removed.
+1. Open the template and click **Delete Template**.
+2. Click **Yes, Delete Risk Tier Template** to confirm. Deleting a draft removes only that draft. Deleting an archived template removes all of its versions. Deletion is permanent.
 
 :::{.callout-note}
-Only **Draft** templates can be deleted. Active and Archived templates are permanent audit artifacts and cannot be deleted.
+A template can't be deleted while any of its versions is active, or if any assessment uses it.
 :::
 
 ## View version history

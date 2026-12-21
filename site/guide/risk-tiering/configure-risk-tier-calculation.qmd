@@ -4,12 +4,16 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Configure risk tier calculation"
 date: last-modified
-description: "Set up scoring levels, risk factors, components, scoring rules, thresholds, tier assignment rules, and override rules inside a draft template."
+description: "Configure a scorecard, matrix, or ordered rules to turn inventory fields into a risk tier."
 ---
 
-This page covers all calculation configuration inside a risk tier template: scoring levels, risk factors, components, scoring rules, thresholds, tier assignment rules, and override rules. All configuration requires the template to be in **Draft** status — configuration is locked once a template is published.
+Open a [draft template](manage-risk-tier-templates.qmd#create-a-template) and follow the steps for its calculation method. Published templates are read-only.
 
-For creating a template, defining risk tier levels, and managing its lifecycle, see [Manage risk tier templates](manage-risk-tier-templates.qmd).
+- [Scorecard](#set-up-a-scorecard-template) combines scores into a total.
+- [Risk Matrix](#set-up-a-risk-matrix-template) uses the combination of factor levels.
+- [Rules](#set-up-a-rules-template) checks conditions in order. See the [commercial lending example](#lending-rules).
+
+For any method, check whether [override rules](#override-rules) apply before you [publish](#publish-readiness-checklist).
 
 ## Prerequisites
 
@@ -45,7 +49,7 @@ Risk factors are the dimensions scored during a risk assessment — for example:
 5. Click **Save**.
 6. Repeat for each risk dimension your methodology requires.
 
-To assign individual weights to factors, enable the **Weight factors individually** toggle. Each factor then carries a weight, and the weighted sum of scores determines the tier. Click **Edit Weights** to open the **Edit Risk Factor Weights** modal — use the sliders or enter values directly. The total must remain 1.00; locked factors stay fixed while other weights rebalance automatically.
+To assign individual weights to factors, enable the **Weight factors individually** toggle. The scorecard divides each factor score by its maximum, multiplies by its weight, and adds the results to determine the tier. Click **Edit Weights** to open the **Edit Risk Factor Weights** modal — use the sliders or enter values directly. The total must remain 1.00; locked factors stay fixed while other weights rebalance automatically.
 
 :::{.callout-note}
 Different factors in the same template can use different aggregation methods — for example, a Materiality factor using Sum while a Data Sensitivity factor uses Max.
@@ -72,7 +76,7 @@ A factor cannot have two components referencing the same inventory field.
 2. Select the **Scoring Level** to assign when the field value falls within this band.
 3. Repeat to cover the full expected range. Ranges can be adjacent — for example: 0–10 → Low, 11–50 → Medium, 51+ → High.
 
-**Boolean rules** — use for checkbox fields (for example: "Is the model customer-facing?").
+**Boolean rules** — use for checkbox fields (for example: "Does the application interact directly with customers?").
 
 1. Set **Value** to **True** or **False**.
 2. Select the **Scoring Level** to assign.
@@ -201,9 +205,30 @@ See [Override rules](#override-rules) below.
 
 ## Set up a Rules template {#set-up-a-rules-template}
 
-A Rules template assigns the tier from an ordered list of rules instead of a score. Each rule has one or more conditions and a target tier. Rules are evaluated in order, the first rule that matches sets the tier, and a default tier applies when no rule matches.
+A Rules template checks conditions from top to bottom. The first matching rule sets the tier. If all required inputs are present and no rule matches, the default tier applies.
 
-Use Rules when your methodology escalates on specific answers rather than on a total — for example: "Critical if more than four answers are critical, or if there is a critical answer in Consumer Impact and another in Fairness."
+### Apply rules to a lending application {#lending-rules}
+
+Suppose a bank tracks two [single-select inventory fields](../inventory/manage-inventory-fields.qmd) on its applications. **Output** describes what the tool produces. **Data source** identifies the information it uses. The bank defines three tiers and sets up these rules.
+
+| Order | Condition | Assigned tier |
+|---|---|---|
+| 1 | **Output** equals **Credit recommendation** | High |
+| 2 | **Data source** equals **Borrower financial statements** | Medium |
+| Default | Neither rule matches | Low |
+
+```{mermaid}
+%%| fig-alt: "The first matching rule wins. A credit recommendation is High even when both rules match."
+flowchart TD
+    A{"Drafts a credit<br/>recommendation?"} -->|Yes| H["High"]
+    A -->|No| B{"Uses borrower<br/>financial statements?"}
+    B -->|Yes| M["Medium"]
+    B -->|No| L["Low"]
+```
+
+A summary of borrower statements matches only rule 2. If the tool drafts a credit recommendation from the same statements, both rules match. Putting rule 1 first gives the proposed use a High tier. Reversing the order would give it Medium.
+
+These are example fields and tiers. The example assumes no override applies. A missing required value blocks calculation, so leaving **Output** blank won’t produce the default tier.
 
 ### 1. Configure scoring levels and risk factors (if needed)
 
@@ -256,7 +281,7 @@ Any decision tree can be written as Rules: each path from the top of the tree to
 
 Override rules allow you to hard-code a specific tier outcome for records that match certain field conditions, bypassing the computed score, matrix lookup, or tier assignment rules entirely. If a rule matches, the tier it specifies is used and no further rules or scores are evaluated.
 
-Use override rules when certain field values are disqualifying regardless of the overall score — for example: "if a model processes health data AND is customer-facing, always assign Critical."
+Use override rules when certain field values are disqualifying regardless of the overall score — for example: "if an application processes health data AND is customer-facing, always assign Critical."
 
 ### Add an override rule
 
