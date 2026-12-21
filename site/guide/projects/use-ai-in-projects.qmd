@@ -1,0 +1,123 @@
+---
+# Copyright © 2023-2026 ValidMind Inc. All rights reserved.
+# Refer to the LICENSE file in the root of this repository for details.
+# SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
+title: "Use AI in projects"
+description: "What the task-run agent reads and writes, and what Valerie can do for you in a project: propose a plan, add and change tasks, draft notes, start runs and suggest findings — always for your review."
+date: last-modified
+---
+
+Two AI helpers work in a project, and neither has the last word:
+
+- **{{< var vm.product >}}'s agent** runs tasks. It reads the record's evidence for a task, follows the task's instructions, and drafts its note with a source for each statement.
+- **Valerie**, the {{< var vm.product >}} assistant, works alongside you on the project and on each task. She proposes a plan, adds and changes tasks, drafts and edits notes, starts task runs, suggests findings, and answers questions from the record's evidence.
+
+Everything they produce is a proposal: a draft note, a plan change or a suggested finding. Every drafted statement cites its source, every change can be compared with what is there now, and nothing changes in the project until a person reviews it and saves, approves or creates it.[^8]
+
+::: {.attn}
+
+## Prerequisites
+
+- [x] {{< var link.login >}}
+- [x] Projects and AI capabilities are enabled for your organization.[^1]
+- [x] Your stakeholder type on the record can update projects of this type.[^2]
+- [x] For task runs, you can read the record's documentation on a Development project, or its validation report on a Validation project.
+
+:::
+
+## What a task run reads {#what-a-task-run-reads}
+
+The agent works from the evidence of the side the project is on: the developer's evidence in a Development project, and the validator's in a Validation project, together with the developer's documentation.
+
+| Evidence | Development project | Validation project |
+|---|---|---|
+| The task's instructions, and any instructions you add for the run | Yes | Yes |
+| Record fields and the record's overview | Yes | Yes |
+| The record's documentation | Yes | Yes, unless you clear it for the run |
+| The validation report | — | Yes |
+| Test results logged to the record | The developer's | The developer's and the validator's |
+| Metrics | Yes | Yes |
+| Files uploaded to the project | Always | Always |
+| Documents and artifacts linked to the project | Selected for each run | Selected for each run |
+| Other files, documents and artifacts you add as context | Yes | Yes |
+| The notes of the project's other tasks | As leads | As leads |
+| The record's findings | — | Yes |
+: **Evidence a task run reads** {.hover tbl-colwidths="[50,25,25]"}
+
+- **Instructions are the brief.** A task added from a guideline set has the guideline's description as its instructions, and the run follows the task's instructions. Edit them to change what the run checks.[^3]
+- **Other notes are leads, not evidence.** The agent can read the project's other notes to see what has been established, but it checks the evidence itself before relying on it.
+- **Only what you select is read** of the record's other files, documents and artifacts. The project's linked documents and artifacts are selected for you; you can clear them for a run.[^4]
+
+### What a task run writes {#what-a-task-run-writes}
+
+- **A draft note** that answers the task, with a numbered source marker after each statement that rests on evidence and a list of the sources it used. On a Development project it is the developer's note, and when it uses the validation report it says so. On a Validation project it is the validator's note.
+- **Live tables and figures** from test results, placed where the note discusses them, once the record has the document the project works on.
+- **Suggested findings**, on Validation projects only, where the evidence falls short.
+
+The draft and its suggestions wait for your review: approve or reject the draft, and create or dismiss each suggestion.[^5]
+
+## What Valerie can do {#what-valerie-can-do}
+
+Click **Ask Valerie** on the project page or on a task page. On the project page she works on the plan; on a task page she works on that task. Suggestions under the chat box show common requests.
+
+### On the project: plan the work {#plan-the-work-with-valerie}
+
+- **Propose a validation or development plan** from your organization's regulations and guideline sets and what the record documents, for example "Build a plan."
+- **Find what's missing** from the current plan, or check it against the record's findings.
+- **Recommend guideline sets** that fit the project, and add their tasks.
+- **Add, change, move or remove** workstreams, groups and tasks, giving a reason for each change.
+
+Her proposal opens in edit mode on the **Tasks** tab, with each change tagged and explained, for you to keep, revert, save or cancel.[^6]
+
+### On a task: work through the check {#ask-valerie-about-a-task}
+
+- **Answer questions** about the task and the evidence behind it, such as "What should I check?", "What gaps remain?" or "What evidence changed?"
+- **Summarize a draft** and explain its conclusions.
+- **Draft or edit the note.** Her proposal opens for review like a task run's draft, listing what she changed and keeping the note's sources.
+- **Start a task run** for you.
+- **Suggest findings**, on Validation projects, for you to create or dismiss.
+- **List the artifacts** linked to the task or the project.
+
+![Valerie on a task, answering what is left before the note can be signed off](/guide/projects/valerie-task-chat.png){fig-alt="A screenshot of the Valerie panel on a task page: the question what gaps remain before sign-off, and her answer listing four gaps from the task's evidence with their figures, and the related task that covers the income impact" .screenshot}
+
+### What Valerie reads {#what-valerie-reads}
+
+Valerie reads the record's fields and overview, its documentation and test results, its metrics and findings, the files uploaded to the project, the documents linked to it, the project's plan and its tasks' notes, the artifacts linked to the project and its tasks, and your organization's regulations and guideline sets.
+
+### What Valerie won't do {#what-valerie-wont-do}
+
+- **Save anything herself.** Plans, notes and findings change only when you save, approve or create them.
+- **Remove a task that has work on it.** Only a person can delete a task with a note.
+- **Propose a second plan** while one is waiting for review.
+- **Change a note while its task is running.**
+
+Valerie is available to people who can update the project, when the assistant is enabled for your organization. People who can only read or comment on a project don't see her.
+
+## Draft the document from the project {#draft-the-document}
+
+When the work is done, Draft Document writes the validation report or the documentation from the project's notes. The drafting agent reads each task's note and the evidence it cites. Of the record's test results, it reads only those the notes cite or embed, and tasks without a note show in the draft as not assessed.[^7]
+
+## What's next
+
+- [Work on project tasks](work-on-project-tasks.qmd)
+- [Plan project tasks](plan-project-tasks.qmd)
+- [Draft documents with AI](/guide/documentation/draft-documents-with-ai.qmd#draft-from-a-project)
+
+
+<!-- FOOTNOTES -->
+
+[^1]: If you don't see **{{< fa briefcase >}} Projects** in the left sidebar, contact [{{< var vm.product >}} support](/support/support.qmd).
+
+[^2]: [Working with projects](working-with-projects.qmd#who-can-see-and-change-a-project)
+
+[^3]: [Plan project tasks](plan-project-tasks.qmd#edit-the-plan)
+
+[^4]: [Work on project tasks](work-on-project-tasks.qmd#run-tasks-with-ai)
+
+[^5]: [Work on project tasks](work-on-project-tasks.qmd#review-a-draft)
+
+[^6]: [Plan project tasks](plan-project-tasks.qmd#plan-with-valerie)
+
+[^7]: [Draft documents with AI](/guide/documentation/draft-documents-with-ai.qmd#draft-from-a-project)
+
+[^8]: [Work on project tasks](work-on-project-tasks.qmd#check-sources)

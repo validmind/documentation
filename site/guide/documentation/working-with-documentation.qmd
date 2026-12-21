@@ -4,71 +4,31 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Working with documentation"
 date: last-modified
-listing:
-  - id: draft-documentation
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - view-development-guidelines.qmd
-      - work-with-content-blocks.qmd
-      - draft-documents-with-ai.qmd
-      - work-with-test-results.qmd
-      - work-with-document-versions.qmd
-  - id: complete-documentation
-    type: grid
-    max-description-length: 250
-    grid-columns: 2
-    sort: false
-    fields: [title, description]
-    contents:
-      - assign-development-section-statuses.qmd
-      - check-documents-for-compliance.qmd
-      - collaborate-with-others.qmd
-      - submit-documents.qmd
+description: "Document how an AI system is used, connect claims to evidence, and submit a saved version for review."
 aliases:
   - /guide/working-with-model-documentation.html
   - /guide/model-documentation/working-with-model-documentation.html
 ---
 
-After you upload initial documentation through the {{< var validmind.developer >}} as part of your development process, use the {{< var validmind.platform >}} to make qualitative edits to documentation, collaborate with other stakeholders, and submit your work for review.
+Use a **Development** document[^1] to explain what an AI system, agent, or model does, where people make decisions, and what evidence supports its use.
 
-::: {.callout}
-## Looking to get started as a developer?
-
-This section describes how to work with Development type documents[^1] (for example, model documentation) in the {{< var validmind.platform >}}. Typically, you perform the tasks described here **after you have uploaded some initial documentation** with the {{< var validmind.developer >}}.
-
-[Learn more about the {{< var validmind.developer >}} {{< fa hand-point-right >}}](/developer/validmind-library.qmd){.button .button-green}
-:::
+- **Working from project notes?** If Projects is enabled, [plan the work in a Development project](../projects/projects-end-to-end.qmd). With AI enabled, [draft the linked document from your notes](draft-documents-with-ai.qmd#draft-from-a-project).
+- **Starting from scratch?** [Create a document from a template or convert a PDF](../templates/manage-documents.qmd#add-record-documents) on the inventory record.
+- **Already have a document?** Open the [Document Overview](#document-overview) to find unfinished sections and unresolved comments.
+- **Working in code?** Use the [{{< var validmind.developer >}}](/developer/validmind-library.qmd) to log test results, then [add them to the document](work-with-test-results.qmd#add-test-results).
 
 ## Key concepts
 
-<!-- TO EDIT THESE KEY CONCEPTS, SEE `about/glossary/_documentation.qmd` -->
+Consider the bank's [financial statement summarizer](../../get-started/quickstart-ai-governance.qmd). A reviewer needs to know which parts of the annual loan review the team trusts it to perform.
 
-{{< include /about/glossary/documentation/_doc-intro.qmd >}}
+| Reviewer question | What the lending team documents |
+|---|---|
+| What does the system produce? | A summary of year-over-year changes in revenue, debt, and cash flow from borrower financial statements. |
+| Who makes the recommendation? | A credit analyst checks the figures against the statements and writes the credit recommendation. |
+| What can go wrong? | A summary described a $2 million cash outflow as an inflow. Include the [failed test and retest](../validation/preparing-validation-reports.qmd#key-concepts) so reviewers can see what changed. |
+| What would require another review? | If the team proposes letting AI draft the recommendation, [assess the expanded use](../workflows/configure-workflows.qmd#lending-review) before changing the analyst's role. |
 
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-50-ns}
-
-{{< include /about/glossary/documentation/_conceptual-soundness.qmd >}}
-
-{{< include /about/glossary/documentation/_data-preparation.qmd >}}
-
-
-:::
-
-::: {.w-40-ns}
-
-{{< include /about/glossary/documentation/_model-development.qmd >}}
-
-{{< include /about/glossary/documentation/_monitoring-governance.qmd >}}
-
-:::
-
-::::
+For traditional models, see the [documentation glossary](../../about/glossary/glossary.qmd#documentation) for guidance on conceptual soundness, data preparation, model development, and monitoring.
 
 ::: {.attn}
 
@@ -76,7 +36,7 @@ This section describes how to work with Development type documents[^1] (for exam
 
 - [x] {{< var link.login >}}
 - [x] The record you are documenting is registered in the inventory.[^2]
-- [x] You have provided some content for the documentation, either by uploading it through the {{< var vm.developer >}}[^3] or via the {{< var vm.platform >}}.
+- [x] You have a Development document on the record. You can create it in the {{< var vm.platform >}} or upload content through the {{< var vm.developer >}}.[^3]
 - [x] You are a [{{< fa code >}} Developer]{.bubble} or assigned another role with sufficient permissions to perform the tasks in this guide.[^4]
 
 :::
@@ -97,11 +57,11 @@ Modify the contents of the **Latest** version of your document:[^6]
 
 1. From the **Document Overview**, jump to any section of the documentation by clicking on the heading you would like to view.
 
-5. In any section of the documentation, click to add or edit content.
+2. In any section of the documentation, click to add or edit content.
 
     Use the text editor functions to edit the content of the section. Whenever you make a change, an activity log entry is recorded under **Section activity** on the page, just below the section you are editing.
 
-6. Save your edits as a revision:
+3. To keep a [named revision of the block](collaborate-with-others.qmd#revision-history), follow these steps.
 
    a. Click on the {{< fa clock-rotate-left >}} icon in the editor toolbar.
    b. Select **Save current revision** and enter a name.
@@ -109,14 +69,18 @@ Modify the contents of the **Latest** version of your document:[^6]
 
 ## Prepare documentation
 
-Draft, edit, and refine your documentation, complete with supporting test results:
-
-:::{#draft-documentation}
+::: {#draft-documentation}
+1. [Read the section guidelines](view-development-guidelines.qmd) to see what the template asks you to cover.
+2. [Add content blocks](work-with-content-blocks.qmd#add-content-blocks) or [draft a section with AI](draft-documents-with-ai.qmd#draft-a-single-section). Check the draft against its sources before inserting it.
+3. [Add test results](work-with-test-results.qmd) alongside the conclusions they support.
 :::
 
-Wrap up your documentation, collaborate with other stakeholders, and submit your work for review:
+### Review and submit
 
-:::{#complete-documentation}
+::: {#complete-documentation}
+1. [Discuss changes with reviewers](collaborate-with-others.qmd#commenting) and [update each section's status](assign-development-section-statuses.qmd).
+2. [Check for gaps against a policy](check-documents-for-compliance.qmd) and follow up on findings.
+3. [Save a read-only version](work-with-document-versions.qmd#save-document-versions) and [submit it through the record's workflow](submit-documents.qmd).
 :::
 
 ## What's next

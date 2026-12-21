@@ -4,24 +4,27 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Managing integrations"
 date: last-modified
-listing:
-  - id: integrations-listing
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - manage-secrets.qmd
-      - manage-service-accounts.qmd
-      - configure-connections.qmd
-      - configure-data-exports.qmd
-      - implement-custom-integrations.qmd
-      - link-external-records.qmd
-      - integrations-examples.qmd
+description: "Connect an inventory record to its source, send work to another system, or export evidence for reporting."
 ---
 
-Integrations connect the {{< var validmind.platform >}} with external systems or services, enabling bidirectional data synchronization, workflow automation, and API access.
+Start with the task you want to complete. A connection lets {{< var vm.product >}} reach another system. A record link identifies the specific resource your team governs.
+
+| I want to… | Where to start |
+|---|---|
+| Track an agent, dataset, or model in an external registry | [Configure a connection](configure-connections.qmd), then [link the resource to its inventory record](link-external-records.qmd#link-records). |
+| Send a validation issue to another team | Use an HTTP Request step to [create a Jira ticket](integrations-examples/create-jira-ticket.qmd). |
+| Start or resume a review when another system sends an update | [Configure a webhook](integrations-examples/use-webhooks-with-workflows.qmd). |
+| Report on review times or activity | [Schedule a data export](configure-data-exports.qmd#create-data-exports) to cloud storage. |
+| Connect an internal registry | [Implement the reference API](implement-custom-integrations.qmd) so users can browse and link resources. |
+| Work with inventory from an AI assistant | [Connect through MCP](../mcp/connect-ai-assistants-via-mcp.qmd). |
+
+## Example from commercial lending
+
+Suppose the bank's [financial statement summarizer](../../get-started/quickstart-ai-governance.qmd) runs as an Amazon Bedrock agent.
+
+1. [Link the agent](integrations-examples/synchronize-aws-bedrock.qmd) to the summarizer's inventory record. If the underlying foundation model has its own record, [add a dependency](../inventory/configure-record-interdependencies.qmd) so reviewers can see which applications rely on it.
+2. When a [validation test](../validation/preparing-validation-reports.qmd#key-concepts) shows that the summary reversed the direction of cash flow, the review workflow can send a ticket to engineering.
+3. After the fix, the team can use a [webhook to resume the paused workflow](integrations-examples/use-webhooks-with-workflows.qmd#trigger-a-paused-workflow-to-continue). The reviewer checks the retest before deciding whether to approve the change.
 
 ## Key concepts
 
@@ -49,111 +52,15 @@ Integrations connect the {{< var validmind.platform >}} with external systems or
 
 ::::
 
-### What can I do with integrations?
-
-```{mermaid}
-graph TD
-    A[ValidMind Platform]
-    B[Analytics and reporting]
-    C[Inventory]
-    D[Workflows]
-    E[Public REST API]
-    F[Testing & documentation]
-    G[Service integration]
-    H[AI assistants]
-
-    A <--> B
-    A <--> C
-    A <--> D
-    A <--> E
-    A <--> F
-    A <--> G
-    A <--> H
-```
-
-<!-- The {{< var validmind.platform >}} supports various ways to integrate with external systems and services to make changes in one system visible in the other, keeping information synchronized: -->
-
-::: {.panel-tabset}
+## What can I do with integrations?
 
 ### Analytics and reporting
 
-Access built-in analytics and dashboards.[^1] Or, import platform data into external reporting tools to build unified reports that combine {{< var vm.product >}} insights with other sources. Schedule data exports to cloud storage for BI tools like Tableau, Snowflake, and Looker.[^2]
-
-**Supported**
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-33-ns}
-- Microsoft Power BI
-:::
-
-::: {.w-33-ns}
-<!-- - Looker -->
-:::
-
-::: {.w-33-ns}
-<!-- - Snowflake -->
-:::
-
-::::
-
----
+Use [built-in analytics](../reporting/working-with-analytics.qmd) for dashboards in {{< var vm.product >}}. For external reporting, [export datasets to cloud storage](configure-data-exports.qmd) and point your reporting tool, such as Power BI, at the exported files.
 
 ### Inventory
 
-Link to records (such as models) in external registries and development platforms and keep inventories synced with versions, inventory fields, and other metadata.[^3]
-
-**Supported**
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-20-ns}
-- AWS SageMaker
-:::
-
-::: {.w-20-ns}
-- AWS Bedrock
-:::
-
-::: {.w-20-ns}
-- Databricks
-:::
-
-::: {.w-20-ns}
-- MLflow
-:::
-
-::: {.w-20-ns}
-- Microsoft Copilot Studio
-:::
-
-::::
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-20-ns}
-- GitLab
-:::
-
-::: {.w-20-ns}
-- Custom
-:::
-
-::: {.w-20-ns}
-&nbsp;
-:::
-
-::: {.w-20-ns}
-&nbsp;
-:::
-
-::: {.w-20-ns}
-&nbsp;
-:::
-
-::::
-
----
+[Link records](link-external-records.qmd) to resources in Amazon Bedrock, Amazon SageMaker, Databricks, Microsoft Copilot Studio, MLflow, GitLab, or a custom registry. Check the [supported connections](configure-connections.qmd#supported-connections) for the resources and settings available in each system.
 
 ### Workflows
 
@@ -161,143 +68,35 @@ Link to records (such as models) in external registries and development platform
 ![Workflow integration example](simple-integrations-workflow.png){width=80% fig-alt="A workflow showing an automation sequence. A green start node runs an HTTP request that sends a POST to https://some.example.com/request. The workflow then moves to a webhook step that pauses until a webhook call is received. Once the webhook arrives, the flow continues to a red end node." .screenshot}
 :::
 
-Manage record lifecycles by configuring workflows to transition records through your organization’s custom record stages.[^4]
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-50 .pr5}
-**From {{< var vm.product >}}**
-Send HTTP requests to external services when a record reaches a specific stage or to trigger updates in other systems.
-:::
-
-::: {.w-50 .pl3 .pr3}
-**From external systems**
-Send webhooks (POST requests) into {{< var vm.product >}} to start workflows or to resume workflows that are paused and waiting for input.
-:::
-
-::::
-
----
+Use an [HTTP Request step](../workflows/workflow-step-types.qmd#http-request) to send data to another system. Use a [webhook](integrations-examples/use-webhooks-with-workflows.qmd) when that system needs to start or resume a workflow in {{< var vm.product >}}.
 
 ### Public REST API
 
-Gain programmatic access to platform resources. The API supports integration with custom scripts, automation tools, and external platforms that need direct access to {{< var vm.product >}}.[^5]
-
-**CRUD examples**
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-33-ns}
-- Create records (models)
-:::
-
-::: {.w-33-ns}
-- Get artifacts (findings)
-:::
-
-::: {.w-33-ns}
-- Manage your inventory
-:::
-
-::::
-
----
+Use the [public REST API](../../reference/validmind-rest-api-vm.qmd) when an application needs to create inventory records or retrieve findings. [Set up a service account](manage-service-accounts.qmd) to give the application its own identity.
 
 ### Testing & documentation
 
-Integrate the {{< var validmind.developer >}} with other development platforms to run tests and test suites, generate documentation, and support ongoing monitoring. See the results locally or upload them to the {{< var validmind.platform >}}.[^6]
-
-**Supported**
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-33-ns}
-- MLflow
-:::
-
-::: {.w-33-ns}
-- AWS SageMaker
-:::
-
-::: {.w-33-ns}
-&nbsp;
-:::
-
-::::
-
----
+Use the [{{< var validmind.developer >}}](../../developer/validmind-library.qmd) with MLflow or Amazon SageMaker to run tests and upload results. You can also [run a Databricks job from an inventory record](integrations-examples/synchronize-with-databricks.qmd#run-tests-in-databricks).
 
 ### Service integrations
 
-Link to tickets in external systems and keep them synchronized. Attach tickets to {{< var vm.product >}} artifacts, such as validation issues, to support coordinated tracking across your validation workflow and external project or issue management tools.
-
-**Supported**
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-33-ns}
-- ServiceNow
-:::
-
-::: {.w-33-ns}
-- Atlassian Jira
-:::
-
-::: {.w-33-ns}
-&nbsp;
-:::
-
-::::
-
----
+[Configure Jira or ServiceNow](configure-connections.qmd#supported-connections) to link external tickets to artifacts such as validation issues and keep them in sync. To create a new ticket at a particular workflow step, follow the [Jira](integrations-examples/create-jira-ticket.qmd) or [ServiceNow](integrations-examples/create-servicenow-incident.qmd) example.
 
 ### AI assistants
 
-Connect AI assistants to {{< var vm.product >}} using the Model Context Protocol (MCP). Query and manage your inventory through natural language conversations.[^7]
-
-**Supported**
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-33-ns}
-- Claude Code
-:::
-
-::: {.w-33-ns}
-- Cursor IDE
-:::
-
-::: {.w-33-ns}
-&nbsp;
-:::
-
-::::
-
-:::
+[Connect Claude Code or Cursor through MCP](../mcp/connect-ai-assistants-via-mcp.qmd) to find inventory records, summarize findings, or update a record.
 
 ## Manage integrations
 
-:::{#integrations-listing}
+::: {#integrations-listing}
+- [Choose a secret](manage-secrets.qmd) for a connection or an outgoing HTTP request.
+- [Test a connection](configure-connections.qmd#test-connections) and [check its health](configure-connections.qmd#monitor-connections).
+- [Refresh a linked record](link-external-records.qmd#refresh-record-data) to request updated information.
+- [Review export run history](configure-data-exports.qmd#view-data-exports) to check whether a dataset was delivered.
 :::
 
 ## What's next
 
-- [Integrations and support FAQ](/faq/faq-integrations.qmd)
-- [Setting up workflows](/guide/workflows/introduction-to-workflows.qmd)
-
-
-<!-- FOOTNOTES -->
-
-[^1]: [Analytics and reporting](/guide/reporting/working-with-analytics.qmd)
-
-[^2]: [Configure data exports](/guide/integrations/configure-data-exports.qmd)
-
-[^3]: [Working with the inventory](/guide/inventory/working-with-the-inventory.qmd)
-
-[^4]: [Introduction to workflows](/guide/workflows/introduction-to-workflows.qmd)
-
-[^5]: [Public REST API](/reference/validmind-rest-api-vm.qmd)
-
-[^6]: [Testing & documentation](/developer/validmind-library.qmd)
-
-[^7]: [Connect AI assistants](/guide/mcp/connect-ai-assistants-via-mcp.qmd)
+- [Browse integration examples](integrations-examples.qmd)
+- [Integrations and support FAQ](../../faq/faq-integrations.qmd)
+- [Set up workflows](../workflows/introduction-to-workflows.qmd)
