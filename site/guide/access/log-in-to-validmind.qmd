@@ -5,27 +5,13 @@
 # USING THE VARIABLE IN THE TITLE MESSES UP THE BREADCRUMB
 title: "Log in to ValidMind"
 date: last-modified
-listing:
-  - id: private-networks
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - ../configuration/configure-aws-privatelink.qmd
-      - ../configuration/configure-google-private-service-connect.qmd
 aliases:
   - log-into-validmind.html
   - /guide/configuration/log-in-to-validmind.html
+description: "Choose your sign-in address, use a password or SSO, and check your access after signing in."
 ---
 
-Log in to {{< var validmind.platform >}} to work with your documentation, prepare validation reports, perform governance tasks, or to configure {{< var vm.product >}} for your organization.
-
-{{< var vm.product >}} supports the following methods for logging in:
-
-- [Public internet](#public-internet) — minimal configuration needed
-- [Private network endpoints](#private-network-endpoints) — requires additional configuration
+Use the address your organization provides. If you don't have a link, check whether your team connects over the [public internet](#public-internet) or a [private network](#private-network-endpoints).
 
 ::: {.content-visible when-profile="docker"}
 Additionally, when deployed as {{< var validmind.customer >}} ({{< var vm.customer >}}), the platform can be accessed through an intranet URL that must be configured.
@@ -35,16 +21,8 @@ Additionally, when deployed as {{< var validmind.customer >}} ({{< var vm.custom
 
 ## Prerequisites
 
-- [x] A valid email address registered with the {{< var validmind.platform >}} and your password.
-- [x] Alternatively, your SSO credentials.
-
-<!-- For most users, someone with the Customer Admin role will invite you to your organization.  -->
-
-::: {.callout}
-## To log in, you'll need access to a {{< var vm.product >}} account.
-
-{{< var link.register >}} 
-:::
+- [x] You have a registered email address and password or access to your organization's single sign-on (SSO) provider.
+- [x] If you received an [invitation](register-with-validmind.qmd#accept-invitations), use the email address that received it.
 
 :::
 
@@ -52,61 +30,34 @@ Additionally, when deployed as {{< var validmind.customer >}} ({{< var vm.custom
 
 {{< include _validmind-public-internet.qmd >}}
 
-1. Click **Sign in to {{< var vm.product >}}**. 
+2. Click **Sign in to {{< var vm.product >}}**.
 
-1. Choose one of the login options:
+3. Enter your email address and password and click **Continue**, or choose an available SSO provider, such as Google, GitHub, or Microsoft, and follow the prompts.
 
-   - Enter your email address and password, and click **Continue**.
-   - Select one of the single sign-on (SSO) login options, such as Google, GitHub, or Microsoft, and complete the login steps. 
+After sign-in, check the active organization under your name in the sidebar.
 
-    After successful login, you will be redirected to the main dashboard of the {{< var validmind.platform >}}.
+## {{< var vm.product >}} access {#validmind-access}
 
-## {{< var vm.product >}} access
-
-When you sign in to {{< var vm.product >}} for the first time, what you can access depends on whether user self-onboarding is enabled for your environment.
+What happens on your first sign-in depends on your environment and whether you were invited.
 
 ### If user self-onboarding is enabled
 
-One of the following two options will apply:
-
-:::: {.flex .flex-wrap .justify-around}
-
-::: {.w-50-ns .pr5}
-#### Were you invited to an organization?
-
-- Your invitation is accepted automatically. 
-- You are logged in to the organization with the roles defined in the invitation.
-:::
-
-::: {.w-50-ns}
-#### Were you not invited and do not belong to an organization?
-
-- You can create a new organization.
-- You will automatically be assigned the following roles for that organization:
-
-::: {.pl4}
-[{{< fa hand >}} Customer Admin]{.bubble} [{{< fa code >}} Developer]{.bubble}
-:::
-
-:::
-
-::::
+- **You have an invitation.** Signing in with the invited account automatically accepts the invitation and gives you the roles it specifies.
+- **You have no invitation and belong to no organization.** You can create an organization. You receive the **Customer Admin** and **Developer** roles in that organization. If you intended to join an existing team, ask its Customer Admin for an invitation.
 
 ### If user self-onboarding is disabled
 
-- You might have only the [{{< fa wrench >}} Basic User]{.bubble} role with very limited access.
-- You will see a message prompting you to contact an administrator.
-- An administrator must provide you with the necessary access for your role.
+You may see a prompt to contact an administrator and have only the **Basic User** role. Tell your administrator which record you need and what you're trying to do so they can [check your access](../configuration/managing-users.qmd#key-concepts).
 
-Once you have the necessary access, you can work with records and workflows and perform actions such as editing documentation, running tests, or completing validations.
+If you already belong to several organizations, [switch to the one that owns the record](../configuration/managing-your-organization.qmd#switch-between-organizations).
 
-## {{< var validmind.vpv >}}
+## {{< var validmind.vpv >}} {#private-network-endpoints}
 
-To configure and log in through a private link for your company VPC using a supported service:
+::: {#private-networks}
+Connect to your company's network and open the private address your IT team provided. Sign in with one of the options available to your organization.
 
-:::{#private-networks}
+If you're setting up the connection for your team, follow the guide for [AWS PrivateLink](../configuration/configure-aws-privatelink.qmd), [Azure Private Link](../configuration/configure-azure-private-link.qmd), or [Google Cloud Private Service Connect](../configuration/configure-google-private-service-connect.qmd).
 :::
-
 
 ::: {.content-visible when-profile="docker"}
 ## {{< var validmind.customer >}} ({{< var vm.customer >}})
@@ -116,9 +67,6 @@ Requires `VALIDMIND_URL` to be configured by your IT department.[^1]
 :::
 
 1. In a browser, navigate to [{{< var url.us1 >}}]({{< var url.us1 >}}).
-
-
-
 
 2. Choose one of the supported login options:
 

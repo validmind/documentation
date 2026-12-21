@@ -1,0 +1,122 @@
+---
+# Copyright © 2023-2026 ValidMind Inc. All rights reserved.
+# Refer to the LICENSE file in the root of this repository for details.
+# SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
+title: "Working with projects"
+description: "Plan, check, challenge and sign off the work on a record in one place, then draft the validation report or the documentation from it."
+date: last-modified
+listing:
+  - id: projects-listing
+    type: grid
+    grid-columns: 2
+    max-description-length: 250
+    sort: false
+    fields: [title, description]
+    contents:
+      - projects-end-to-end.qmd
+      - manage-projects.qmd
+      - add-project-context.qmd
+      - plan-project-tasks.qmd
+      - work-on-project-tasks.qmd
+      - use-ai-in-projects.qmd
+      - discuss-project-tasks.qmd
+---
+
+A project is where the work on a record happens, before any of it is written up. An initial validation, a periodic review or a developer's documentation effort each becomes a project: a plan of checks, where each check is worked through against the record's evidence, challenged and settled in comments, turned into findings where it falls short, and signed off. When the work is done, the validation report or the documentation is drafted from it.
+
+Validators and developers work the way they already do — check first, discuss, decide, then write — and the conversation, the findings and the sign-offs stay with the check they belong to instead of in emails and spreadsheets.
+
+## Key concepts
+
+project
+: A workspace for one piece of work on a record, such as an initial validation or a periodic review. A record can have several projects.
+
+project type
+: **Development** for the developer's work on the record, or **Validation** for the validator's. The type decides who can see and change the project, which guideline sets it is offered, and which documents it can draft. It is chosen when the project is created and can't be changed afterwards.
+
+workstream, group and task
+: A project's plan. A workstream holds groups, and a group holds tasks. Each task is one check, with instructions saying what to check and what evidence to look for. Adding a guideline set from **Regulations & Policies** creates a workstream with one task for each guideline.
+
+note
+: A task's written result: what was checked, what the evidence shows, and the conclusion. {{< var vm.product >}}'s agent can draft a note from the record's evidence, citing its sources. A person reviews it, edits it and signs it off.
+
+### Where do I find projects?
+
+When projects are enabled for your organization,^[Projects must be enabled for your organization. If you don't see **{{< fa briefcase >}} Projects** in the left sidebar, contact [{{< var vm.product >}} support](/support/support.qmd).] they appear in two places:
+
+- **On a record** — In the left sidebar that appears for your record, click **{{< fa briefcase >}} Projects** to see the record's projects and create new ones.
+- **Across records** — In the main left sidebar, click **{{< fa briefcase >}} Projects** to see every project you can see, on every record you have access to.
+
+![A Validation project planned from the SR 26-2 validation guideline set](/guide/projects/project-tasks.png){fig-alt="A screenshot of a Validation project's Tasks tab, with tasks grouped under the SR 26-2 validation guidelines and the Run Tasks and Draft Document panels on the right" .screenshot}
+
+### How does the work flow?
+
+::: {.tc}
+```{mermaid}
+graph LR
+    A["**Plan**<br>tasks from guidelines"] --> B["**Check**<br>draft notes from evidence"]
+    B --> C["**Challenge**<br>settle in comments"]
+    C --> D["**Raise findings**"]
+    D --> E["**Sign off**<br>each note"]
+    E --> F["**Draft the document**<br>from the notes"]
+    C -.-> B
+```
+
+[From plan to document — the work happens in the project, the document is drafted from it]{.silver .small}
+:::
+
+1. **Plan** — Add tasks from your organization's guideline sets or write your own, or ask Valerie, the {{< var vm.product >}} assistant, to propose a plan. Nothing changes until you save it.
+2. **Check** — For each task, write the note yourself or have {{< var vm.product >}}'s agent draft it from the record's documentation, test results, metrics and files. Every statement in a drafted note points to its source, and a new draft is compared with the current note before you approve it.
+3. **Challenge** — Validators and developers discuss each task in its comments, @mention each other, and resolve a thread once the question is settled.
+4. **Raise findings** — A check that falls short becomes a finding, linked to the task it came from. Drafts suggest findings for you to create or dismiss.
+5. **Sign off** — Mark a task **Done** to sign off its note. Your name and the date are recorded on it.
+6. **Draft the document** — Draft Document writes the validation report or the documentation from the project's notes, and only from the test results those notes cite. Tasks without a note show in the draft as not assessed.
+
+For a step-by-step walkthrough, see [From project to document, end to end](projects-end-to-end.qmd).
+
+### Who can see and change a project?
+
+A project is part of its record, and your stakeholder type on that record decides what you can do with each project type.^[[Manage record stakeholder types](/guide/configuration/manage-record-stakeholder-types.qmd#manage-stakeholder-type-permissions)] By default:
+
+| Stakeholder type | Development projects | Validation projects |
+|---|---|---|
+| Record Developer | Read, add, update, delete, comment | Read, comment |
+| Record Owner | Read, add, update, delete, comment | Read, comment |
+| Record Validator | Read, comment | Read, add, update, delete, comment |
+: **Default project permissions** {.hover tbl-colwidths="[30,35,35]"}
+
+This keeps validation independent: validators own validation projects, while developers see the work and take part in its discussions without changing it. The same holds the other way round for development projects.
+
+- Projects of a type you can neither read nor comment on are not shown to you.
+- With comment permission only, you see each task's title, instructions and comments, but not its note.
+- Running tasks with AI, asking Valerie, planning and signing off need update permission on the project type.
+- An administrator can change these defaults, and grant project permissions to other stakeholder types, in the **Project Types** permissions of each stakeholder type.
+
+::: {.attn}
+
+## Prerequisites
+
+- [x] {{< var link.login >}}
+- [x] Projects are enabled for your organization.
+- [x] The record you are working on is registered in the inventory.[^1]
+- [x] You are a [{{< fa code >}} Developer]{.bubble} or [{{< fa circle-check >}} Validator]{.bubble} on the record, or hold another stakeholder type with permissions on project types.[^2]
+
+:::
+
+## Work with projects
+
+::: {#projects-listing}
+:::
+
+## What's next
+
+- [Manage validation guidelines](/guide/validation/manage-validation-guidelines.qmd)
+- [Draft documents with AI](/guide/documentation/draft-documents-with-ai.qmd)
+- [Working with artifacts](/guide/validation/working-with-artifacts.qmd)
+
+
+<!-- FOOTNOTES -->
+
+[^1]: [Register records in the inventory](/guide/inventory/register-records-in-inventory.qmd)
+
+[^2]: [Manage record stakeholder types](/guide/configuration/manage-record-stakeholder-types.qmd)

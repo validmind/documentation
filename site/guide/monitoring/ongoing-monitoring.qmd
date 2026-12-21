@@ -4,164 +4,101 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Ongoing monitoring"
 date: last-modified
-listing:
-  - id: ongoing-monitoring-listing
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - enable-monitoring.qmd
-      - review-monitoring-results.qmd
-      - work-with-metrics-over-time.qmd
-      - set-thresholds-and-alerts.qmd
-      - trigger-workflows-on-threshold-breach.qmd
-  - id: ongoing-monitoring-code-samples
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - ../../notebooks/use_cases/ongoing_monitoring/quickstart_customer_churn_ongoing_monitoring.ipynb
-      - ../../notebooks/use_cases/ongoing_monitoring/application_scorecard_ongoing_monitoring.ipynb
-      # - ../../notebooks/use_cases/credit_risk/application_scorecard_full_suite.ipynb
-  - id: ongoing-monitoring-tests
-    contents: 
-    - title: "{{< var vm.product >}} Test Sandbox"
-      description: "Tests that are available as part of the {{< var validmind.developer >}}, grouped by type of validation or monitoring test."
-      path: ../../developer/how-to/test-sandbox.qmd
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    page-size: 150
-    fields: [title, description]  
+description: "Choose what to measure, review changes over time, and start an investigation when a check fails."
 ---
 
-Monitoring of record (model) performance in risk management involves regularly assessing a record's accuracy, stability, and robustness to ensure it remains reliable after deployment.
+Use ongoing monitoring to check whether an AI system continues to work as expected. Start with a failure that would matter to the people using it.
 
-Monitoring is a critical component of risk management, as emphasized in regulations such as SR 26-2, SS1/23, and E-24,[^1] and includes:
+During [validation of a financial statement summarizer](../validation/preparing-validation-reports.qmd#key-concepts), a bank found that the tool reported a cash outflow as an inflow. After the team corrects the error, it checks new summaries for the same problem.
 
-- Tracking key performance indicators, detecting model drift, recalibrating as needed, and validating assumptions.
-- Backtesting to verify predictive power, maintaining transparent reporting and governance, and ensuring ongoing compliance with regulatory standards.
-- Continuous monitoring to sustain the record's integrity and mitigating risks associated with its use as they arise.
+- **Setting up monitoring?** [Connect a record to a monitoring document](enable-monitoring.qmd) and [log the first reading](set-thresholds-and-alerts.qmd#use-a-custom-function).
+- **Reviewing an alert?** [Check the reading and source data](review-monitoring-results.qmd#investigate-a-failed-check) and [find the workflow run](trigger-workflows-on-threshold-breach.qmd#review-the-breach-that-started-a-workflow).
 
 ## Monitoring scenarios
 
-Scenarios where ongoing monitoring is warranted:
-
-- **Pre-approval monitoring of new records** — New records such as models should undergo a trial phase of monitoring before full approval and subsequent deployment, particularly for high-risk or regulatory records, to ensure reliability before deployment.
-
-  Trial phases where a record is subject to ongoing monitoring are typically fairly short, ranging from a few days to several weeks.
-
-- **Monitoring during significant updates** — When a record undergoes a significant update, ongoing monitoring should compare the updated record's performance to the original. This process, called _parallel runs_, involves running both versions of records such as AI models simultaneously for a set period.
-
-  Record outputs should be closely monitored to assess whether the update improves performance or introduces new risks. The results help determine if the updated record should replace the original or if further adjustments are needed. Parallel runs are especially important for regulatory or critical records, ensuring changes don't harm performance.
-
-- **Post-production monitoring** — After deployment into production, records should be regularly tested against performance benchmarks to identify deviations, enabling timely recalibrations or adjustments.
-
-  The record's output should be assessed regularly against predefined performance benchmarks to ensure it meets the required standards. Any deviations from the expected performance should be quickly identified, allowing for timely intervention.
-
-::: {.column-margin}
-![Histogram of prediction probabilities to indicate model drift](prediction-probabilities-histogram-drift.png){fig-alt="A visualisation of prediction probabilities histogram drift for a binary classification model. It compares the distribution of predicted probabilities between two datasets: a reference dataset (baseline) and a monitoring dataset (current data)." .screenshot}
-
-![Comparing predicted probabilities between reference and monitoring datasets](distribution-of-reference-and-monitor-predictions.png){fig-alt="An image showing a distribution plot comparing predicted probabilities between a reference dataset and a monitoring dataset." .screenshot}
-:::
-
+| When | What to compare | Example |
+|---|---|---|
+| Before approval | Trial results against acceptance criteria | Check that a summarizer preserves negative figures across supported statement formats. |
+| During an update | Current and proposed versions on the same inputs | Run both versions of a third-party service on the same test cases and inspect disagreements. |
+| In production | Recent results against a baseline and agreed limits | Track how often an agent attempts an action without the required approval. |
 
 ## Ongoing monitoring plan
 
-A robust ongoing monitoring plan is crucial for maintaining record accuracy and reliability. Developers should start regular monitoring from the outset, ideally during the pre-approval phase of development, refining the plan as new insights are gained. This plan should be included in the initial documentation, with clear instructions for execution and use of results.[^2]
+[Document the plan](../documentation/working-with-documentation.qmd) with the application owner and reviewers. Specify the inputs, the check, how often it runs, and who investigates a failure. The following plan illustrates one bank’s choices.
 
-As monitoring continues, it's important to report record status to key stakeholders, such as your risk management committee. Regular updates with summary metrics will keep stakeholder informed of artifacts and emerging risks, highlighting significant trends or issues that may need action.
-
-Your ongoing monitoring plan should define:
-
-- **Metrics and records (models)** — Specify which records and performance metrics will be monitored.
-- **Monitoring frequency** — Set how often each metric will be monitored, based on the record's risk and importance.
-- **Risk thresholds** — Establish thresholds that trigger alerts or actions when metrics deviate from expected ranges.
-- **Notification system** — Implement a system to notify stakeholders when significant issues or deviations occur.
-- **Regular reports**— Present monitoring results using visual tools for clear and accessible decision-making.
+| Decision | Example for the lending team |
+|---|---|
+| What to measure | The share of sampled summaries that preserve the sign of operating cash flow. |
+| How to sample | Each week, select 200 statements with a nonzero operating cash flow figure. Include inflows and outflows. |
+| What counts as a match | The summary includes the figure for the correct period and preserves its sign. Count a missing figure as a failure. |
+| When to investigate | Investigate even one mismatch. A run with no eligible statements needs a data check. |
+| Who follows up | The application owner reviews affected cases with a credit analyst and records what they find. |
 
 ### Key concepts
 
-<!-- TO EDIT THESE KEY CONCEPTS, SEE `about/glossary/_monitoring.qmd` -->
+The monitoring job calculates a **metric** and logs a **reading** for each period. In this example, 199 matches out of 200 give a reading of 99.5%. The bank requires all 200 to match, so the job sends `passed=False`. See [Set thresholds and alerts](set-thresholds-and-alerts.qmd) for how that flag affects notifications.
 
+```{mermaid}
+%%| fig-alt: "The bank requires all 200 summaries to match. One mismatch fails the weekly check."
+flowchart TD
+    A["200 statements"] --> B{"All signs correct?"}
+    B -->|200 matches| C["Log a pass"]
+    B -->|199 matches| D["Log a failure"]
+    D --> E["Review the mismatch with an analyst"]
+```
 
-:::: {.flex .flex-wrap .justify-around}
+### Who owns the monitoring plan?
 
-::: {.w-50-ns}
+In this example, the lending team is the first line of review. The application owner sets the schedule and assigns someone to investigate failures. Developers run the checks and retain the inputs and results. Credit analysts explain when they corrected a summary and why.
 
-{{< include /about/glossary/monitoring/_backtesting.qmd >}}
-
-{{< include /about/glossary/monitoring/_compliance-and-regulatory-adherence.qmd >}}
-
-{{< include /about/glossary/monitoring/_model-drift.qmd >}}
-
-{{< include /about/glossary/monitoring/_model-performance.qmd >}}
-
-:::
-
-::: {.w-40-ns}
-
-{{< include /about/glossary/monitoring/_ongoing-monitoring.qmd >}}
-
-{{< include /about/glossary/monitoring/_recalibrating-models.qmd >}}
-
-{{< include /about/glossary/monitoring/_reporting-and-governance.qmd >}}
-
-:::
-
-::::
+Independent validators on the second line challenge the thresholds, review exceptions, and check that fixes work. Agree in advance which failures the owner should report to the risk committee and what evidence to include. For example, a recurring sign error could warrant a report on affected loan reviews, interim controls, and retest results.
 
 ### Design and implementation
 
-The design of your ongoing monitoring plan overall should be a collaborative effort between the first line of defense, typically business units or record (model) owners, and the second line of defense, namely your risk management team. Together, they should select the performance metrics, determine monitoring frequency, and tailor the ongoing monitoring plan to the record's specific use case and risk profile.
+Use the same metric key and calculation across periods. Keep the sample size with each reading so reviewers can interpret changes. If you change the definition, document the change before comparing results.
 
-This entails that the ongoing monitoring plan is primarily designed and implemented by the developers involved in the record's development and deployment. Their work is then reviewed during validation to ensure the robustness of the ongoing monitoring plan and alignment with risk management goals.
-
-The implementation of the ongoing monitoring plan typically also falls on developers. This effort includes executing the monitoring activities, collecting performance data, and generating reports. The developers also ensure that the monitoring is carried out according to the established schedule and that any anomalies or deviations are promptly identified and addressed.
+Schedule the checks in your own environment. For metrics you calculate in code, use the {{< var validmind.developer >}} to send the results to the record. You can also [add metrics from an integration](work-with-metrics-over-time.qmd#add-integration-metrics).
 
 ### Testing
 
-Monitoring should incorporate a variety of tests to ensure ongoing accuracy and reliability.
+Test the check with known good and bad examples. Include a missing value and an empty sample. Check amounts, units, and reporting periods separately where needed. A correct sign alone tells you little about the accuracy of the amount.
 
-Key test areas to pay attention to:
+For predictive models, compare predictions with actual outcomes as they become available. Check for drift against a reference dataset and investigate changes in performance by segment. See [example drift results](review-monitoring-results.qmd#example-monitoring-test-results) and [regulatory frameworks for model risk management](/about/use-cases/model-risk-management.qmd#regulatory-frameworks).
 
-- **Benchmarking** — Compare record estimates with alternative estimates to validate their accuracy.
-- **Sensitivity testing** — Reaffirm the record's robustness and stability under different conditions.
-- **Analysis of overrides** — Evaluate any adjustments made to the record to understand their impact.
-- **Parallel outcomes analysis** — Assess whether new data should be included in the record’s calibration to enhance its performance.
+### Choose tests for the monitoring plan
 
-::: {.callout}
-To try out monitoring, check out the code sample for ongoing monitoring of models.[^3]
-:::
+| Method | When and how to use it |
+|---|---|
+| Parallel runs and outcomes analysis | During a trial, run the current process and the proposed system on the same cases. Compare their outputs and investigate disagreements before rollout. |
+| Benchmarking | After deployment, compare results with a baseline or an independent reference, such as figures verified by an analyst. |
+| Sensitivity testing | Change one input at a time. For example, show a negative amount in parentheses instead of using a minus sign and check whether the summary still reports an outflow. |
+| Analysis of overrides | Review cases where people corrected or overrode the output. Group the reasons by statement format or business unit to find recurring errors. |
 
 ## Manage ongoing monitoring
 
-:::{#ongoing-monitoring-listing}
+::: {#ongoing-monitoring-listing}
+1. [Enable monitoring](enable-monitoring.qmd) for the inventory record and select a template.
+2. [Define the pass condition](set-thresholds-and-alerts.qmd) in your monitoring job and log a reading.
+3. [Add a Metric Over Time block](work-with-metrics-over-time.qmd#add-metrics-over-time) to compare readings.
+4. [Configure a workflow](trigger-workflows-on-threshold-breach.qmd) if a new failure should start a review.
+5. [Review results](review-monitoring-results.qmd) and record the outcome of the investigation.
 :::
 
 ## Code samples
 
-:::{#ongoing-monitoring-code-samples}
+::: {#ongoing-monitoring-code-samples}
+- [Log metrics over time](../../notebooks/how_to/metrics/log_metrics_over_time.ipynb)
+- [Monitor a customer churn model](../../notebooks/use_cases/ongoing_monitoring/quickstart_customer_churn_ongoing_monitoring.ipynb)
+- [Monitor an application scorecard](../../notebooks/use_cases/ongoing_monitoring/application_scorecard_ongoing_monitoring.ipynb)
 :::
 
 ## {{< fa desktop >}} Available tests
 
-:::{#ongoing-monitoring-tests}
+::: {#ongoing-monitoring-tests}
+Browse the [Test Sandbox](../../developer/how-to/test-sandbox.qmd) for validation and monitoring tests available in the {{< var validmind.developer >}}.
 :::
 
 ## What's next
 
 - [Reporting and ongoing monitoring FAQ](/faq/faq-reporting.qmd)
 - [Working with analytics](/guide/reporting/working-with-analytics.qmd)
-
-<!-- FOOTNOTES -->
-
-[^1]: [Regulatory requirements](/about/use-cases/model-risk-management.qmd#regulatory-frameworks)
-
-[^2]: [Working with documentation](/guide/documentation/working-with-documentation.qmd)
-
-[^3]: [Quickstart for ongoing monitoring of models with {{< var vm.product >}}](../../notebooks/use_cases/ongoing_monitoring/quickstart_customer_churn_ongoing_monitoring.ipynb)
