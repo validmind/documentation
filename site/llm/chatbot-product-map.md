@@ -95,7 +95,7 @@
 - `/guide/templates/manage-document-types.html`
   - Sections: Prerequisites; Add document types; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
 - `/guide/templates/manage-documents.html`
-  - Sections: Prerequisites; Add record documents; PDF requirements and limits; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?; Edit record documents
+  - Sections: Prerequisites; Add record documents; PDF requirements and limits; What carries over from your PDF; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?
 
 ### Main navigation
 
@@ -128,7 +128,7 @@
 - `/guide/templates/managing-documents.html`
   - Sections: Manage document defaults; Manage document types and documents; What's next
 - `/guide/templates/manage-documents.html`
-  - Sections: Prerequisites; Add record documents; PDF requirements and limits; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?; Edit record documents
+  - Sections: Prerequisites; Add record documents; PDF requirements and limits; What carries over from your PDF; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?
 
 #### `/settings/documents/general` — General
 
@@ -473,7 +473,7 @@
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
   - Sections: Prerequisites; Set up a Scorecard template; 1. Configure scoring levels; 2. Add risk factors; 3. Add components and scoring rules; 4. Set risk tier thresholds; 5. Configure override rules; Set up a Risk Matrix template
 - `/guide/risk-tiering/manage-risk-tier-assessments.html`
-  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Factor Score Breakdown; Risk Tier Thresholds; Tier Assignment Rules
+  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Tier Assignment Rule Fields; Factor Score Breakdown; Risk Tier Thresholds
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
   - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from a record or artifact workflow
 
@@ -490,7 +490,7 @@
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
   - Sections: Prerequisites; Set up a Scorecard template; 1. Configure scoring levels; 2. Add risk factors; 3. Add components and scoring rules; 4. Set risk tier thresholds; 5. Configure override rules; Set up a Risk Matrix template
 - `/guide/risk-tiering/manage-risk-tier-assessments.html`
-  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Factor Score Breakdown; Risk Tier Thresholds; Tier Assignment Rules
+  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Tier Assignment Rule Fields; Factor Score Breakdown; Risk Tier Thresholds
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
   - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from a record or artifact workflow
 - `/guide/templates/working-with-document-templates.html`
@@ -601,7 +601,7 @@
 - `/guide/templates/manage-document-types.html`
   - Sections: Prerequisites; Add document types; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
 - `/guide/templates/manage-documents.html`
-  - Sections: Prerequisites; Add record documents; PDF requirements and limits; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?; Edit record documents
+  - Sections: Prerequisites; Add record documents; PDF requirements and limits; What carries over from your PDF; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?
 
 ### Organization
 
