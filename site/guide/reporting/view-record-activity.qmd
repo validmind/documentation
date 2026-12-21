@@ -9,9 +9,12 @@ aliases:
   - /guide/view-documentation-activity.html
   - /guide/model-inventory/view-model-activity.html
   - /guide/inventory/view-record-activity.html
+description: "Find record and artifact changes, identify who made them, and export the events you can access."
 ---
 
-Track information events for inventory records across your organization or for a single record. Audit updates such as stage or workflow transitions, document changes, logged artifact activity, and more.
+Open a record’s **Activity** page to follow one AI application through registration, review, and monitoring. Use **Activity → Record Activity** to compare changes across records and their artifacts.
+
+For example, to [trace a lending incident](tracking-organization-activity.qmd#trace-a-monitoring-incident), look for changes to the issue’s status and assignee. To find who edited the workflow itself, use [Settings Activity](view-settings-activity.qmd).
 
 ## What is tracked on record activity?
 
@@ -62,7 +65,9 @@ To view activity for individual inventory fields on a specific record:[^2]
 
 ## Filter record activity {#filter-record-activity}
 
-Narrow activity by event dimensions, record or artifact attributes, or both. Available filters differ between the organization-wide feed and a single record's Activity page.
+Choose filters based on whether you need to find a past event or narrow the list by a record’s current details.
+
+For example, to identify applications that entered production during a quarter, look for stage transitions and check the event timestamp and destination stage. Filtering on the current stage alone misses applications that later left production and can include applications that entered it earlier.
 
 :::: {.panel-tabset}
 
@@ -169,7 +174,7 @@ Filters persist in the URL, so you can share or bookmark a filtered view.
 
 ## Export record activity {#export-record-activity}
 
-Download record activity as a CSV file to keep an audit trail outside of the {{< var validmind.platform >}}. The export includes every event that matches the filters you applied, across all pages of the feed.
+For a single record, the CSV includes all matching events you can access. An organization-wide CSV includes the **10,000 most recent matching events** at most.
 
 1. Open the activity you want to export:
 
@@ -181,7 +186,9 @@ Download record activity as a CSV file to keep an audit trail outside of the {{<
 3. Click **{{< fa download >}} Export** next to the filters.
 
    - For a single record, the download starts right away and includes every matching event.
-   - On the organization-wide Activity page, the Export Activity dialog first shows how many events match your filters. Click **Export** to download them. An organization-wide export includes up to the 10,000 most recent matching events. To export older events, narrow your filters, for example by date.
+   - On the organization-wide Activity page, check the matching event count in **Export Activity**. If it exceeds 10,000, narrow the scope by event category or record type, or export individual records. Click **Export** to download the file.
+
+For a period review, check **Timestamp (UTC)** in the CSV. Filtering the downloaded rows can’t recover older events omitted by the limit. If you combine overlapping exports, use **Event ID** to remove duplicates.
 
 While the export runs, the button shows Exporting…. When it finishes, your browser downloads a file named `activity-log-<date>.csv`, for example `activity-log-2026-11-03.csv`. Exports for a single record also include the record's unique identifier in the file name.
 
