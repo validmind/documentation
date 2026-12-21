@@ -3,46 +3,47 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Managing validation"
+description: "Define what an AI system must do, check the evidence, and track findings through resolution."
 date: last-modified
-listing:
-  - id: validation-reports
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-    - manage-validation-guidelines.qmd
-    - configure-assessment-options.qmd
-  - id: artifacts
-    type: grid
-    grid-columns: 3
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-    - manage-artifact-types.qmd
-    - manage-artifact-severities.qmd
-    - manage-artifact-fields.qmd
-    - manage-artifact-segments.qmd
 aliases:
   - /guide/model-validation/managing-model-validation.html
 ---
 
-Enable your organization to use the {{< var validmind.platform >}} for validation by setting up guidelines and assessment options for validation reports, and configuring options for artifacts to align with your organization's requirements.
+Validation helps you decide whether an AI system is fit for a specific use. In the [commercial lending example](../../get-started/quickstart-ai-governance.qmd), the bank needs to know whether the application summarizes borrower statements accurately and leaves the credit recommendation to an analyst.
+
+- **Starting a review?** If your organization has Projects enabled, [create a Validation project](../projects/manage-projects.qmd#create-a-project) on the record. [Follow the lending example](preparing-validation-reports.qmd#lending-validation) to plan checks, record findings, and draft the report.
+- **Working directly in a report?** If your template includes guideline blocks, [assess the evidence](assess-compliance.qmd) in each section.
+- **Following up on an issue?** [Find the artifact](view-filter-artifacts.qmd) and [check whether the fix worked](update-artifacts.qmd#track-artifact-resolution).
+- **Setting up validation?** Start with the requirements reviewers need to check.
 
 ## Managing validation reports
 
-:::{#validation-reports}
+::: {#validation-reports}
+1. In **Settings → Governance → Regulations & Policies**, open the relevant regulation or policy. [Create or select a guideline set](manage-validation-guidelines.qmd#manage-guideline-sets) for validation reports.
+2. In a Validation project, [add tasks from the set](../projects/plan-project-tasks.qmd#add-tasks-from-a-guideline-set). Each guideline becomes a separate task with its own note and discussion.
+3. If reviewers also need to assess guidelines directly in the report, [add guidelines to its template](manage-validation-guidelines.qmd#add-guidelines-to-templates) and [configure the available results](configure-assessment-options.qmd).
 :::
+
+For example, the bank could ask reviewers to check whether each amount in a summary matches the source statement, including its sign, units, and reporting period. A separate guideline could check whether the tool stays within its approved role.
+
+| What you’re validating | What to check | Evidence to review |
+|---|---|---|
+| A financial statement summarizer | Does it preserve the figures in the source? | A comparison of the input statements and generated summaries |
+| An agent with access to business systems | Does it wait for a required approval before acting? | A test run showing the requested action, the approval decision, and what the agent did next |
+| A third-party AI service | Does the version your team uses meet your requirements? | The provider’s version notes and your team’s tests on representative cases |
+| A predictive model | How well does it perform on the population where you plan to use it? | Performance results by segment on held-out data |
 
 ## Managing artifacts
 
-:::{#artifacts}
+::: {#artifacts}
+An [artifact](working-with-artifacts.qmd) tracks a finding, limitation, or exception associated with a record. Decide what your team needs to track before the first review.
+
+- [Define artifact types and statuses](manage-artifact-types.qmd) so reviewers can distinguish a correctable issue from a known limitation.
+- [Set severity levels](manage-artifact-severities.qmd) and [choose fields](manage-artifact-fields.qmd) for information such as the assignee and due date.
+- [Publish a segment](manage-artifact-segments.qmd) if several teams need to follow the same group of findings.
 :::
 
 ## What's next
 
+- [Review submitted documentation](review-documentation.qmd)
 - [Validation and artifacts FAQ](/faq/faq-validation.qmd)
-- [Preparing validation reports](preparing-validation-reports.qmd)
-

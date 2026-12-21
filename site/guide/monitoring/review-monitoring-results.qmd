@@ -4,17 +4,12 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Review monitoring results"
 date: last-modified
+description: "Check a monitoring result against its source, investigate a failed reading, and follow the response through retesting."
 ---
 
-To ensure your record (model) continues to perform as expected, it's important to regularly review the monitoring results generated during the ongoing monitoring process.
+Open the record’s Monitoring document to check the latest reading, compare it with earlier results, and decide what to investigate. If you received an alert, start with the metric name and value in the email.
 
-- As your code runs, the monitoring template for your record automatically populates with data, providing a comprehensive view of your record's performance over time.
-- You access and examine these results within the {{< var validmind.platform >}}, allowing you to identify any deviations from expected performance and take corrective actions as needed.
-
-
-::: {.callout title="To try out monitoring, check out the code sample for ongoing monitoring."}
-[Quickstart for ongoing monitoring of models with {{< var vm.product >}} {{< fa hand-point-right >}}](/notebooks/use_cases/ongoing_monitoring/quickstart_customer_churn_ongoing_monitoring.ipynb)
-:::
+In the [lending example](ongoing-monitoring.qmd#ongoing-monitoring-plan), a 99.5% sign match rate means one of 200 summaries failed the check. A reviewer needs the underlying case to tell whether the error came from the summary, the source data, or the comparison code.
 
 ::: {.attn}
 
@@ -40,14 +35,25 @@ For results to be present and available for review, ongoing monitoring must be e
 
 3. In the left sidebar that appears for your record, click **{{< fa file >}} Documents** and select the **Latest** tab.[^6]
 
-3. Select the Monitoring type file you previously sent monitoring test results to.[^7]
+4. Select the Monitoring document that received the results.[^7]
+5. [Set the time range](work-with-metrics-over-time.qmd#use-the-global-time-range) for the period you want to review. [Check the reading’s metadata](work-with-metrics-over-time.qmd#view-metric-over-time-metadata) for its timestamp, value, thresholds, and any parameters the job logged.
 
-    - Explore the different sections of the template and review the results.
-    - Any deviations from the expected performance should be identified and acted on if necessary.
+If you can’t find the reading, check that the job ran, that the record and document match the [initialization snippet](enable-monitoring.qmd), and that the document includes the [metric block](work-with-metrics-over-time.qmd#add-metrics-over-time). A missing reading gives you no information about whether the application passed.
+
+## Investigate a failed check {#investigate-a-failed-check}
+
+1. **Verify the count.** For `cash_flow_sign_match_rate`, compare `matches` and `reviewed` with the job output. Check whether the sample size or statement formats changed.
+2. **Inspect the case.** Use the evaluation job’s results to find the affected summary. Compare it with the source statement for the same period. The aggregate metric alone won’t identify the borrower or the faulty figure.
+3. **Check the response.** Look for a [workflow started by the breach](trigger-workflows-on-threshold-breach.qmd#review-the-breach-that-started-a-workflow) and [search for an existing issue](../validation/view-filter-artifacts.qmd). If the application reversed the sign, record the expected and actual values and who will investigate.
+4. **Verify the correction.** Repeat the failed case and check the next sample. [Document the retest](../validation/update-artifacts.qmd#track-artifact-resolution) before closing the issue. A later passing sample may exclude the original case.
+
+## Compare prediction distributions {#example-monitoring-test-results}
+
+For a predictive model, compare recent predictions with a reference dataset to see whether the distribution has shifted.
 
 ::: {.callout-button .pl4 .nt4}
 ::: {.callout collapse="true" appearance="minimal"}
-### Example monitoring test results
+### View example drift results
 
 ## [{{< fa check >}} Satisfactory]{.bubble .green-bg}
 
@@ -126,4 +132,3 @@ The final assessment is that the model requires attention:
 [^6]: [Work with document versions](/guide/documentation/work-with-document-versions.qmd)
 
 [^7]: [Managing documents](/guide/templates/managing-documents.qmd)
-

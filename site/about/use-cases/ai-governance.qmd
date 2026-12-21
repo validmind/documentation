@@ -2,165 +2,58 @@
 # Copyright © 2023-2026 ValidMind Inc. All rights reserved.
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
-title: "AI governance"
+title: "Set up AI governance"
+description: "Decide what belongs in your AI inventory, who can approve each use, and when a change calls for another review."
 date: last-modified
-listing:
-  id: ai-governance
-  type: grid
-  max-description-length: 250
-  grid-columns: 2
-  sort: false
-  fields: [title, description]
-  contents:
-  - path: ./eu-ai-act.qmd
-    title: "EU AI Act implementation guide"
-  - path: ../../training/ai-governance/ai-governance-register.qmd
-    title: "AI governance training"
-    description: "Learn how to use {{< var vm.product >}} for AI governance to establish organizational oversight for AI systems, manage use cases through their lifecycle, and ensure compliance with regulations like the EU AI Act."
 ---
 
-AI governance is the organizational framework for directing and overseeing how AI is designed, deployed, and used. 
+Start with one AI use case and the people who make decisions about it. In the [commercial lending quickstart](../../get-started/quickstart-ai-governance.qmd), a bank uses AI to summarize a borrower’s financial statements. The credit analyst checks the figures and writes the recommendation. The bank also needs to decide who can approve the tool for use and what happens if the underlying model changes.
 
-By setting policy, accountability, and decision rights, and by covering ethics, compliance, risk appetite, lifecycle controls, and ongoing oversight across people, process, and technology, AI governance enables organizations to deploy AI responsibly and at scale. 
+## Define responsibilities {#focus-areas}
 
-## Focus areas
+Agree on three questions before configuring the platform.
 
-AI governance addresses several key areas:
+- **What can the system do?** Describe its intended use and limits. The bank permits the tool to summarize financial statements. The analyst remains responsible for the credit recommendation.
+- **Who is accountable?** Name an owner for the application and identify the people who review evidence, approve use, and investigate issues.
+- **When should someone intervene?** Decide which changes, performance issues, or new uses require another review.
 
-:::: {.columns}
+## Configure the inventory {#using-validmind-for-ai-governance}
 
-::: {.column width="50%" .pr3}
+### Choose what to track {#model-your-ai-inventory}
 
-Accountability and ownership
-: Define clear ownership for AI systems, including use case owners, business sponsors, and oversight committees responsible for decisions about AI deployment.
+[Define record types](../../guide/inventory/manage-inventory-record-types.qmd) for the things your organization manages separately, such as use cases, applications, agents, models, and external tools. [Configure fields](../../guide/inventory/manage-inventory-fields.qmd) for purpose, business unit, risk factors, and other information reviewers need.
 
-Acceptable use and ethical constraints 
-: Establish policies governing what AI can and cannot be used for, including ethical boundaries, prohibited applications, and acceptable risk levels.
+If submitters don’t know which type to choose, you can [configure Record Intake](../../guide/inventory/record-intake.qmd) where available. An authorized reviewer can classify the submission later.
 
-Human oversight and operational controls
-: Implement controls ensuring human involvement in AI-driven decisions, especially for high-risk or consequential outcomes.
+### Link related records {#include-relationships-and-dependencies}
 
+[Map dependencies](../../guide/inventory/configure-record-interdependencies.qmd) between records. For example, the bank could link both the financial statement summarizer and an internal research assistant to a shared language model. If the provider updates the model, the team can identify both applications and contact their owners.
+
+## Connect guidelines to regulations and policies
+
+In **Settings → Governance → Regulations & Policies**, open the regulation or policy that applies to the use case. If it’s missing, [add the regulation or policy](../../guide/templates/customize-document-checker.qmd#manage-regulations-and-policies). Under **Guidelines**, [create a guideline set](../../guide/validation/manage-validation-guidelines.qmd#manage-guideline-sets) for documentation, validation reports, or both.
+
+For example, the bank’s credit policy might require an analyst to verify every figure in an AI-generated summary. The documentation can describe how analysts check figures against the borrower’s statements. With Projects enabled, a validator can [turn that guideline into a task](../../guide/projects/plan-project-tasks.qmd#add-tasks-from-a-guideline-set), compare the figures, and [document a discrepancy](../../guide/validation/preparing-validation-reports.qmd#lending-validation) in the validation report.
+
+## Set review and approval rules {#drive-governance-based-on-change-and-materiality}
+
+1. [Define risk tiers](../../guide/risk-tiering/manage-risk-tier-templates.qmd) if your organization uses them. Publish a template for the relevant record type before [assessing individual records](../../guide/risk-tiering/manage-risk-tier-assessments.qmd).
+2. [Configure workflows](../../guide/workflows/configure-workflows.qmd) for your review stages. Decide who can take each action and [set conditions on individual steps](../../guide/workflows/conditional-step-requirements.qmd).
+3. Give reviewers the evidence they need. For the bank, that might include a test of whether the summarizer copies figures accurately and a description of the analyst’s checks.
+4. Decide how to handle changes. A new use for the summarizer, such as drafting a credit recommendation, could require a separate approval under the bank’s policy.
+
+## Keep evidence of decisions {#typical-artifacts}
+
+Use [record activity](../../guide/reporting/view-record-activity.qmd) to follow changes and workflow transitions. Use [attestations](../../guide/attestation/working-with-attestations.qmd) when someone needs to confirm that information on a record is still accurate.
+
+For ongoing oversight, [set monitoring thresholds](../../guide/monitoring/set-thresholds-and-alerts.qmd). You can also [start a workflow when a threshold is breached](../../guide/monitoring/trigger-workflows-on-threshold-breach.qmd) so the responsible team can investigate.
+
+## Implementation resources {#ready-to-implement-ai-governance}
+
+::: {#listing-ai-governance}
+- [Register your first AI use case](../../get-started/quickstart-ai-governance.qmd)
+- [EU AI Act implementation guide](eu-ai-act.qmd)
+- [AI governance training](../../training/ai-governance/ai-governance-register.qmd)
 :::
 
-::: {.column width="50%" .pl3}
-
-Compliance and regulatory readiness
-: Align AI usage with applicable regulations such as the EU AI Act, ensuring documentation, transparency, and audit readiness.
-
-Lifecycle controls for deployment and change
-: Govern how AI systems move from development to production, including intake processes, approval gates, and change management.
-
-:::
-
-::::
-
-## Typical artifacts
-
-AI governance programs produce documentation that demonstrates oversight:
-
-- **Use case inventories** — Centralized registries of AI systems and their purposes
-- **Impact assessments** — Evaluations of potential risks and harms
-- **Approval records** — Documentation of governance decisions and sign-offs
-- **Oversight logs** — Evidence of ongoing monitoring and human review
-
-## Using {{< var vm.product >}} for AI governance
-
-{{< var vm.product >}} supports AI governance workflows through a unified platform:
-
-::: {.tc}
-```{mermaid}
-flowchart TB
-    center((ValidMind<br>AI Governance<br>Platform))
-    
-    inv((Inventory))
-    wf((Workflows))
-    docs((Documents<br>& Templates))
-    reg((Regulations<br>& Policies))
-    dep((Dependencies))
-    life((Lifecycle))
-    lib((Content<br>Library))
-    
-    center --- inv
-    center --- wf
-    center --- docs
-    center --- reg
-    center --- dep
-    center --- life
-    center --- lib
-
-    %% styling
-    classDef centerNode fill:#ffffff,stroke:#de257e,stroke-width:2px,color:#de257e,text-align:center
-    class center centerNode
-```
-
-:::
-
-:::: {.columns}
-
-::: {.column width="50%" .pr3}
-
-Inventory
-: Captures record types, defines custom fields, and identifies stakeholders.
-
-Workflows
-: Manages review cycles, approval paths, and assigned tasks.
-
-Documents & Templates
-: Provides standard forms, reports, and document templates.
-
-Regulations & Policies
-: Includes internal policies, external regulations, and compliance frameworks.
-
-:::
-
-::: {.column width="50%" .pl3}
-
-Dependencies
-: Maps data sources, LLM relationships, and interconnected systems.
-
-Lifecycle
-: Governs development, deployment, monitoring, and retirement stages.
-
-Content Library
-: Offers reusable components, a knowledge base, and additional resources.
-
-:::
-
-::::
-
-### Model your AI inventory
-
-Configure **primary record types** to match how your organization actually manages AI — whether that's an entire AI systems, the underlying large-language models (LLMs), use cases, tools, applications, data assets, or a combination thereof:
-
-- Define custom record types beyond just large-language models.
-- Add fields for risk classification, ownership, and business context.
-- Capture the metadata that matters for your governance program.
-
-### Include relationships and dependencies
-
-Create **typed relationships** between records to map how AI components connect and depend on each other:
-
-- Link AI systems to underlying LLMs, data sources, and applications.
-- Visualize dependencies across your AI portfolio.
-- Inherit properties and requirements through relationships.
-
-### Drive governance based on change and materiality
-
-Use **version-aware workflows** that differentiate between major and minor changes, triggering appropriate validation and approvals:
-
-- Configure workflows that respond to change severity.
-- Automate approval routing based on materiality.
-- Track version history with full audit trail.
-
-::: {.attn}
-
-## Ready to implement AI governance?
-
-Explore our implementation guides for specific regulatory frameworks:
-
-:::{#ai-governance}
-:::
-
-:::
-
-
+{{< include /_mobile-chat.qmd >}}

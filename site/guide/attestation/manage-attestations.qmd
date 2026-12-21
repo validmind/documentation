@@ -4,28 +4,28 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Manage attestations"
 date: last-modified
+description: "Set up the review period, choose records and participants, and track submissions through sign-off."
 ---
 
-Enable attestation participants to step through the attestation process required by your organization. 
+Use a template to define what your organization wants people to confirm. For a quarterly lending review, the bank could select its application record type, assign **Record Owner** as the submitter, and choose reviewer and approver roles whose members cover the participating groups.
 
-::: {.tc}
-```{mermaid}
-flowchart LR
-    A["**Add attestation template**"] --> B["**Complete required sections**"]
-    B --> C["**Optional: Test or manage**"]
-```
+Before the first period starts, check the following settings.
 
-[The steps required to set up attestation]{.silver .small}
-:::
+- **Attestation Periods.** Schedule each quarter separately. Choose today or a future date as the start date.
+- **Inventory Scope and Artifact Scope.** Select the lending applications first. Then decide which findings to include. If you want reviewers to see issues that closed before the period started, check that your filters include them.
+- **Attestation Fields and Questionnaires.** Choose the record details participants need to see and [add questions](working-with-attestations.qmd#how-do-i-create-meaningful-attestation-questionnaires) about ownership, actual use, and follow-up.
+- **Status Change Notes.** Decide when participants must explain an action, such as returning a submission for corrections. By default, every status change requires notes.
 
-Setting up attestations involves adding an attestation template and completing the required sections: attestation periods, attestation participants, and questionnaire template. Optionally, you can also set the inventory scope and artifact scope, add attestation fields, start attestation schedules to test the process, and edit or cancel attestation periods.
+Choose a field type for each question. For **Single Select** or **Multiple Select**, add at least one option. Use **Long Text** for explanations and **Attachments** for supporting evidence. Turn on **Required Field** when a submitter must answer before submitting.
+
+[Add a template](#add-attestation-templates) or [clone an existing one](#clone-attestation-templates). Once the period starts, [track progress](#view-attestations-dashboard) and [export the review history](#export-attestation-activity).
 
 ::: {.attn}
 
 ## Prerequisites
 
 - [x] {{< var link.login >}}
-- [x] Records (models) registered in the inventory require attestation. [^1]
+- [x] The inventory contains records that require attestation.[^1]
 - [x] You are a [{{< fa hand >}} Customer Admin]{.bubble} or assigned another role with sufficient permissions to set up attestations.[^2]
 
 :::
@@ -143,7 +143,7 @@ For completed attestation periods, use the **Before** and **After** toggle to co
 
 ### Validation Issues
 
-The Validation Issues tab shows all validation issues that were open at the time of the snapshot, including:
+The **Validation Issues** tab shows the issues included in the snapshot according to the template’s artifact scope. Check the following details.
 
 - Title and artifact ID
 - Severity and status
@@ -158,7 +158,7 @@ The Artifacts tab displays artifacts (findings) captured in the snapshot, organi
 
 ## Export attestation data
 
-Export attestation data in CSV or Excel format for external reporting and compliance documentation.
+Use **Responses** for the answers, **Progress** for submission status, and **Inventory**, **Validation Issues**, or **Artifacts** for snapshot details. Export the selected tab as CSV or Excel. For who changed a status and why, [export attestation activity](#export-attestation-activity).
 
 1. Navigate to the **{{< fa clipboard-check >}} Attestations** dashboard.
 
@@ -214,7 +214,11 @@ Each export includes only the attestations you can see. [{{< fa hand >}} Custome
 
 ## Complete attestation periods
 
-When all submissions in an attestation period have been signed off, the period is automatically marked as complete. Administrators can also manually complete a period before all submissions are finished.
+{{< var vm.product >}} completes a period automatically when all submissions are signed off. An administrator can also complete it early. Check **Progress** before reporting how many submissions received sign-off.
+
+::: {.callout-warning title="Check unfinished submissions before completing a period"}
+Manual completion prevents participants from editing, reviewing, or signing off on any remaining submissions. A completed period can therefore contain submissions that never reached **Signed Off**.
+:::
 
 ::: {.callout-important title="Completing a period triggers a final snapshot"}
 When a period is completed, the platform captures a final snapshot of all records and artifacts. This enables before/after comparison in the Inventory tab.

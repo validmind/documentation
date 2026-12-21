@@ -4,27 +4,32 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Tracking organization activity"
 date: last-modified
-listing:
-  - id: activity
-    type: grid
-    max-description-length: 250
-    sort: false
-    grid-columns: 2
-    fields: [title, description]
-    contents:
-      - view-record-activity.qmd
-      - view-settings-activity.qmd
+description: "Trace changes to AI applications, findings, and the settings that govern them."
 ---
 
-Review activity logs for your organization relating to records and settings configurations.
+Use **Activity** to reconstruct what happened and when. Start with the question you need to answer.
 
-Use **{{< fa wifi >}} Activity** in the left sidebar for organization-wide **Record Activity** and **Settings Activity**, or open a record's **Activity** page for a single inventory record.
+::: {#activity}
+| Question | Where to look |
+|---|---|
+| What changed on one application? | Open the [inventory record](../inventory/working-with-the-inventory.qmd#search-filter-and-sort-records) and select **Activity**. |
+| Which records or findings changed across a business unit? | Open **Activity → Record Activity** and [filter the events](view-record-activity.qmd#filter-record-activity). |
+| Who changed a workflow, permission, or validation guideline? | Open **Activity → Settings Activity** and [review the administrative changes](view-settings-activity.qmd). |
+| How many issues are still open? | Use [Analytics](working-with-analytics.qmd) to count issues by status. |
+:::
 
-::::{#activity .intro-listing}
-::::
+## Trace a monitoring incident {#trace-a-monitoring-incident}
 
+Suppose the bank’s [cash flow check](../monitoring/review-monitoring-results.qmd#investigate-a-failed-check) flagged one incorrect summary out of 200. The oversight team wants to know what triggered the review, who responded, and whether the correction worked.
+
+1. **Identify the reading.** Open the [breach workflow details](../monitoring/trigger-workflows-on-threshold-breach.qmd#review-the-breach-that-started-a-workflow). Match the metric, value, and time to the Monitoring document.
+2. **Trace the response.** On the application’s **Activity** page, look for the workflow start, the validation issue, and changes to its assignee and status. Check the actor on each event. An automated action can appear as **System**.
+3. **Check the decision.** Open the [workflow history](../workflows/manage-workflows.qmd#review-workflow-histories) and inspect the relevant run. A *Finished* run reached an end step. Check the decision and resulting record stage before reporting an approval.
+4. **Verify the fix.** Open the [validation issue](../validation/update-artifacts.qmd#track-artifact-resolution) and look for the retest of the original statement. If the issue is closed but the retest is missing, flag that gap in the review.
+
+If the review followed an unexpected path, [check Settings Activity](view-settings-activity.qmd#view-settings-activity) for workflow changes around the time of the run.
 
 ## What's next
 
+- [Export the supporting evidence](generating-exports.qmd)
 - [Reporting and ongoing monitoring FAQ](/faq/faq-reporting.qmd)
-- [Working with analytics](/guide/reporting/working-with-analytics.qmd)
