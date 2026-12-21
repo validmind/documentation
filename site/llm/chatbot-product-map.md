@@ -254,7 +254,7 @@
 **Docs (related):**
 
 - `/guide/integrations/configure-connections.html`
-  - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; MLflow; GitLab; Databricks
+  - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; Microsoft Copilot Studio; MLflow; GitLab
 - `/guide/integrations/managing-integrations.html`
   - Sections: Example from commercial lending; Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation
 - `/guide/integrations/manage-secrets.html`
@@ -281,7 +281,7 @@
 - `/guide/integrations/manage-service-accounts.html`
   - Sections: Prerequisites; View service accounts; Create service accounts; Verify service account clients; How do I request an access token?; Disable or enable service accounts; Disable service accounts; Enable service accounts
 - `/guide/integrations/configure-connections.html`
-  - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; MLflow; GitLab; Databricks
+  - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; Microsoft Copilot Studio; MLflow; GitLab
 - `/guide/integrations/implement-custom-integrations.html`
   - Sections: How do custom integrations work?; Prerequisites; Reference API; Required endpoints; Optional endpoints; `/models` response format; Authentication; Code examples
 
@@ -298,7 +298,7 @@
 - `/guide/integrations/manage-service-accounts.html`
   - Sections: Prerequisites; View service accounts; Create service accounts; Verify service account clients; How do I request an access token?; Disable or enable service accounts; Disable service accounts; Enable service accounts
 - `/guide/integrations/configure-connections.html`
-  - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; MLflow; GitLab; Databricks
+  - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; Microsoft Copilot Studio; MLflow; GitLab
 - `/guide/integrations/implement-custom-integrations.html`
   - Sections: How do custom integrations work?; Prerequisites; Reference API; Required endpoints; Optional endpoints; `/models` response format; Authentication; Code examples
 - `/guide/integrations/link-external-records.html`
