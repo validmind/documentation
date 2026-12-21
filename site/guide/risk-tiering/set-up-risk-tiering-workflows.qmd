@@ -4,10 +4,14 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Set up risk tiering workflows"
 date: last-modified
-description: "Govern risk tier assessments and templates through workflows — define governance stages, trigger reviews on publish, advance stages with dedicated steps, and branch on the assessed risk tier."
+description: "Choose when to review a template or assessment and route approvals based on the assessed tier."
 ---
 
-Risk tiering workflows let you govern risk tier assessments and templates with the same workflow engine you use for records and artifacts. A review can start automatically when an assessment or template is published, advance a governance stage as it runs, require approvals, and route differently based on the assessed risk tier.
+Decide what needs review and when it should happen.
+
+- **Review the criteria.** Use a template workflow to review a change to the bank’s lending rules.
+- **Review an assessment.** Start a workflow manually for a draft or automatically when a user publishes an assessment. For example, send a High tier to a second reviewer.
+- **Assess a use case during intake or onboarding.** [Add an assessment to a record workflow](#risk-tier-a-record-from-its-own-workflow) when the assignee should answer the questions and publish the result as part of a step.
 
 ## Prerequisites
 
@@ -83,7 +87,7 @@ A stage cannot be deleted while an assessment or template is currently in that s
 8. Under **Workflow Start**, select when the workflow should be initiated:
 
     - **Manually** — Start this workflow on demand from the assessment or template page.
-    - **On Risk Assessment Published** — Start this workflow automatically each time an assessment is published. (Assessment workflows only.)
+    - **On Risk Assessment Published** — Start this workflow when a user publishes an assessment from its page. Publishing through a [record workflow step](#risk-tier-a-record-from-its-own-workflow) skips this trigger. (Assessment workflows only.)
     - **On Risk Tier Template Published** — Start this workflow automatically each time a version of the template is published. (Template workflows only.)
 
 9. Click **Save Draft** to save your workflow, and then configure your workflow steps.[^3]
@@ -91,7 +95,7 @@ A stage cannot be deleted while an assessment or template is currently in that s
 ::: {.callout-note}
 The subject and scope are structural and cannot be changed after the workflow is created.
 
-Only one workflow starting on publish is allowed per inventory record type (for assessments) or per template (for templates), so publishing fires exactly one governance workflow. Manually started workflows are not limited this way — you can create as many as you need.
+You can configure one publish trigger per record type for assessments and one per template for template reviews. You can create multiple workflows that start manually.
 :::
 
 ## Configure risk tiering steps
@@ -100,7 +104,7 @@ Risk tiering workflows use the same workflow canvas and step types as record and
 
 **Move the governance stage.** Add a **{{< fa flag >}} Risk Assessment Stage Change** step (assessment workflows) or a **{{< fa flag >}} Risk Tier Template Stage Change** step (template workflows) to move the subject's governance stage as the review runs — for example, set *In Review* when the review starts, and *Approved* or *Changes Requested* on the outcome of an **{{< fa users >}} Approval** step.[^5]
 
-**Branch on the assessed risk tier.** In an assessment workflow, a **{{< fa maximize >}} Condition Branch** can route on **Risk Assessment Field: Assessed Risk Tier** — the tier level of the assessment the workflow is running against. Use it to send high-tier models through a stricter review path than low-tier ones. The available tier values come from the record type's active template.
+**Branch on the assessed risk tier.** In an assessment workflow, a **{{< fa maximize >}} Condition Branch** can route on **Risk Assessment Field: Assessed Risk Tier** — the tier level of the assessment the workflow is running against. In the [lending example](configure-risk-tier-calculation.qmd#lending-rules), route a Medium assessment for the summarizer to the usual reviewer. Route a High assessment for the proposed credit recommendation to an additional credit risk reviewer. The available tier values come from the record type's active template.
 
 **Require approvals.** Connect an **{{< fa users >}} Approval** step's rejection and approval paths to stage-change steps, so a vote moves the assessment or template into the matching governance stage.
 
@@ -117,16 +121,16 @@ The stage badge and workflow list update live as a workflow advances — includi
 
 ## How governance runs behave
 
-Risk tiering workflows are built around one principle: **an approval attests to a specific published version.**
+Each review applies to the specific version under review.
 
-- **One published version = one governance run.** A publish-triggered workflow runs once per published version and stays bound to the exact version it judged. Publishing a new version archives the previous version, ends any of its still-active runs as aborted, and starts a fresh review of the new version — a full re-review, not a resumption. An archived version is terminal for governance: no workflow can start on it, so a re-run always targets the current version, not the displaced one.
-- **Approval does not publish.** A workflow moves stages and records approvals, but it never changes the Draft/Active/Archived status. When a review of a draft is approved, a person clicks **Publish** — the publishing decision stays with the author.
-- **Rejection ends the run.** A rejection typically moves the stage to something like *Changes Requested*, and the run ends. To address the feedback, revise and publish a new version — a publish-triggered review re-runs automatically, and a manual review can be re-run on demand.
-- **Publish-triggered and manual reviews are different tools.** Use a publish-triggered workflow as the governance backbone that runs on every publish, and manual workflows for on-demand reviews — such as governing a draft before it is published.
+- **Draft review.** Start the review manually. Approval moves the review forward, but the author still needs to click **Publish** to make the draft active.
+- **Review on publication.** A configured publish trigger starts one review for the new version. Publishing an assessment through a [record or artifact workflow step](#risk-tier-a-record-from-its-own-workflow) skips this trigger.
+- **Replacement.** Publishing a new version archives the previous version and marks any unfinished runs on it as aborted. You can’t start a review on an archived version.
+- **Rejection.** The run ends. If the workflow includes a stage change on rejection, the stage might show *Changes Requested*. Revise the draft or create a new version of a published assessment or template. Restart a manual review when ready.
 
 ## Risk tier a record from a record or artifact workflow {#risk-tier-a-record-from-its-own-workflow}
 
-Risk tiering workflows govern an assessment after it is published. To have the risk tier set *inside* a record or artifact workflow instead — for example, as part of onboarding a new record — add a risk tier assessment to a **{{< fa arrow-pointer >}} User Action** step in that workflow.[^9] The step's assignee answers the risk tier questions, and submitting the step publishes the assessment. The workflow can then branch on the record's **Assessed Risk Tier**, notify reviewers, and route an approval that shows the published assessment.
+To assess a record as part of a workflow, for example when onboarding it, add a risk tier assessment to a **{{< fa arrow-pointer >}} User Action** step in a record or artifact workflow.[^9] The step's assignee answers the risk tier questions, and submitting the step publishes the assessment. The workflow can then branch on the record's **Assessed Risk Tier**, notify reviewers, and route an approval that shows the published assessment.
 
 On an artifact workflow, the assessment is for the record the artifact belongs to. For example, if your organization tracks annual reviews as an artifact type,[^12] the workflow on an annual review can reassess the record under review:
 
@@ -138,7 +142,7 @@ The two approaches govern the same assessment in different ways:
 
 | | Risk tiering workflow | Risk tier assessment in a record or artifact workflow |
 |---|---|---|
-| **Runs on** | The published assessment | The record, or one of the record's artifacts |
+| **Runs on** | The assessment, including a draft for manual reviews | The record, or one of the record's artifacts |
 | **Who publishes** | A user with permission to publish, from the assessment page | The step's assignee, on the workflow's behalf |
 | **Starts** | Manually, or when an assessment is published | When the workflow reaches the step |
 : Two ways to govern risk tiering {.hover tbl-colwidths="[24,38,38]"}
