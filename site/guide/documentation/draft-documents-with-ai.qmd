@@ -4,15 +4,18 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Draft documents with AI"
 date: last-modified
+description: "Draft from record evidence, verify the sources, and choose what to insert into your document."
 ---
 
-Use AI drafting to write your documents from the evidence on your record, such as logged test results, record fields and metrics, plus the files, other documents and artifacts you add as context. You review every draft before it goes into the document.
+[Draft a whole Development or Validation document](#draft-a-whole-document) or [draft a single section](#draft-a-single-section) of any editable document. Review each draft before inserting it.
+
+For example, suppose a draft says the summarizer preserved the direction of cash flow. Compare the original statement with the summary and [check the evidence behind the block](#check-the-evidence-behind-a-drafted-block). If the draft cites only the retest, include the original failure and explain what changed.
 
 ## How AI drafting works {#how-ai-drafting-works}
 
 The {{< var vm.product >}} drafting agent reads your record's data and writes text for each section, following any drafting instructions from the document template.[^1] You can draft in two ways:
 
-- Draft Document drafts every section of a Development or Validation in one run, including sections that have no blocks yet.
+- Draft Document drafts every section of a Development or Validation document in one run, including sections that have no blocks yet.
 - Draft Section drafts one section of any document you can edit, including Development, Validation, Monitoring and custom type documents.
 
 The agent reads the following evidence:
@@ -23,6 +26,7 @@ The agent reads the following evidence:
 - Other documents of the record that you add as context
 - On a validation report, the record's model documentation, unless you leave it out
 - Artifacts of the record that you add as context, such as findings, limitations or policy exceptions, with the files attached to them
+- The task notes of the record's projects that you add as context, and the evidence each note cites
 - Other sections of the same document
 
 The agent reads the record the way you see it. Fields and files that are hidden from you are left out, so a draft never contains values you can't see.
@@ -145,6 +149,24 @@ For an artifact added as context, the agent reads it the way the artifact's page
 Files and artifacts share a limit of 20 context items. Each file counts as one item, including each file attached to a selected artifact, and an artifact with no files counts as one. The dialogs show how many items are selected. Artifacts that would take the selection past 20 can't be selected, and you can't start a draft while the selection is over the limit. Clear a file or an artifact to bring it back under.
 
 The agent reads PDFs and text files, such as code, notebooks, Markdown, YAML, JSON, CSV and plain text files. It reads notebooks as their text and code cells, without outputs or images. Images, video, audio, zip files and Office files such as `.docx`, `.xlsx` and `.pptx` are not offered. Text files larger than 10 MB are skipped, and only the first 100,000 characters of a long text file are read. If a file can't be read, the draft continues without it.
+
+## Draft from a project {#draft-from-a-project}
+
+When the work on a record is done in a project, draft the document from that work.^[[Working with projects](/guide/projects/working-with-projects.qmd)] The drafting agent reads the project's task notes and the evidence each note cites, and writes the document from them, so the document reports what the work found rather than starting from scratch.
+
+- **From the project** — On the project page, click **Draft Document** in the panel on the right, select the document to draft, and click **Continue**. The document's Draft Document dialog opens with the project already added as context. Click **Draft Document**.
+- **From the document** — In the Draft Document or Draft Section dialog, click **{{< fa plus >}}** in the **Instructions** box and select **Add Projects to Context**. Select up to 5 of the record's projects, then click **Add to Context**. Each project shows how many tasks it has, how many have a note, and how many test results the notes cite.
+
+![Adding a project's work as context for a draft](/guide/projects/add-projects-to-context.png){fig-alt="A screenshot of the Add Projects to Context dialog with one project selected, showing its tasks, how many have a note and how many test results the notes cite" .screenshot}
+
+With projects as context:
+
+- The agent reads each task's instructions, its note and the evidence the note cites.
+- Of the record's test results, it reads only those the notes cite or embed. A result no note cites was not part of the work, so it stays out of the document.
+- A task without a note shows in the draft as not assessed, so gaps in the work are visible in the document.
+- Text drawn from a note cites the task, which you can open from the draft's sources.
+
+A project can only be used to draft documents of the types its project type may draft: with the default permissions, a Validation project drafts the validation report, and a Development project drafts the documentation. **Add Projects to Context** lists only the projects that may draft the document you are drafting. From the project page, only documents linked to the project are offered: if the **Draft Document** panel says there is none, link the document on the project's **Documents** tab.^[[Add files, documents and artifacts to projects](/guide/projects/add-project-context.qmd#link-documents)] The next draft offers the same projects again, as long as they still qualify.
 
 ## Check the evidence behind a drafted block {#check-the-evidence-behind-a-drafted-block}
 

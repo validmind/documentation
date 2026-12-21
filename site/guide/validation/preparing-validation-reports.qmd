@@ -3,68 +3,37 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Preparing validation reports"
+description: "Record what you tested, how the evidence supports your conclusions, and what still needs attention."
 date: last-modified
-listing:
-  - id: draft-reports
-    type: grid
-    grid-columns: 3
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - review-documentation.qmd
-      - map-and-assess-evidence.qmd
-      - assess-compliance.qmd
-      - ../documentation/work-with-content-blocks.qmd
-      - ../documentation/work-with-document-versions.qmd
-  - id: complete-reports
-    type: grid
-    grid-columns: 3
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - ../documentation/check-documents-for-compliance.qmd
-      - ../documentation/collaborate-with-others.qmd
-      - ../documentation/submit-documents.qmd
 aliases:
   - /guide/preparing-validation-reports.html
   - /guide/model-validation/preparing-validation-reports.html
 ---
 
-Use the {{< var validmind.platform >}} to prepare detailed validation reports in adherence with your organization's guidelines. Link evidence and artifacts to your reports and assess compliance status at a granular level.
+Use the validation report to explain which use you evaluated, what the evidence shows, and which issues remain open. If your organization has Projects enabled, [start with a Validation project](#lending-validation). If you assess guidelines directly in a report, [open the report](#validation-overview) and [review the evidence](#prepare-validation-reports).
 
 ## Key concepts
 
-<!-- TO EDIT THESE KEY CONCEPTS, SEE `about/glossary/_validation-reports.qmd` -->
+Suppose the bank is reviewing the [financial statement summarizer](../../get-started/quickstart-ai-governance.qmd). A test statement shows operating cash flow of **−$2 million**, but the summary reports **+$2 million**. Here’s how the validator could document that test.
 
-{{< include /about/glossary/validation_reports/_report-intro.qmd >}}
+```{mermaid}
+%%| fig-alt: "Compare the source outflow with the reported inflow, log a finding, and retest after the fix."
+flowchart TD
+    A["Statement: 2 million outflow"] --> C["Sign mismatch"]
+    B["Summary: 2 million inflow"] --> C
+    C --> D["Log a validation issue"]
+    D --> E["Retest the same case after the fix"]
+```
 
-:::: {.flex .flex-wrap .justify-around}
+| Report element | Example |
+|---|---|
+| Guideline | The summary must preserve the amount, sign, units, and period of each figure. |
+| Evidence | The source statement, the generated summary, and a test result comparing the two. |
+| Assessment | The tool turned a cash outflow into an inflow. This example fails the sign check. |
+| Artifact | A validation issue that tracks the error and the retest. |
+| Risk Assessment Notes | Explain how the error could affect the analyst’s interpretation and which controls the reviewer checked. |
 
-::: {.w-50-ns}
-
-{{< include /about/glossary/validation_reports/_risk-assessment.qmd >}}
-
-{{< include /about/glossary/validation_reports/_risk-areas.qmd >}}
-
-{{< include /about/glossary/validation_reports/_validation-guidelines.qmd >}}
-
-{{< include /about/glossary/validation_reports/_artifacts.qmd >}}
-
-:::
-
-::: {.w-40-ns}
-
-{{< include /about/glossary/validation_reports/_actions.qmd >}}
-
-{{< include /about/glossary/validation_reports/_evidence.qmd >}}
-
-{{< include /about/glossary/monitoring/_ongoing-monitoring.qmd >}}
-
-:::
-
-::::
+Keep the conclusion within the scope of the test. Even a summary that reproduces every figure correctly provides no evidence about the quality of a proposed credit recommendation. If the team [expands the application’s use](../risk-tiering/manage-risk-tier-assessments.qmd#create-a-new-version), identify the additional evidence reviewers need.
 
 ::: {.attn}
 
@@ -73,18 +42,37 @@ Use the {{< var validmind.platform >}} to prepare detailed validation reports in
 - [x] {{< var link.login >}}
 - [x] The record you are validating is registered in the inventory.[^1]
 - [x] Documentation has been submitted to you for validation.[^2]
-- [x] Validation guidelines are aligned with your organization's requirements and added to the correct validation templates.[^3]
+- [x] For a project, you can create and update Validation projects on this record. For assessments in the report, your template includes the relevant guidelines.[^3]
 - [x] You are a [{{< fa circle-check >}} Validator]{.bubble} or assigned another role with sufficient permissions to perform the tasks in this guide.[^4]
 
 :::
 
+## Validate the financial statement summarizer in a project {#lending-validation}
+
+The bank needs to know whether analysts can rely on the figures in a summary. Use one task to check the figures and a separate task to check whether an analyst reviewed them. That way, you can record a failed accuracy check even if the analyst caught the error.
+
+1. **Create the project.** On the summarizer’s record, open **Projects → Create Project**. Name it *Financial statement accuracy for annual loan reviews* and choose **Validation**. [Choose the project type](../projects/manage-projects.qmd#create-a-project) carefully. You can’t change it later.
+2. **Add the evidence.** Under **Documents → Link Documents**, [link the validation report](../projects/add-project-context.qmd#link-documents) you want to draft and the development documentation. Add the source statement and generated summary under **Attachments** if they aren’t already on the record.
+3. **Plan the checks.** Under **Tasks → Add Tasks**, [choose the bank’s validation guideline set](../projects/plan-project-tasks.qmd#add-tasks-from-a-guideline-set). If the set doesn’t cover analyst review, [add a task](../projects/plan-project-tasks.qmd#add-a-task) asking who verified the figures and what they corrected.
+4. **Write the accuracy note.** Compare the source, summary, and test result, and record the discrepancy. If AI is enabled, select **Run Task** so the note cites the test result. The project’s linked documents are already selected as context. [Check the draft’s sources](../projects/work-on-project-tasks.qmd#check-sources) before accepting it. A note you write yourself can’t cite test results, so a project-based draft won’t include them.
+
+   > The statement shows a $2 million operating cash outflow. The summary reports a $2 million inflow. The sign check failed.
+
+5. **Follow up on the error.** [Ask the developer](../projects/discuss-project-tasks.qmd#comment-on-a-task) for a corrected summary and a retest of the same statement. [Create a finding](../projects/work-on-project-tasks.qmd#raise-findings) or [link an existing one](../projects/work-on-project-tasks.qmd#link-artifacts-to-a-task). Keep the original failure in the note when you add the retest result.
+6. **Sign off on the work.** When you finish writing a note, set the task status to **Done**. Approving an AI draft also signs off on that note. Adding the retest result to the note later withdraws your sign-off, so [set the task to **Done** again](../projects/work-on-project-tasks.qmd#sign-off-a-note). Signing off confirms your assessment, even when the check failed. The finding has its own [resolution process](update-artifacts.qmd#track-artifact-resolution).
+7. **Prepare the report.** With AI enabled, select **Draft Document**, choose the linked validation report, and click **Continue**. Check that the project is in context, then [draft and review the report](../documentation/draft-documents-with-ai.qmd#draft-from-a-project). Without AI, use your notes to [edit the report](#validation-overview) directly.
+
+::: {.callout-note title="Before submitting the report"}
+A project-based draft uses only the test results cited or embedded in task notes. Check that the original test and retest are both included. A task without a note appears as **not assessed**. If the analyst review is still unverified, explain that gap before you [save a version](../documentation/work-with-document-versions.qmd#save-document-versions) and [submit the report](../documentation/submit-documents.qmd).
+:::
+
 ## Validation Overview
 
-::: {.callout title="Static PDF uploads do not include a Document Overview."}
+::: {.callout title="Static PDF uploads do not include a Validation Overview."}
 Only PDFs converted to editable documents,[^5] reports generated by the {{< var validmind.developer >}}, or reports created in the {{< var validmind.platform >}} include a Validation Overview.
 :::
 
-The **Validation Overview** shows a section-by-section outline of your record's validation report, as well as summary of overall compliance.[^6]
+The **Validation Overview** lists the report sections and summarizes compliance across them.[^6]
 
 1. In the left sidebar, click **{{< fa cubes >}} Inventory**.
 
@@ -104,14 +92,14 @@ Modify the contents of the **Latest** version of your validation report:[^11]
 
 1. From the **Validation Overview**, jump to any section of the validation report by clicking on the heading you would like to view.
 
-2. Add **Risk Assessment Notes**, as well as assess compliance for each section of your validation report:
+2. Add **Risk Assessment Notes** and complete any assessments required by your template.
 
-    - Validation guidelines are displayed under the header of each section of your report to help ensure that you are compliant with your organization's requirements.[^12]
+    - If the template includes guidelines, review them under each section heading.[^12]
     - Whenever you make a change, a log of the action is recorded under **{{< fa wifi >}} Activity**.[^13]
 
 3. For any **Risk Assessment Notes**, save your edits to retain your changes:
 
-   - Clicking on the {{< fa clock-rotate-left >}} icon in the editor toolbar.
+   - Click the {{< fa clock-rotate-left >}} icon in the editor toolbar.
    - Select **Save current revision** and enter a name.
    - Click {{< fa check >}} to save the revision.
 
@@ -121,17 +109,21 @@ Compliance assessments and linking evidence and artifacts are both saved automat
 
 ## Prepare validation reports
 
-Draft your validation report by reviewing submitted documentation, linking evidence and artifacts, and assessing compliance:
+If your report uses guideline blocks, complete the checks below in the report. If you already assessed the evidence in a project, [review the draft against your notes](../documentation/draft-documents-with-ai.qmd#draft-from-a-project) and complete any required report fields.
 
-:::{#draft-reports}
+::: {#draft-reports}
+1. [Review the submitted documentation](review-documentation.qmd). Confirm the intended use, the version under review, and the decisions that stay with a person.
+2. [Link evidence manually](assess-compliance.qmd#link-evidence-to-reports) or [review suggested matches](map-and-assess-evidence.qmd). Check the source behind each result.
+3. [Record your assessment](assess-compliance.qmd#assess-evidence). Explain what passed, what failed, and what you couldn’t verify.
+4. [Link any findings](assess-compliance.qmd#link-artifacts-to-reports) and [select a result](assess-compliance.qmd#assign-compliance-assessments) if the template provides assessment options.
 :::
 
-:::{#edit-reports}
+::: {#edit-reports}
+Use [content blocks](../documentation/work-with-content-blocks.qmd) to add context. [Save a version](../documentation/work-with-document-versions.qmd) so reviewers can refer to the same report.
 :::
 
-Wrap up your report, collaborate with other stakeholders, and submit your work for approval:
-
-:::{#complete-reports}
+::: {#complete-reports}
+Before you [submit the report](../documentation/submit-documents.qmd), [resolve comments with reviewers](../documentation/collaborate-with-others.qmd) and [check the document for compliance](../documentation/check-documents-for-compliance.qmd). Identify any open issues that could affect the decision.
 :::
 
 ## What's next
