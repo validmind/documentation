@@ -62,9 +62,9 @@ Before publishing, the system validates that the template is complete. See the p
 
 To publish:
 
-1. Open the draft template and click **Publish**.
+1. Open the draft template and click **Publish Template**.
 2. Review the confirmation — the template will be assigned the next version number (v1, v2, …).
-3. Confirm. The template moves to **Active** and any previously active version for the same record type is automatically **Archived**.
+3. Click **Publish Template** to confirm. The template moves to **Active** and any previously active version for the same record type is automatically **Archived**. Workflows running on the version being archived are stopped, and their pending approvals are cleared.
 
 :::{.callout-note}
 Published templates are immutable. To make changes, create a new version.
@@ -76,8 +76,8 @@ If a [risk tiering workflow](set-up-risk-tiering-workflows.qmd) is configured to
 
 Use a new version to update a published template without disrupting in-progress assessments.
 
-1. Open the active template and click **New Version**.
-2. A new **Draft** is created as a complete copy of the active template, including all scoring configuration and override rules. If a draft already exists, clicking **New Version** returns the existing draft rather than creating a duplicate.
+1. Open the active template and click **Create New Version**.
+2. A new **Draft** is created as a complete copy of the active template, including all scoring configuration and override rules. If a draft of the next version already exists, **Create New Version** isn't available. Open the existing draft instead.
 3. Edit the draft as needed and publish.
 
 :::{.callout-note}
@@ -99,28 +99,31 @@ If published without renaming, the duplicate joins the same version lineage as t
 
 ## Archive a template
 
-1. Open the active template and click **Archive**.
-2. Confirm. The template moves to **Archived**.
+1. Open the active template and click **Archive Template**.
+2. Review the warning, then click **Archive Template** to confirm. If workflows are running on the template, the warning shows how many will be stopped.
+
+    Those workflows are stopped and their pending approvals are cleared. The template then moves to **Archived**. If a workflow can't be stopped, the template stays **Active** and you can try again.
+
+Workflows running on assessments that use the template are not affected.
 
 :::{.callout-note}
-Archiving leaves the record type without an active template — new assessments cannot be created until a new template is published. Archived templates are read-only and cannot be directly reactivated.
+Archiving leaves the record type without an active template — new assessments cannot be created until a new template is published. Archived templates are read-only, but you can [restore an archived version](#restore-an-archived-version).
 :::
 
 ## Restore an archived version
 
-1. Open the archived template and click **Restore this version**.
-2. A new **Draft** is created pre-populated with the archived version's configuration.
-3. Review, adjust if needed, and publish.
+Open the archived template, then choose how to bring it back:
 
-Restoring does not reactivate the archived version — it always creates a new Draft, preserving the append-only version history.
+- **Re-publish Template** — Makes the archived version active again with the same version number. Any active template for the same record type is automatically **Archived**, and workflows running on it are stopped. Workflows that were stopped when the version was archived don't resume, but a [risk tiering workflow](set-up-risk-tiering-workflows.qmd) configured to start on publish starts a new run.
+- **Create New Version** — Creates a new **Draft** with the archived version's configuration for you to adjust and publish. This option is only available on the latest version of a template, when no draft of the next version exists.
 
-## Delete a draft template
+## Delete a template
 
-1. Open the draft template and click **Delete**.
-2. Confirm. The template and all its configuration are permanently removed.
+1. Open the template and click **Delete Template**.
+2. Click **Yes, Delete Risk Tier Template** to confirm. Deleting a draft removes only that draft. Deleting an archived template removes all of its versions. Deletion is permanent.
 
 :::{.callout-note}
-Only **Draft** templates can be deleted. Active and Archived templates are permanent audit artifacts and cannot be deleted.
+A template can't be deleted while any of its versions is active, or if any assessment uses it.
 :::
 
 ## View version history
