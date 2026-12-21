@@ -98,6 +98,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -113,6 +114,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -128,6 +130,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -143,6 +146,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -168,6 +172,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -183,6 +188,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -198,6 +204,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
