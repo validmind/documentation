@@ -6,12 +6,6 @@ title: "Export record versions"
 date: last-modified
 ---
 
-<!--
-DRAFT for sc-19952 (epic 19941). Not ready to publish.
-Written from the code of backend#4087–#4100 and frontend#3220–#3224, which are not merged.
-Open points for the writer are marked with TODO.
--->
-
 Export one version of a record from the {{< var vm.product >}} inventory as a ZIP file, so that you can hand a complete, point-in-time copy of the record to an auditor or keep it with your own evidence.
 
 ::: {.callout}
@@ -28,8 +22,8 @@ Export one version of a record from the {{< var vm.product >}} inventory as a ZI
 
 - [x] {{< var link.login >}}
 - [x] The record you want to export is registered in the inventory.[^1]
-- [x] Record versioning is turned on for your organization. <!-- TODO: link to the record versions page when it exists. -->
-- [x] You hold the `Export Record` permission on the record, or you are assigned a role with that permission.[^2]
+- [x] Record versions are available in your organization, so that the record has a **Versions** tab.[^2]
+- [x] You can export the record: a role or stakeholder type you hold on the record has the permission to export a record version, or you are a [{{< fa hand >}} Customer Admin]{.bubble}.[^3]
 
 :::
 
@@ -64,11 +58,12 @@ Use `manifest.json` to confirm that an export is complete and unchanged. It cont
 
 ### What an export doesn't contain
 
-- Content you don't have access to. A field, an artifact type, or a document that you can't read is left out. `left_out` names the artifact types, and gives the type and the number of the documents without their titles; fields you can't read aren't named.
+- Content you don't have access to. A field, an artifact type, or a document that you can't read is left out. `left_out` names the artifact types, and gives the type and the number of the documents without their titles. Field values you can't read are left out of `record.json` and `fields.csv` without being listed.
 - Draft risk tier assessments. Only published assessments are exported.
 - Documents that have no template yet. They're named in `left_out`.
 - Saved versions of a document. Each document is exported once, with its current content.
 - Comments on documents.
+- Deleted artifacts.
 - Other versions of the record. Export each version you need.
 - The audit log of your organization.
 
@@ -76,31 +71,31 @@ Use `manifest.json` to confirm that an export is complete and unchanged. It cont
 
 The attached files of one export can add up to 2 GB. When the limit is reached, the remaining files are left out, the export completes with a warning, and `manifest.json` lists the files that were left out.
 
-<!-- TODO: self-hosted deployments can change the limit with `record_export.max_attachment_bytes`. Decide whether that belongs here or in the deployment docs. -->
-
 ## Export a version
 
 1. In the left sidebar, click **{{< fa cubes >}} Inventory**.
 
-2. Select a record or find your record by applying a filter or searching for it.[^3]
+2. Select a record or find your record by applying a filter or searching for it.[^4]
 
-3. Open the version you want to export, then click the **Versions** tab. <!-- TODO: confirm the tab name and how a user switches versions. -->
+3. Open the version you want to export,[^5] then click the **Versions** tab.
 
-4. On the row of the version you're viewing, open the menu and select **Export version…**.
+4. In the **All versions** table, open the menu on the row of the version you're viewing and select **Export version…**.
 
-5. Review the list of what the export includes. The counts show how many field values, events, documents, artifacts, published risk tier assessments, and attached files you have access to.
+    The menu offers Export version… only on the row of the version you're viewing. You can also export an archived version.
+
+5. In the **Export Version** dialog, review what the export includes. The list shows how many field values, activity log events, documents, artifacts, published risk tier assessments, and attached files you have access to.
 
 6. Click **Start Export**.
 
 The export runs in the background and can take a few minutes for a large record. You can leave the page.
 
 ::: {.callout title="One export at a time."}
-You can run one export of a version at a time. If your export of the version is still running, the dialog shows its status and you can't start a second one until it completes.
+You can run one export of a version at a time. If your export of the version is still running, the dialog shows "An export of this version is already running" with a link to **Open Inbox**, and you can't start a second one until it completes.
 :::
 
 ## Download an export
 
-1. In the left sidebar, click **{{< fa inbox >}} My Inbox**.
+1. In the left sidebar, click **{{< fa inbox >}} My Inbox** and select the **Updates** tab.
 
 2. Locate the export:
 
@@ -109,15 +104,17 @@ You can run one export of a version at a time. If your export of the version is 
 
 3. Click **Download**.
 
-   If the row shows **Preparing**, the file is still being checked for malware. The download starts when the check completes.
+   While the file is checked for malware, the button reads **Preparing**. The download starts when the check completes.
 
-4. If the export completed with warnings, click the warnings link on the row to see which parts failed or were left out.
+4. If the export completed with warnings, click the warnings link on the row, such as **2 warnings**, to see the parts that failed or were left out.
 
 If an export fails, the row shows the reason. Click **Try Again** to start a new export.
 
+Only the user who started an export sees **Download**, **Cancel Export**, and **Try Again**. When the file expires, the export is no longer listed in My Inbox. It stays in the list of exports on the Versions tab.
+
 ## Review the exports of a version
 
-The Versions tab lists the exports of the version you're viewing, with the user who started each one, when it started, its status, its size, and the date until which the file is available.
+On the **Versions** tab, the **Exports of {version}** section below the **All versions** table lists the exports of the version you're viewing, such as **Exports of v3**. For each export, it shows who started it, when it started, its status, its size, and the date until which the file is available.
 
 Everyone who can export the record sees this list. Only the user who started an export can download or cancel it.
 
@@ -131,19 +128,21 @@ An export has one of these statuses:
 - [Cancelled]{.bubble} — The user who started the export stopped it.
 - [Expired]{.bubble} — The file was deleted after 7 days. The row stays as a record that the export was made.
 
-The activity log of the record also shows when an export starts, completes, fails, or is cancelled. <!-- TODO: the Activity feed text for these four events is not built yet. -->
+The activity log of the record also shows when an export starts, completes, fails, or is cancelled.
 
 ## Give users permission to export
 
-Exporting is controlled by the `Export Record` permission on a record. <!-- TODO: confirm the label the permissions page shows for `export_record`. -->
+Exporting is controlled by a permission on the record. In **Settings**, it's described as "Export a record version, with its activity, documents and artifacts, as a ZIP for audit."
 
-- In organizations created after this feature is released, the default record roles that can edit a record receive the permission. <!-- TODO: confirm the exact list. The org template grants it through the record-scoped roles (Model Owner, Developer, Validator in the default setup). -->
-- In existing organizations, no role receives the permission automatically. A [{{< fa hand >}} Customer Admin]{.bubble} must add it to the roles or stakeholder types that need it.[^2]
+- In new organizations, every record-level role has the permission, including the default Model Owner, Model Developer, and Model Validator roles and any stakeholder type you add later.
+- In existing organizations, the default Model Owner, Model Developer, and Model Validator roles have the permission. Stakeholder types your organization created don't, so a [{{< fa hand >}} Customer Admin]{.bubble} must add it to the ones that need it.[^3]
+- [{{< fa hand >}} Customer Admin]{.bubble} users can always export.
 
 Holding the permission doesn't widen what a user can read. An export still contains only the fields, documents, and artifacts that the user has access to.
 
 ## What's next
 
+- [Manage record versions](/guide/inventory/manage-record-versions.qmd)
 - [Archive and delete records](/guide/inventory/archive-delete-records.qmd)
 - [Manage permissions](/guide/configuration/manage-permissions.qmd)
 
@@ -151,6 +150,10 @@ Holding the permission doesn't widen what a user can read. An export still conta
 
 [^1]: [Register records in the inventory](/guide/inventory/register-records-in-inventory.qmd)
 
-[^2]: [Manage permissions](/guide/configuration/manage-permissions.qmd)
+[^2]: [Manage record versions](/guide/inventory/manage-record-versions.qmd)
 
-[^3]: [Working with the inventory](/guide/inventory/working-with-the-inventory.qmd#search-filter-and-sort-records)
+[^3]: [Manage record stakeholder types](/guide/configuration/manage-record-stakeholder-types.qmd#manage-stakeholder-type-permissions)
+
+[^4]: [Working with the inventory](/guide/inventory/working-with-the-inventory.qmd#search-filter-and-sort-records)
+
+[^5]: [Manage record versions](/guide/inventory/manage-record-versions.qmd#find-which-version-you-are-viewing)
