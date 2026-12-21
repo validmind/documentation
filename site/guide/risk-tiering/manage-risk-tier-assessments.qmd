@@ -4,22 +4,22 @@
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Manage risk tier assessments"
 date: last-modified
-description: "Create, review, publish, and version risk tier assessments for individual inventory records."
+description: "Check the inputs behind a calculated tier, publish the assessment, and reassess a use case when it changes."
 ---
 
-A risk tier assessment is a formal evaluation of a specific inventory record against a published risk tier template. It reads the current inventory field values, applies the template's scoring rules, and produces a tier determination — computed from scores, assigned by the template's tier assignment rules, or set by an override rule.
+Use an assessment to see how the active template classifies a record. Check that the inventory describes the use you’re assessing. For example, a tool that summarizes borrower statements and one that drafts credit recommendations can receive different tiers even when they read the same data.
 
-This page covers creating an assessment, reviewing factor scores, publishing, managing versions, and handling stale assessments.
+If the record already has an active assessment, [create a new version](#create-a-new-version) to reassess it. If you’re completing an assigned [record workflow step](set-up-risk-tiering-workflows.qmd#risk-tier-a-record-from-its-own-workflow), submit the assessment through that step.
 
 ## Prerequisites
 
 - Active {{< var vm.product >}} login
-- A record registered in the model inventory
+- A [registered inventory record](../inventory/register-records-in-inventory.qmd)
 - An active risk tier template published for that record's type
 
 ## Access risk tier assessments
 
-Open a record from the inventory and click **Risk Assessments** in the record's left sidebar. The page shows:
+Open **Inventory**, [find the record](../inventory/working-with-the-inventory.qmd#search-filter-and-sort-records), and select **Risk Assessments** in the record's left sidebar. The page shows:
 
 - **Active Template** — the currently published template displayed at the top of the page. Any new assessment or new version is automatically linked to this template version.
 - The list of assessments for this record, with columns: Name, Template, Status, Tier, Last Updated, Last Updated By.
@@ -29,9 +29,9 @@ The list shows the current version of each assessment, plus any draft in progres
 ## Create an assessment
 
 1. Click **{{< fa plus >}} Add Risk Assessment**.
-2. Enter a **Name** — for example: "Annual Review 2025" or "Post-remediation check".
+2. Enter a **Name**, such as “Commercial lending annual review”.
 3. Enter an optional **Description**.
-4. Click **Save**. The assessment is created in **Draft** status and automatically linked to the current Active Template version. The template version is locked in at this point — subsequent template updates do not affect this assessment.
+4. Click **Save**. The assessment is created in **Draft** status and automatically linked to the current Active Template version. If another template version becomes active before you publish, [migrate the draft](#migrate-a-stale-assessment).
 
 :::{.callout-note}
 If no active template exists for the record's type, a new assessment cannot be created. Contact your administrator to ensure a template has been published for this record type.
@@ -96,11 +96,14 @@ The **Calculated Tier** section shows the final tier determination for this asse
 
 - If an override rule matched, the section indicates which rule applied and the tier it assigned.
 - For a Scorecard template, the tier is determined by where the current total score falls in the threshold bands.
+- For a Risk Matrix template, check which tier the template assigns to the combination of factor levels.
 - For a Rules template, the section names the first rule that matches, or states that no rule matched and the default tier applies.
 
 For a Rules template, a **Why** list under the tier shows each condition of the matching rule and whether it held — including conditions that did not, which explain why a less severe rule did not apply. For a **Count of** condition, it shows the count, what the rule needed, and the answers that were counted — for example: "2 scored Critical in Consumer Impact Risk (needs at least 1)."
 
 If required inputs are missing, no tier is calculated and the section lists what to complete. For a Rules template this includes any empty inventory field that a tier assignment rule reads, and a multi-select field with nothing selected counts as empty.
+
+In the [lending example](configure-risk-tier-calculation.qmd#lending-rules), expect Medium for a summary of borrower statements and High for a proposed credit recommendation. If the result differs, check the record’s **Output** and **Data source**, any matching override, and the order of the assignment rules.
 
 ## Assessment sidebar
 
@@ -121,7 +124,7 @@ Actions available from the sidebar depend on the assessment's status:
 
 ## Publish an assessment
 
-When you are satisfied with the factor scores and the calculated tier:
+Check the inputs, the calculated tier, and the reason for the result. If your organization reviews drafts, complete that review first.
 
 1. Click **Publish Assessment** in the sidebar.
 2. Click **Publish Assessment** to confirm. The assessment moves to **Active**, receives a version number (v1, v2, …), and becomes the record's current official risk tier. The record's **Assessed Risk Tier** field is updated automatically — see [Assessed Risk Tier field](#assessed-risk-tier-field) below.
@@ -130,7 +133,7 @@ Only one assessment can be Active per record at a time.
 
 Publishing is unavailable until every required input is complete and a tier can be calculated.
 
-If a [risk tiering workflow](set-up-risk-tiering-workflows.qmd) is configured to start on publish for this record type, publishing also starts a governance review of the published version. Publishing a new version ends any still-running review of the previous version and starts a fresh one.
+Publishing from the assessment page starts a review if your organization configured a [publish trigger](set-up-risk-tiering-workflows.qmd#add-a-risk-tiering-workflow) for this record type. Submitting an assessment through a record workflow skips that trigger. Either way, publishing a replacement ends any unfinished review of the previous version.
 
 :::{.callout-note}
 An assessment can only be published against an **Active** template version. If the template linked to your assessment has since been archived, you must move to the current template before publishing (see [Migrate a stale assessment](#migrate-a-stale-assessment)).
@@ -170,7 +173,7 @@ The warning doesn't cover fields that only a tier assignment rule or an override
 
 ## Create a new version
 
-When a record's risk profile changes and a re-evaluation is needed:
+If the lending team proposes expanding the summarizer to draft recommendations, check that the [inventory fields](../inventory/edit-inventory-fields.qmd) reflect the use under review. Create a new assessment version to preserve the earlier determination.
 
 1. Open the active assessment and click **Create New Version** in the sidebar.
 2. A new **Draft** is created, pre-linked to the latest active template. Previously entered values are carried forward for fields that exist in both the old and new template.
