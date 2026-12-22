@@ -56,6 +56,7 @@
 - `/guide/integrations/integrations-examples/synchronize-aws-bedrock.html`
 - `/guide/integrations/integrations-examples/synchronize-aws-sagemaker.html`
 - `/guide/integrations/integrations-examples/synchronize-with-databricks.html`
+- `/guide/integrations/integrations-examples/synchronize-microsoft-copilot-studio.html`
 - `/guide/integrations/integrations-examples/synchronize-gitlab.html`
 - `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 - `/faq/faq-integrations.html`
@@ -69,6 +70,7 @@
 - `/guide/integrations/integrations-examples/synchronize-aws-bedrock.html`
 - `/guide/integrations/integrations-examples/synchronize-aws-sagemaker.html`
 - `/guide/integrations/integrations-examples/synchronize-with-databricks.html`
+- `/guide/integrations/integrations-examples/synchronize-microsoft-copilot-studio.html`
 - `/guide/integrations/integrations-examples/synchronize-gitlab.html`
 - `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 - `/faq/faq-integrations.html`
@@ -82,6 +84,7 @@
 - `/guide/integrations/integrations-examples/synchronize-aws-bedrock.html`
 - `/guide/integrations/integrations-examples/synchronize-aws-sagemaker.html`
 - `/guide/integrations/integrations-examples/synchronize-with-databricks.html`
+- `/guide/integrations/integrations-examples/synchronize-microsoft-copilot-studio.html`
 - `/guide/integrations/integrations-examples/synchronize-gitlab.html`
 - `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 - `/faq/faq-integrations.html`
