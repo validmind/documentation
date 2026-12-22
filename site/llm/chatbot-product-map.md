@@ -32,7 +32,7 @@
 - `/guide/attestation/approve-attestations.html`
   - Sections: Prerequisites; Steps
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 
 - *No direct help link in frontend; related docs inferred from keywords.*
 
@@ -85,7 +85,7 @@
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/customize-document-templates.html`
   - Sections: Prerequisites; Edit template outlines; Add drafting instructions; How drafting instructions are used; Configure assessment options[^4]; Edit YAML templates; Template schema; Troubleshooting YAML templates
 - `/guide/templates/manage-document-templates.html`
@@ -93,9 +93,9 @@
 - `/guide/templates/managing-documents.html`
   - Sections: Manage document defaults; Manage document types and documents; What's next
 - `/guide/templates/manage-document-types.html`
-  - Sections: Prerequisites; Add document types; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
+  - Sections: Prerequisites; Add document types; Control who can update documents; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
 - `/guide/templates/manage-documents.html`
-  - Sections: Prerequisites; Add record documents; PDF requirements and limits; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?; Edit record documents
+  - Sections: Prerequisites; Add record documents; PDF requirements and limits; What carries over from your PDF; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?
 
 ### Main navigation
 
@@ -113,12 +113,12 @@
 **Docs (primary):**
 
 - `/guide/templates/manage-document-types.html`
-  - Sections: Prerequisites; Add document types; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
+  - Sections: Prerequisites; Add document types; Control who can update documents; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
 
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/customize-document-templates.html`
   - Sections: Prerequisites; Edit template outlines; Add drafting instructions; How drafting instructions are used; Configure assessment options[^4]; Edit YAML templates; Template schema; Troubleshooting YAML templates
 - `/guide/templates/manage-document-templates.html`
@@ -128,14 +128,14 @@
 - `/guide/templates/managing-documents.html`
   - Sections: Manage document defaults; Manage document types and documents; What's next
 - `/guide/templates/manage-documents.html`
-  - Sections: Prerequisites; Add record documents; PDF requirements and limits; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?; Edit record documents
+  - Sections: Prerequisites; Add record documents; PDF requirements and limits; What carries over from your PDF; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?
 
 #### `/settings/documents/general` — General
 
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/customize-document-templates.html`
   - Sections: Prerequisites; Edit template outlines; Add drafting instructions; How drafting instructions are used; Configure assessment options[^4]; Edit YAML templates; Template schema; Troubleshooting YAML templates
 - `/guide/templates/manage-document-templates.html`
@@ -145,7 +145,7 @@
 - `/guide/templates/managing-documents.html`
   - Sections: Manage document defaults; Manage document types and documents; What's next
 - `/guide/templates/manage-document-types.html`
-  - Sections: Prerequisites; Add document types; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
+  - Sections: Prerequisites; Add document types; Control who can update documents; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
 
 - *No direct help link in frontend; related docs inferred from keywords.*
 
@@ -256,7 +256,7 @@
 - `/guide/integrations/configure-connections.html`
   - Sections: Supported connections; Jira; ServiceNow; Amazon SageMaker; Amazon Bedrock; MLflow; GitLab; Databricks
 - `/guide/integrations/managing-integrations.html`
-  - Sections: Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation; Service integrations
+  - Sections: Example from commercial lending; Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation
 - `/guide/integrations/manage-secrets.html`
   - Sections: Prerequisites; Integration secrets; View integration secret details; Add or edit integration secrets; Add integration secrets; Edit integration secrets; Revoke or delete integration secrets; Revoke integration secrets
 - `/guide/integrations/manage-service-accounts.html`
@@ -275,7 +275,7 @@
 - `/guide/integrations/configure-data-exports.html`
   - Sections: Prerequisites; View data exports; View export details; View export run history; Create data exports; Manage data exports; Edit exports; Disable or enable exports
 - `/guide/integrations/managing-integrations.html`
-  - Sections: Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation; Service integrations
+  - Sections: Example from commercial lending; Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation
 - `/guide/integrations/manage-secrets.html`
   - Sections: Prerequisites; Integration secrets; View integration secret details; Add or edit integration secrets; Add integration secrets; Edit integration secrets; Revoke or delete integration secrets; Revoke integration secrets
 - `/guide/integrations/manage-service-accounts.html`
@@ -294,7 +294,7 @@
 - `/guide/integrations/manage-secrets.html`
   - Sections: Prerequisites; Integration secrets; View integration secret details; Add or edit integration secrets; Add integration secrets; Edit integration secrets; Revoke or delete integration secrets; Revoke integration secrets
 - `/guide/integrations/managing-integrations.html`
-  - Sections: Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation; Service integrations
+  - Sections: Example from commercial lending; Key concepts; What can I do with integrations?; Analytics and reporting; Inventory; Workflows; Public REST API; Testing & documentation
 - `/guide/integrations/manage-service-accounts.html`
   - Sections: Prerequisites; View service accounts; Create service accounts; Verify service account clients; How do I request an access token?; Disable or enable service accounts; Disable service accounts; Enable service accounts
 - `/guide/integrations/configure-connections.html`
@@ -313,7 +313,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -375,7 +375,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -392,7 +392,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -411,7 +411,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -467,15 +467,15 @@
 **Docs (related):**
 
 - `/guide/risk-tiering/working-with-risk-tiering.html`
-  - Sections: Overview; Key concepts; Lifecycle; Who does what; Where to access risk tiering; What's next
+  - Sections: Overview; Key concepts; How the calculation works; Lifecycle; Who does what; Where to access risk tiering; What's next
 - `/guide/risk-tiering/manage-risk-tier-templates.html`
   - Sections: Prerequisites; Access risk tier templates; Create a template; Select a tier calculation method; Define risk tier levels; Publish a template; Create a new version; Duplicate a template
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
   - Sections: Prerequisites; Set up a Scorecard template; 1. Configure scoring levels; 2. Add risk factors; 3. Add components and scoring rules; 4. Set risk tier thresholds; 5. Configure override rules; Set up a Risk Matrix template
 - `/guide/risk-tiering/manage-risk-tier-assessments.html`
-  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Factor Score Breakdown; Risk Tier Thresholds; Tier Assignment Rules
+  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Tier Assignment Rule Fields; Factor Score Breakdown; Risk Tier Thresholds
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
-  - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from its own workflow
+  - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from a record or artifact workflow
 
 - *No direct help link in frontend; related docs inferred from keywords.*
 
@@ -484,17 +484,17 @@
 **Docs (related):**
 
 - `/guide/risk-tiering/working-with-risk-tiering.html`
-  - Sections: Overview; Key concepts; Lifecycle; Who does what; Where to access risk tiering; What's next
+  - Sections: Overview; Key concepts; How the calculation works; Lifecycle; Who does what; Where to access risk tiering; What's next
 - `/guide/risk-tiering/manage-risk-tier-templates.html`
   - Sections: Prerequisites; Access risk tier templates; Create a template; Select a tier calculation method; Define risk tier levels; Publish a template; Create a new version; Duplicate a template
 - `/guide/risk-tiering/configure-risk-tier-calculation.html`
   - Sections: Prerequisites; Set up a Scorecard template; 1. Configure scoring levels; 2. Add risk factors; 3. Add components and scoring rules; 4. Set risk tier thresholds; 5. Configure override rules; Set up a Risk Matrix template
 - `/guide/risk-tiering/manage-risk-tier-assessments.html`
-  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Factor Score Breakdown; Risk Tier Thresholds; Tier Assignment Rules
+  - Sections: Prerequisites; Access risk tier assessments; Create an assessment; Review factor scores; Risk Factors; Tier Assignment Rule Fields; Factor Score Breakdown; Risk Tier Thresholds
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
-  - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from its own workflow
+  - Sections: Prerequisites; About risk tiering workflows; Define governance stages; Add a risk tiering workflow; Configure risk tiering steps; Track governance on the assessment or template; How governance runs behave; Risk tier a record from a record or artifact workflow
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 
 - *No direct help link in frontend; related docs inferred from keywords.*
 
@@ -523,7 +523,7 @@
 - `/guide/inventory/manage-inventory-segments.html`
   - Sections: Prerequisites; Key concepts; Add segments; Define segment conditions; How do I create effective filters?; Publish segments; Edit segments; Unpublish, archive, or delete segments
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -545,7 +545,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -567,7 +567,7 @@
 **Docs (related):**
 
 - `/guide/inventory/setting-up-the-inventory.html`
-  - Sections: What's next
+  - Sections: Choose what gets a record; Decide how teams submit records; Check the setup; What's next
 - `/guide/inventory/manage-inventory-record-types.html`
   - Sections: Prerequisites; Add or edit record types; Flag a type for Record Intake; Enable or disable record types
 - `/guide/inventory/manage-inventory-fields.html`
@@ -591,7 +591,7 @@
 **Docs (related):**
 
 - `/guide/templates/working-with-document-templates.html`
-  - Sections: What's next
+  - Sections: Choose a starting point; Example from commercial lending; Which version should I save?; What's next
 - `/guide/templates/manage-document-templates.html`
   - Sections: Prerequisites; View document templates; Create document templates; Edit document template outlines; Swap document templates; View currently applied templates; Swap between templates; Duplicate document templates
 - `/guide/templates/manage-text-block-library.html`
@@ -599,9 +599,9 @@
 - `/guide/templates/managing-documents.html`
   - Sections: Manage document defaults; Manage document types and documents; What's next
 - `/guide/templates/manage-document-types.html`
-  - Sections: Prerequisites; Add document types; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
+  - Sections: Prerequisites; Add document types; Control who can update documents; Edit or delete document types; Development, Validation, and Monitoring document types are stock types and cannot be deleted.
 - `/guide/templates/manage-documents.html`
-  - Sections: Prerequisites; Add record documents; PDF requirements and limits; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?; Edit record documents
+  - Sections: Prerequisites; Add record documents; PDF requirements and limits; What carries over from your PDF; How do I get the best results when converting PDFs into editable documents?; How can I trust that the conversion is accurate?; Troubleshooting; My PDF conversion is stuck. What can I do?
 
 ### Organization
 
@@ -637,7 +637,7 @@
 **Docs (related):**
 
 - `/guide/workflows/introduction-to-workflows.html`
-  - Sections: Workflow elements; What's next
+  - Sections: Workflow elements; Follow a lending review; What's next
 - `/guide/workflows/workflow-step-types.html`
 - `/guide/workflows/conditional-step-requirements.html`
   - Sections: Prerequisites; Configure conditional requirements
@@ -646,7 +646,7 @@
 - `/guide/workflows/manage-record-stages.html`
   - Sections: Prerequisites; Add record stages; Edit or delete record stages
 - `/guide/workflows/configure-workflows.html`
-  - Sections: Prerequisites; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; Workflow steps relationship unclear on your canvas?; 4. Publish workflow; Clone existing workflows
+  - Sections: Prerequisites; Route a lending application for review; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; 4. Publish workflow; Clone existing workflows
 
 #### `/settings/workflows` — Workflows
 
@@ -658,7 +658,7 @@
 **Docs (related):**
 
 - `/guide/workflows/introduction-to-workflows.html`
-  - Sections: Workflow elements; What's next
+  - Sections: Workflow elements; Follow a lending review; What's next
 - `/guide/workflows/workflow-step-types.html`
 - `/guide/workflows/conditional-step-requirements.html`
   - Sections: Prerequisites; Configure conditional requirements
@@ -667,7 +667,7 @@
 - `/guide/workflows/manage-record-stages.html`
   - Sections: Prerequisites; Add record stages; Edit or delete record stages
 - `/guide/workflows/configure-workflows.html`
-  - Sections: Prerequisites; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; Workflow steps relationship unclear on your canvas?; 4. Publish workflow; Clone existing workflows
+  - Sections: Prerequisites; Route a lending application for review; Create custom workflows; 1. Add new workflows; 2. Configure workflow steps; 3. Link workflow together; 4. Publish workflow; Clone existing workflows
 
 ## Main application
 
@@ -676,7 +676,7 @@
 **Docs (related):**
 
 - `/guide/reporting/tracking-organization-activity.html`
-  - Sections: What's next
+  - Sections: Trace a monitoring incident; What's next
 - `/guide/reporting/view-settings-activity.html`
   - Sections: What is tracked on settings activity?; Prerequisites; View settings activity; Export settings activity
 - `/guide/reporting/view-record-activity.html`
@@ -713,11 +713,11 @@
 **Docs (related):**
 
 - `/guide/monitoring/ongoing-monitoring.html`
-  - Sections: Monitoring scenarios; Ongoing monitoring plan; Key concepts; Design and implementation; Testing; Manage ongoing monitoring; Code samples; } Available tests
+  - Sections: Monitoring scenarios; Ongoing monitoring plan; Key concepts; Who owns the monitoring plan?; Design and implementation; Testing; Choose tests for the monitoring plan; Manage ongoing monitoring
 - `/guide/monitoring/enable-monitoring.html`
   - Sections: Prerequisites; Steps; 1. Get monitoring code snippet; 2. Select monitoring template; 3. Run code snippet; A template must already be applied to your selected document to populate monitoring test results in the }.; What's next
 - `/guide/monitoring/review-monitoring-results.html`
-  - Sections: Prerequisites; Steps; Example monitoring test results; [} Satisfactory]; [} Requires Attention]
+  - Sections: Prerequisites; Steps; Investigate a failed check; Compare prediction distributions; View example drift results; [} Satisfactory]; [} Requires Attention]
 - `/guide/monitoring/work-with-metrics-over-time.html`
   - Sections: **Log metrics over time }**; Prerequisites; Add metrics over time; Add integration metrics; Use the global time range; View metric over time metadata
 - `/guide/monitoring/set-thresholds-and-alerts.html`
@@ -794,7 +794,7 @@
 **Docs (related):**
 
 - `/guide/workflows/introduction-to-workflows.html`
-  - Sections: Workflow elements; What's next
+  - Sections: Workflow elements; Follow a lending review; What's next
 - `/guide/workflows/workflow-step-types.html`
 - `/guide/workflows/conditional-step-requirements.html`
   - Sections: Prerequisites; Configure conditional requirements

@@ -12,7 +12,7 @@ SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial -->
 
 | Field | Description |
 |---:|---|
-| **When These Conditions Are Met** (optional) | Add conditional requirements to qualify for this step.^[ [Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#record-stage-change)]  |
+| **When These Conditions Are Met** (optional) | Conditions the run must meet for this step to run. If they aren't met, the run stops at the step before and doesn't move on by itself.^[ [Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#record-stage-change)]  |
 | **Set Inventory Record Stage To** | Select the record stage to transition to. |
 : **{{< fa cube >}} Inventory Record Stage Change** step configuration {.hover tbl-colwidths="[40,60]"}
 
@@ -25,7 +25,7 @@ SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial -->
 
 | Field | Description |
 |---:|---|
-| **When These Conditions Are Met** (optional) | Add conditional requirements to qualify for this step.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#inventory-record-type-change)] |
+| **When These Conditions Are Met** (optional) | Conditions the run must meet for this step to run. If they aren't met, the run stops at the step before and doesn't move on by itself.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#inventory-record-type-change)] |
 | **Target Inventory Record Type** | Select the fixed inventory record type to convert to. |
 | **Classification Method** | Select **Automated routing** or **Manual review**. Labels how the type was assigned in record activity. Both options convert the record immediately when this step runs — **Manual review** does not pause the workflow or open a review UI on this step. |
 : **{{< fa layer-group >}} Inventory Record Type Change** step configuration {.hover tbl-colwidths="[40,60]"}
@@ -44,19 +44,19 @@ Typical **Manual review** pattern: earlier in the intake workflow, a reviewer ch
 ### {{< fa expand >}} Create Artifact
 <span id="create-artifact">
 
-- Creates an artifact on the inventory record the workflow is running against.
-- Available on **inventory record workflows only**. An artifact created by this step starts its own artifact workflow, so artifact workflows cannot themselves create artifacts.
+- Creates an artifact on the inventory record the workflow is running against. On an artifact workflow, the new artifact is created on the artifact's parent record.
+- Available on record workflows and artifact workflows.
 - Requires an artifact type that applies to the workflow's inventory record type.^[[Manage artifact types](/guide/validation/manage-artifact-types.qmd)]
 
 | Field | Description |
 |---:|---|
-| **When These Conditions Are Met** (optional) | Add conditional requirements to qualify for this step.^[ [Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#create-artifact)]  |
+| **When These Conditions Are Met** (optional) | Conditions the run must meet for this step to run. If they aren't met, the run stops at the step before and doesn't move on by itself.^[ [Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#configure-conditional-requirements)]  |
 | **Artifact Type** (required) | The type of artifact to create. |
 | **Title** (required) | The artifact's title.[^artifact-text] |
 | **Description** (required) | The artifact's description. |
 | **Severity** (optional) | The severity assigned to the artifact. While a step uses a severity, that severity cannot be deleted in settings.^[[Manage artifact severities](/guide/validation/manage-artifact-severities.qmd)] |
 | **Assignee** (optional) | Who the artifact is assigned to. Leave it empty and the artifact is assigned to the user the workflow runs as — the workflow's author on a scheduled run, or the person whose action triggered it. |
-| **Artifact Fields** (optional) | Values for the artifact type's fields. If the artifact type marks a field as required on registration, give it a value here — the workflow cannot be saved until you do, because an artifact cannot be created without it. |
+| **Artifact Fields** (optional) | Values for the artifact type's fields. If the artifact type marks a field as required on registration, give it a value here — the workflow cannot be saved until you do, because an artifact cannot be created without it. This doesn't apply to fields the step can't set, such as Attachments fields, **Risk Area**, and **Due Date**. The artifact is created without them, even if they are required. |
 : **{{< fa expand >}} Create Artifact** step configuration {.hover tbl-colwidths="[40,60]"}
 
 ::: {.callout-important title="This step creates a new artifact every time it is reached"}
@@ -71,6 +71,34 @@ Note also that when a condition on this step does not pass, the workflow does no
 
 An artifact created by this step shows the workflow as its creator in the activity feed, and its detail page shows a **Source** section naming the workflow that raised it, what triggered that workflow, when the artifact was raised, and a link to the run that created it.
 
+#### Artifact chains {#create-artifact-chains}
+
+If the new artifact's type has a workflow that starts On Artifact Registration, creating the artifact starts that workflow.^[[Add new workflows](/guide/workflows/configure-workflows.qmd#add-new-workflows)] That workflow can create another artifact, which forms a chain. A chain can be at most three artifacts long, counting the first:
+
+1. The first artifact is any artifact that was not created by an artifact workflow, for example one logged by a person or created by a record workflow.
+2. A workflow running on the first artifact creates the second.
+3. A workflow running on the second artifact creates the third.
+
+When a workflow running on the third artifact reaches a **{{< fa expand >}} Create Artifact** step, the step creates nothing and the workflow continues to its next step. The limit is on the length of the chain, so a workflow can still create several artifacts from the same artifact.
+
+#### When the step creates nothing {#create-artifact-not-created}
+
+If the step can't create the artifact, the workflow continues without it. Common reasons are:
+
+- The title or description is empty once its variables are filled in.
+- A value breaks a field rule.^[[Set field rules](/guide/validation/manage-artifact-fields.qmd#field-rules)]
+- The assignee isn't a member of the record's group.
+- The artifact the workflow is running on is the last in a [chain](#create-artifact-chains).
+
+To find out why, check either of these places:
+
+- **Activity** — The record's activity shows "Step Create Artifact did not create an artifact. The workflow carried on." followed by the reason.^[[View record activity](/guide/reporting/view-record-activity.qmd)] On an artifact workflow, the entry also appears on the Activity tab of the artifact the workflow ran on.
+- **Step Detail** — The Step Detail panel for the step on the workflow shows the same reason.
+
+At the chain limit, the reason is "This artifact is the last in a chain of artifacts created by artifact workflows, and a chain can be at most 3 artifacts long, counting the first."
+
+If the artifact is created but a value couldn't be filled in, the Step Detail panel shows a warning that names it.
+
 ### {{< fa tag >}} Artifact Status Change
 <span id="artifact-status-change">
 
@@ -79,7 +107,7 @@ An artifact created by this step shows the workflow as its creator in the activi
 
 | Field | Description |
 |---:|---|
-| **When These Conditions Are Met** (optional) | Add conditional requirements to qualify for this step.^[ [Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#artifact-status-change)]  |
+| **When These Conditions Are Met** (optional) | Conditions the run must meet for this step to run. If they aren't met, the run stops at the step before and doesn't move on by itself.^[ [Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#artifact-status-change)]  |
 | **Set Artifact Status To** | Select the artifact type status to transition to. |
 : **{{< fa tag >}} Artifact Status Change** step configuration {.hover tbl-colwidths="[40,60]"}
 
@@ -92,7 +120,7 @@ An artifact created by this step shows the workflow as its creator in the activi
 
 | Field | Description |
 |---:|---|
-| **When These Conditions Are Met** (optional) | Add conditional requirements to qualify for this step. |
+| **When These Conditions Are Met** (optional) | Conditions the run must meet for this step to run. If they aren't met, the run stops at the step before and doesn't move on by itself. |
 | **Set Assessment Stage To** | Select the governance stage to move the assessment to. |
 : **{{< fa flag >}} Risk Assessment Stage Change** step configuration {.hover tbl-colwidths="[40,60]"}
 
@@ -105,7 +133,7 @@ An artifact created by this step shows the workflow as its creator in the activi
 
 | Field | Description |
 |---:|---|
-| **When These Conditions Are Met** (optional) | Add conditional requirements to qualify for this step. |
+| **When These Conditions Are Met** (optional) | Conditions the run must meet for this step to run. If they aren't met, the run stops at the step before and doesn't move on by itself. |
 | **Set Template Stage To** | Select the governance stage to move the template to. |
 : **{{< fa flag >}} Risk Tier Template Stage Change** step configuration {.hover tbl-colwidths="[40,60]"}
 
@@ -227,36 +255,39 @@ Edit the document selection to choose another document type, or remove it.
 
 #### Risk tier assessments {#user-action-risk-tier-assessments}
 
-Add a risk tier assessment to Requested Fields when users should risk tier the record as part of its workflow. Users answer the record's risk tier questions on the step, and submitting the step publishes the assessment.^[[Manage risk tier assessments](/guide/risk-tiering/manage-risk-tier-assessments.qmd)] A risk tier assessment can be added on record workflows when risk tiering workflows are enabled for your organization.
+Add a risk tier assessment to Requested Fields when users should risk tier the record as part of a workflow. Users answer the record's risk tier questions on the step, and submitting the step publishes the assessment.^[[Manage risk tier assessments](/guide/risk-tiering/manage-risk-tier-assessments.qmd)] A risk tier assessment can be added on record and artifact workflows when risk tiering workflows are enabled for your organization. On an artifact workflow, users assess the artifact's parent record.
 
 1. Under **Requested Fields**, click **{{< fa plus >}} Add** and select **Add Risk Tier Assessment**.
 
 2. Arrange it with your other requested fields. You can reorder it or move it into a step.
 
-A step can have one risk tier assessment. It cannot be made optional or placed in a conditional group: **Submit** stays disabled until every question is answered.
+A step can have one risk tier assessment. It cannot be made optional or placed in a conditional group: **Submit** stays disabled until every question is answered and, for a template that uses the Rules method, every field its tier assignment rules read is filled in.
 
 When users perform the action:
 
 - They see the same questions, factor scores and calculated risk tier as on the record's risk tier assessment page, for the active risk tier template of the record's inventory record type.
+- If the template uses the Rules method, the Tier Assignment Rule Fields section lists the inventory fields its tier assignment rules read, so users can fill in missing values on the step. You don't need to add these fields to the step as requested fields.
 - Their answers save to the record as they edit them. Saving a working copy keeps the answers but does not publish the assessment.
 - If the record already has an active assessment, the step warns that submitting archives it and stops any of its workflows that are still in progress.
 - If no risk tier template is published for the record's inventory record type, the step says so and cannot be submitted. Ask an administrator to publish one, then reopen the step.^[[Manage risk tier templates](/guide/risk-tiering/manage-risk-tier-templates.qmd)]
 - If a new version of the template is published while the step is open, **Submit** is refused and the step reloads the updated questions.
-- If a question's field is also a requested field on the step, the answer given in the assessment is submitted unless the user changed it in the field itself.
+- If a field in the assessment is also a requested field on the step, it appears twice, and the answer given in the assessment is submitted unless the user changed it in the field itself.
 
 When users submit the step:
 
 - A new version of the record's current assessment is published, scored against the active template. A record with no assessment yet gets a new one named *Risk tier assessment*.
 - The previously active version is archived, and its workflows that are still in progress end as aborted.
 - The record's **Assessed Risk Tier** field is set to the published tier.
-- Workflows that start **On Risk Assessment Published** do not start: the record workflow already governs this assessment.^[[Set up risk tiering workflows](/guide/risk-tiering/set-up-risk-tiering-workflows.qmd#risk-tier-a-record-from-its-own-workflow)]
-- The record's activity and the step's Step Detail panel name the published assessment, its version and its risk tier.^[[View record activity](/guide/reporting/view-record-activity.qmd)]
+- Workflows that start **On Risk Assessment Published** do not start: the workflow that published the assessment already governs it.^[[Set up risk tiering workflows](/guide/risk-tiering/set-up-risk-tiering-workflows.qmd#risk-tier-a-record-from-its-own-workflow)]
+- The record's activity and the step's Step Detail panel name the published assessment, its version and its risk tier.^[[View record activity](/guide/reporting/view-record-activity.qmd)] The record's activity also names the workflow run and, on an artifact workflow, links to the artifact.
 
 ::: {.callout-important}
 ## Users completing the step publish the assessment on the workflow's behalf.
 
-They do not need permission to publish risk tier assessments themselves. They do need edit access to every field the template's questions use, or they cannot answer them and the step cannot be submitted.
+They do not need permission to publish risk tier assessments themselves. They do need edit access to every field the template's questions and tier assignment rules use. Fields they cannot edit are read-only, and the step cannot be submitted while one of them is empty.
 :::
+
+To route on the published tier, add a **{{< fa maximize >}} Condition Branch** after the step with a condition on the record's Assessed Risk Tier.^[[Condition Branch](#condition-branch)]
 
 To show the published assessment to approvers, add it to an **{{< fa users >}} Approval** step's **Fields to Review**. Approvers see the record's current published assessment, read-only. If another version was published after the step, they see that version.
 
@@ -265,13 +296,13 @@ To show the published assessment to approvers, add it to an **{{< fa users >}} A
 
 Display a preconfigured message to users in the selected **Approval Group**.
 
-- Select from either **User Roles**, **Inventory Record Stakeholder Types**, or either **User Role** or **User Type** inventory field.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#approval-required)]
+- Select from either **User Roles**, **Inventory Record Stakeholder Types**, or either **User Role** or **User Type** inventory field.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#approval)]
 - Must be connected to both a rejection and approval {{< fa cube >}} Inventory Record Stage Change step.[^approval-1]
 
 | Field | Description |
 |---:|---|
 | **Approval Group**  | Select the roles, stakeholders, or user fields responsible for approval. |
-| **Fields to Review** (optional) | Select the record or artifact fields shown to approvers for read-only review. On record workflows, you can also add the record's risk tier assessment.[^approval-2] |
+| **Fields to Review** (optional) | Select the record or artifact fields shown to approvers for read-only review. On record and artifact workflows, you can also add the record's risk tier assessment.[^approval-2] |
 | Approval Message | When your workflow reaches this {{< fa users >}} Approval step, the selected **Approval Group** is shown this message.^[Enter a **Title** and a **Message** to display.] |
 : **{{< fa users >}} Approval** step configuration {.hover tbl-colwidths="[35,65]"}
 
@@ -279,7 +310,7 @@ Display a preconfigured message to users in the selected **Approval Group**.
 <span id="broadcast">
 
 - Send email notifications to users in selected groups.
-- Select from either **User Roles** or **Inventory Record Stakeholder Types**.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#broadcast-required)]
+- Select from either **User Roles** or **Inventory Record Stakeholder Types**.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#broadcast)]
 
 | Field | Description |
 |---:|---|
@@ -319,6 +350,7 @@ The Workflow group in the Insert Variable drop-down adds details about the workf
 
 - Allows diverging paths based on conditional requirements.
 - A `default` branch will be automatically included as a catch-all `else` path to ensure that your conditional logic is complete.
+- Only one path runs. If a record meets the conditions of more than one path, the workflow follows the first of them, in the order the paths are listed on the Configure Condition Branch modal. To avoid this, write conditions that don't overlap. The `default` path runs only when no other path matches.
 
 ::: {.callout-important}
 Workflows cannot be saved until condition branches are connected to other steps.
@@ -327,7 +359,7 @@ Workflows cannot be saved until condition branches are connected to other steps.
 To configure a condition branch:
 
 1. On the Configure Condition Branch modal, click **{{< fa plus >}} Add Branch**.
-2. Enter the **Path Name** and designate the **Conditions**^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#condition-branch-required)] that apply to this path.
+2. Enter the **Path Name** and designate the **Conditions**^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#condition-branch)] that apply to this path.
 3. Continue with steps 1 and 2 until your conditional branch logic is complete.
 
     To remove a path, click **{{< fa ellipsis-vertical >}}** and select **{{< fa trash-can >}} Remove Path**.
@@ -335,10 +367,31 @@ To configure a condition branch:
 
     Proceed with linking the Condition Branch with your subsequent steps.^[[Link workflow together](/guide/workflows/configure-workflows.qmd#link-workflow-together)]
 
+#### Default record fields {#condition-branch-default-record-fields}
+
+Besides custom fields, the conditions of a branch can use the record's default fields. They are listed under Inventory Record Default Field in the field drop-down on record, artifact, and risk tier assessment workflows. On artifact and risk tier assessment workflows, they read the parent record.
+
+| Field | Compare with |
+|---:|---|
+| Tier | Tier 1, Tier 2, Tier 3, or Tier 4. |
+| Assessed Risk Tier | A tier from the active risk tier template of the workflow's inventory record type.^[[Manage risk tier templates](/guide/risk-tiering/manage-risk-tier-templates.qmd)] On risk tier assessment workflows, this field is listed under Risk Assessment Field and reads the tier of the assessment the workflow is running on. The branch matches the tier by name. If you rename a tier in a new version of the template, update the conditions that use it. |
+| Business Unit | One of your organization's business units.^[[Set up your organization](/guide/configuration/set-up-your-organization.qmd#manage-business-units)] |
+| Use Case | One of your organization's use cases.^[[Set up your organization](/guide/configuration/set-up-your-organization.qmd#manage-use-cases)] |
+| Is Vendor Model | A checkbox. A record where this field was never set counts as unchecked. |
+| Vendor Name | Text that you enter. |
+| Stage | A stage of the workflow's inventory record type.^[[Manage record stages](/guide/workflows/manage-record-stages.qmd)] The Deleted stage is not offered. |
+: Default record fields for the **{{< fa maximize >}} Condition Branch** step {.hover tbl-colwidths="[25,75]"}
+
+- Fields with a list of values can be compared with `=` or `!=`. Is Vendor Model can only be compared with `=`.
+- An empty field matches `!=`. For example, a record with no business unit meets the condition Business Unit `!=` Retail.
+- The branch reads each field when the workflow reaches it. If an earlier step in the workflow changes a field, the branch uses the new value.
+- A field with no values to choose from is grayed out at the bottom of the list. Hover over it to see why, for example because the inventory record type has no active risk tier template.
+- Conditions on other step types do not offer these default fields.
+
 ### {{< fa clock >}} Wait
 <span id="wait">
 
-- Creates a time condition for displaying next available action.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#wait-required)]
+- Creates a time condition for displaying next available action.^[[Conditional step requirements](/guide/workflows/conditional-step-requirements.qmd#wait)]
 - Used to enforce a time delay or a calendar date milestone.
 
 ::: {.callout title="Time stamp configuration is in the current user's timezone."}
@@ -478,9 +531,9 @@ Sends a HTTP request with optional additional conditions.^[[Conditional step req
 
 [^artifact-text]: Use the rich text editor to compose your **Title** and **Description**:
 
-    1. Include optional details about the record the workflow is running on using the **{ } Insert Variable** drop-down.
+    1. Include optional details about the record the workflow is running on using the **{ } Insert Variable** drop-down. On an artifact workflow, a group named after the workflow's artifact type also offers the fields of the artifact the workflow is running on, including its custom fields. Attachments fields are not offered.
     2. In a workflow started by a monitoring threshold breach, a **Monitoring Breach** group also offers the metric that breached, its value, and its thresholds — see [Trigger workflows on threshold breach](/guide/monitoring/trigger-workflows-on-threshold-breach.qmd#include-breach-details-in-an-artifact-or-a-notification).
-    3. Variables that cannot be filled in for this step are not offered. There is no recipient here, so no recipient variable is available, and the artifact does not exist yet when its text is composed. Link variables are not offered either: a link is written differently for each reader, and this step's text is stored once for everyone to read.
+    3. Variables that cannot be filled in for this step are not offered. There is no recipient here, so no recipient variable is available, and the new artifact does not exist yet when its text is composed. Link variables are not offered either: a link is written differently for each reader, and this step's text is stored once for everyone to read.
 
     **Title** is stored as plain text, so any formatting you apply to it is discarded. **Description** keeps its formatting, as it does everywhere else an artifact's description is edited.
 
@@ -515,6 +568,10 @@ Transitions a record into another stage.
 #### {{< fa layer-group >}} Inventory Record Type Change
 
 Converts a record to a different inventory record type in place (for example Intake → Agent).
+
+#### {{< fa expand >}} Create Artifact
+
+Creates an artifact on the inventory record. Record and artifact workflows only.
 
 #### {{< fa tag >}} Artifact Status Change
 

@@ -3,27 +3,28 @@
 # Refer to the LICENSE file in the root of this repository for details.
 # SPDX-License-Identifier: AGPL-3.0 AND ValidMind Commercial
 title: "Managing the inventory"
+description: "Trace dependencies, review changes, and retire records when their use ends."
 date: last-modified
-listing:
-  - id: inventory-management
-    type: grid
-    grid-columns: 2
-    max-description-length: 250
-    sort: false
-    fields: [title, description]
-    contents:
-      - configure-record-interdependencies.qmd
-      - archive-delete-records.qmd
 aliases:
   - /guide/model-inventory/managing-model-inventory.html
 ---
 
-Once you're familiar with the {{< var vm.product >}} inventory, dive into more advanced features like managing record interdependencies, and manually changing the stage of records.
+When an AI application changes, check who relies on it and which version they use. If the bank’s model provider releases an update, the lending team needs to know whether its financial statement summarizer uses the affected version.
 
-:::{#inventory-management .intro-listing}
-:::
+## Review the impact of a change {#inventory-management}
+
+1. [Find the record](working-with-the-inventory.qmd#search-filter-and-sort-records) for the shared model. The inventory shows the Primary version of each record.
+2. Open [Interdependencies](configure-record-interdependencies.qmd#view-interdependencies). Check the version on each link and identify the application owners who need to review the change.
+3. For a correction, [edit the existing fields](edit-inventory-fields.qmd). If the change needs a separate review, [create a version](manage-record-versions.qmd). Check which version each application actually uses before updating its links.
+4. [Review the evidence](view-record-data.qmd) and [check record activity](../reporting/view-record-activity.qmd) for changes and workflow transitions.
+
+## Retire a record
+
+Follow your organization’s [workflow](../workflows/transition-workflows.qmd) for decommissioning. [Archive the record](archive-delete-records.qmd#change-record-stages) to retain a read-only copy. Archived records no longer contribute to reports.
+
+[Deleting a record](archive-delete-records.qmd#delete-records) is permanent. Check your organization’s retention requirements first. To keep a point-in-time copy for audit, [export the record version](export-record-versions.qmd) before you delete it.
 
 ## What's next
 
+- [Track organization activity](../reporting/tracking-organization-activity.qmd)
 - [Inventory FAQ](/faq/faq-inventory.qmd)
-- [Tracking organization activity](/guide/reporting/tracking-organization-activity.qmd)

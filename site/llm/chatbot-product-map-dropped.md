@@ -12,11 +12,11 @@
 - `/guide/reporting/working-with-analytics.html`
 - `/guide/reporting/view-report-data.html`
 - `/guide/reporting/manage-custom-reports.html`
-- `/guide/reporting/export-analytics.html`
 - `/guide/reporting/generating-exports.html`
 - `/guide/reporting/export-inventory.html`
 - `/guide/reporting/export-documents.html`
 - `/guide/reporting/export-artifacts.html`
+- `/guide/reporting/export-analytics.html`
 - `/faq/faq-reporting.html`
 
 ## `/settings/attestation-templates`
@@ -98,6 +98,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -113,6 +114,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -128,6 +130,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -143,6 +146,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -168,6 +172,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -183,6 +188,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -198,6 +204,7 @@
 - `/guide/inventory/managing-the-inventory.html`
 - `/guide/inventory/configure-record-interdependencies.html`
 - `/guide/inventory/archive-delete-records.html`
+- `/guide/inventory/export-record-versions.html`
 - `/faq/faq-inventory.html`
 - `/guide/reporting/export-inventory.html`
 
@@ -216,9 +223,9 @@
 - `/guide/workflows/assign-workflow-executions.html`
 - `/guide/workflows/workflow-configuration-examples.html`
 - `/faq/faq-workflows.html`
-- `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
 - `/guide/monitoring/trigger-workflows-on-threshold-breach.html`
+- `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 
 ## `/settings/workflows`
 
@@ -230,9 +237,9 @@
 - `/guide/workflows/assign-workflow-executions.html`
 - `/guide/workflows/workflow-configuration-examples.html`
 - `/faq/faq-workflows.html`
-- `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
 - `/guide/monitoring/trigger-workflows-on-threshold-breach.html`
+- `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 
 ## `/workflows`
 
@@ -245,6 +252,6 @@
 - `/guide/workflows/assign-workflow-executions.html`
 - `/guide/workflows/workflow-configuration-examples.html`
 - `/faq/faq-workflows.html`
-- `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
 - `/guide/risk-tiering/set-up-risk-tiering-workflows.html`
 - `/guide/monitoring/trigger-workflows-on-threshold-breach.html`
+- `/guide/integrations/integrations-examples/use-webhooks-with-workflows.html`
